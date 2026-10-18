@@ -1,0 +1,2 @@
+1-création d'une page pour modifier son mot de passe. Il ne s'affiche plus sur la première page.
+2-Création d'un bouton sur la première page pour sélectionner soit le calendrier de tout le monde soit celui des personnes avec qui on travaille.

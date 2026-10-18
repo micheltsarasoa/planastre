@@ -1,0 +1,101 @@
+/*
+ * OneUptime design tokens: Tailwind v4 @theme.
+ * Curated from DESIGN.md (source: https://oneuptime.com, dembrandt 0.39.2, 2026-10-16).
+ * The neutrals are stock Tailwind gray, so the gray-* utilities already match.
+ * These tokens add role names on top.
+ */
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-brand: #7ed957;
+  --color-brand-ink: #121212;
+
+  /* Actions */
+  --color-primary: #111827;
+  --color-primary-deep: #030712;
+  --color-primary-soft: #1f2937;
+  --color-on-primary: #ffffff;
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f9fafb;
+  --color-surface-muted: #f3f4f6;
+  --color-surface-inverse: #111827;
+
+  /* Text */
+  --color-ink: #111827;
+  --color-ink-secondary: #374151;
+  --color-body: #4b5563;
+  --color-muted: #6b7280;
+  --color-muted-subtle: #9ca3af;
+  --color-on-dark-muted: #d1d5db;
+
+  /* Hairlines */
+  --color-hairline: #e5e7eb;
+  --color-hairline-soft: #f3f4f6;
+  --color-hairline-strong: #d1d5db;
+
+  /* Status / category */
+  --color-success: #059669;
+  --color-success-bright: #10b981;
+  --color-danger: #e11d48;
+  --color-danger-bright: #f43f5e;
+  --color-warning: #d97706;
+  --color-warning-bright: #f59e0b;
+  --color-info: #2563eb;
+  --color-accent-indigo: #4f46e5;
+  --color-accent-violet: #9333ea;
+
+  /* Fonts */
+  --font-sans: Geist, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Type scale (role tokens) */
+  --text-hero-display: 72px;  --text-hero-display--line-height: 1;    --text-hero-display--letter-spacing: -2.52px; --text-hero-display--font-weight: 600;
+  --text-display: 60px;       --text-display--line-height: 1.1;       --text-display--letter-spacing: -1.5px;       --text-display--font-weight: 600;
+  --text-heading-xl: 48px;    --text-heading-xl--line-height: 1;      --text-heading-xl--letter-spacing: -1.2px;    --text-heading-xl--font-weight: 600;
+  --text-heading-lg: 36px;    --text-heading-lg--line-height: 1.11;   --text-heading-lg--letter-spacing: -0.9px;    --text-heading-lg--font-weight: 600;
+  --text-heading-md: 30px;    --text-heading-md--line-height: 1.2;    --text-heading-md--font-weight: 600;
+  --text-heading-sm: 24px;    --text-heading-sm--line-height: 1.33;   --text-heading-sm--letter-spacing: -0.6px;    --text-heading-sm--font-weight: 600;
+  --text-title-lg: 20px;      --text-title-lg--line-height: 1.38;     --text-title-lg--font-weight: 600;
+  --text-title: 18px;         --text-title--line-height: 1.56;        --text-title--font-weight: 600;
+  --text-body-lg: 20px;       --text-body-lg--line-height: 1.4;
+  --text-body-md: 18px;       --text-body-md--line-height: 1.78;      --text-body-md--letter-spacing: -0.18px;
+  --text-body: 16px;          --text-body--line-height: 1.5;
+  --text-body-sm: 14px;       --text-body-sm--line-height: 1.63;
+  --text-caption: 12px;       --text-caption--line-height: 1.33;
+  --text-eyebrow: 12px;       --text-eyebrow--line-height: 1.33;      --text-eyebrow--letter-spacing: 0.6px;        --text-eyebrow--font-weight: 600;
+  --text-eyebrow-sm: 11px;    --text-eyebrow-sm--line-height: 1.5;    --text-eyebrow-sm--letter-spacing: 1.76px;    --text-eyebrow-sm--font-weight: 600;
+
+  /* Spacing: 4px base (Tailwind default); most-used steps are 5 (20px), 3 (12px), 6 (24px) */
+  --spacing: 4px;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 0 0 1px #e5e7eb, 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 0 0 1px #e5e7eb, 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-2xl: 0 0 0 1px rgba(17, 24, 39, 0.05), 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Breakpoints (Tailwind defaults plus the site's 900px and 480px steps) */
+  --breakpoint-xs: 480px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-nav: 900px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}

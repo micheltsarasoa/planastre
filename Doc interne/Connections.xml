@@ -1,0 +1,76 @@
+<ToadStudio>
+  <FileVersion Encryption="3Des">3</FileVersion>
+  <ConnectionHierarchy>
+    <DbPlatform name="MySQL">
+      <Path />
+      <Connections>
+        <Connection type="MySQL" autoCommit="True">
+          <Path>MySQL</Path>
+          <AutoConnect>False</AutoConnect>
+          <Database>planastre</Database>
+          <Host>vm-2k8r2fr-tma</Host>
+          <User>planastre</User>
+          <Category>BCCF87FF:Development</Category>
+          <Password>5AB8A01D6AD62CFA906C7CD5851B1CBB</Password>
+          <WinAuth>False</WinAuth>
+          <Entry Key="ODBCDriverName" Value="BMF MySQL ODBC Driver" />
+          <LastConnectionDate>2017-03-30T16:05:01.2078954</LastConnectionDate>
+          <Options>
+            <Protocol type="Socket" />
+          </Options>
+        </Connection>
+        <Connection type="MySQL" autoCommit="True">
+          <Path>MySQL</Path>
+          <AutoConnect>False</AutoConnect>
+          <Database>cpassman</Database>
+          <Host>localhost</Host>
+          <User>cpassman</User>
+          <WinAuth>False</WinAuth>
+          <LastConnectionDate>2014-02-12T21:31:50.7821261</LastConnectionDate>
+          <Options>
+            <Protocol type="Socket" />
+          </Options>
+        </Connection>
+        <Connection type="MySQL" autoCommit="True">
+          <Path>MySQL</Path>
+          <AutoConnect>False</AutoConnect>
+          <Database>
+          </Database>
+          <Host>localhost</Host>
+          <User>admin</User>
+          <WinAuth>False</WinAuth>
+          <LastConnectionDate>2014-06-08T20:18:09.3554864</LastConnectionDate>
+          <Options>
+            <Protocol type="Socket" />
+          </Options>
+        </Connection>
+        <Connection type="MySQL" autoCommit="True">
+          <Path>MySQL</Path>
+          <AutoConnect>False</AutoConnect>
+          <Database>test_mantis</Database>
+          <Host>localhost</Host>
+          <User>root</User>
+          <WinAuth>False</WinAuth>
+          <LastConnectionDate>2014-06-16T13:05:21.4095820</LastConnectionDate>
+          <Options>
+            <Protocol type="Socket" />
+          </Options>
+        </Connection>
+        <Connection type="MySQL" autoCommit="True">
+          <Path>MySQL</Path>
+          <AutoConnect>False</AutoConnect>
+          <Database>
+          </Database>
+          <Host>vm-2k8r2fr-tma</Host>
+          <User>root</User>
+          <WinAuth>False</WinAuth>
+          <LastConnectionDate>2014-09-22T12:02:06.9741595</LastConnectionDate>
+          <Options>
+            <Protocol type="Socket" />
+          </Options>
+        </Connection>
+      </Connections>
+      <Groups />
+    </DbPlatform>
+  </ConnectionHierarchy>
+</ToadStudio>

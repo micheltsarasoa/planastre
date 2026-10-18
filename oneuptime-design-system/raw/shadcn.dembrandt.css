@@ -1,0 +1,30 @@
+/* shadcn/ui theme, measured from https://oneuptime.com/.
+ * Written by dembrandt 0.39.2.
+ * 7 of 18 slots were observed on the page.
+ * Not observed, so left to shadcn defaults: card, card-foreground, popover, popover-foreground, secondary, secondary-foreground, muted, muted-foreground, destructive, input, ring.
+ */
+
+:root {
+  --background: oklch(100% 0 0);
+  --foreground: oklch(0% 0 0);
+  --primary: oklch(21.0084% 0.03176 264.665);
+  --primary-foreground: oklch(100% 0 0);
+  --accent: oklch(66.584% 0.15742 58.318);
+  --accent-foreground: oklch(0% 0 0);
+  --border: oklch(92.7582% 0.00581 264.531);
+  --radius: 8px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --radius-sm: max(0px, calc(var(--radius) - 4px));
+  --radius-md: max(0px, calc(var(--radius) - 2px));
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}

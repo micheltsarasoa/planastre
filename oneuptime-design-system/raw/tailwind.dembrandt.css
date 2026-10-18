@@ -1,0 +1,85 @@
+/*
+ * Tailwind v4 theme extracted from https://oneuptime.com/ on 2026-10-16T17:18:40.603Z
+ * dembrandt v0.39.2
+ *
+ * Observed values only. Every token below was measured on the page; no
+ * shades, states or scale steps were generated. Tailwind defaults still
+ * apply for anything not listed here, so extend rather than replace.
+ *
+ * This is a draft to check, not a source of truth. Each token carries the
+ * evidence behind it; read down the counts and drop what the page only did
+ * once before you build on this file.
+ */
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-background: #ffffff;     /* semantic */
+  --color-primary: #111827;        /* semantic */
+  --color-accent: #d97706;         /* semantic */
+  --color-brand-1: #6b7280;        /* palette, 1134x, high confidence */
+  --color-brand-2: #34d399;        /* palette, 194x, high confidence */
+  --color-brand-3: #059669;        /* palette, 23x, high confidence */
+  --color-brand-4: #d1fae5;        /* palette, 16x, medium confidence */
+  --color-brand-5: #9333ea;        /* palette, 10x, high confidence */
+  --color-brand-6: #7ed957;        /* palette, 50x, high confidence */
+  --color-tw-ring-color: #3b82f6;  /* css variable, 6x, high confidence */
+
+  /* Typography */
+  --font-ui-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New";                          /* display */
+  --font-geist: Geist, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;  /* display */
+  --text-display: 160px;                                                                                                                 /* display */
+  --text-display--line-height: 1;
+  --text-heading-2: 60px;                                                                                                                /* heading-2 */
+  --text-heading-2--line-height: 1.1;
+  --text-heading-1: 48px;                                                                                                                /* heading-1 */
+  --text-heading-1--line-height: 1;
+  --text-text: 36px;                                                                                                                     /* text */
+  --text-text--line-height: 1.11;
+  --text-heading-3: 30px;                                                                                                                /* heading-3 */
+  --text-heading-3--line-height: 1.2;
+  --text-body: 20px;                                                                                                                     /* body */
+  --text-body--line-height: 1.4;
+  --text-link: 16px;                                                                                                                     /* link */
+  --text-link--line-height: 1.5;
+  --text-ui: 15px;                                                                                                                       /* ui */
+  --text-ui--line-height: 1.5;
+  --text-caption: 12px;                                                                                                                  /* caption */
+  --text-caption--line-height: 1.33;
+  --text-mono: 11px;                                                                                                                     /* mono */
+  --text-mono--line-height: 1.45;
+  --font-weight-semibold: 600;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-normal: 400;
+  --tracking-display: -8px;                                                                                                              /* display */
+  --tracking-heading-2: -1.5px;                                                                                                          /* heading-2 */
+  --tracking-heading-1: -1.2px;                                                                                                          /* heading-1 */
+  --tracking-text: -0.9px;                                                                                                               /* text */
+  --tracking-heading-3: -0.6px;                                                                                                          /* heading-3 */
+  --tracking-body: -0.18px;                                                                                                              /* body */
+  --tracking-caption: 0.6px;                                                                                                             /* caption */
+
+  /* Spacing */
+  --spacing: 4px;  /* 4px scale */
+
+  /* Radius */
+  --radius-sm: 6px;       /* 265x */
+  --radius-md: 8px;       /* 678x */
+  --radius-lg: 12px;      /* 494x */
+  --radius-xl: 16px;      /* 205x */
+  --radius-full: 9999px;  /* 522x */
+
+  /* Shadows */
+  --shadow-sm: rgb(255, 255, 255) 0px 0px 0px 0px;
+  --shadow-md: rgb(255, 255, 255) 0px 0px 0px 0px, rgb(199, 210, 254) 0px 0px 0px 1px;
+  --shadow-lg: rgb(255, 255, 255) 0px 0px 0px 0px, rgb(229, 231, 235) 0px 0px 0px 1px;
+  --shadow-xl: rgb(255, 255, 255) 0px 0px 0px 0px, rgb(191, 219, 254) 0px 0px 0px 1px;
+
+  /* Breakpoints */
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 640px;
+  --breakpoint-lg: 768px;
+  --breakpoint-xl: 900px;
+  --breakpoint-2xl: 1024px;
+}

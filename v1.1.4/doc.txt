@@ -1,0 +1,6 @@
+Cette version nécessite l'installation de la version 1.1.3.
+
+1. Elle corrige un bug d'affichage du filtre quand la personne n'a pas le droit de l'afficher.
+2. Elle rajoute une fonction pour savoir si la personne connecté à le droit de faire une action précise.(isAutoriser(droit))
+3. Seul les personnes qui ont le droit de modifier les absences, peuvent sélectionner n'importe quel personne, les autres ont leur nom de sélectionner par défaut.
+

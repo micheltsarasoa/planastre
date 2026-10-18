@@ -1,0 +1,6 @@
+Suppression du message isLogged
+Suppression du décalage à l'affichage
+Paramètres TYPE_ABS affichée dans la liste déroulante
+Suppression du tableau des astreintes avec 1 seule personne dans Pbastreintes
+Suppresion des actions lorsque l'utilisateur n'y a pas le droit.
+Suppression des attributs masqués dans les formulaires.

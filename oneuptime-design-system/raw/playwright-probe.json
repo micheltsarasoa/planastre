@@ -1,0 +1,162 @@
+{
+  "lightDesktop": {
+    "header": {
+      "label": "header",
+      "tag": "HEADER",
+      "cls": "",
+      "w": 1920,
+      "h": 92,
+      "x": 0,
+      "y": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)",
+      "border": "0px solid rgb(229, 231, 235) / bottom 0px rgb(229, 231, 235)",
+      "radius": "0px",
+      "padding": "0px",
+      "shadow": "none",
+      "font": "16px/24px 400",
+      "position": "static",
+      "backdrop": "none"
+    },
+    "footer": {
+      "label": "footer",
+      "tag": "FOOTER",
+      "cls": "bg-gradient-to-b from-gray-50 to-white border-t border-gray-200/60",
+      "w": 1920,
+      "h": 1599,
+      "x": 0,
+      "y": 17149,
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)",
+      "border": "1px solid rgba(229, 231, 235, 0.6) / bottom 0px rgba(229, 231, 235, 0.6)",
+      "radius": "0px",
+      "padding": "0px",
+      "shadow": "none",
+      "font": "16px/24px 400",
+      "position": "static",
+      "backdrop": "none"
+    },
+    "input": {
+      "label": "input",
+      "tag": "INPUT",
+      "cls": "flex-1 border-0 bg-transparent p-0 text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-0",
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(17, 24, 39)",
+      "border": "0px solid rgb(229, 231, 235) / bottom 0px rgb(229, 231, 235)",
+      "radius": "0px",
+      "padding": "0px",
+      "shadow": "none",
+      "font": "16px/24px 400",
+      "position": "static",
+      "backdrop": "none"
+    },
+    "cards": [
+      {
+        "label": "card0",
+        "tag": "DIV",
+        "cls": "relative overflow-hidden rounded-2xl bg-white border border-gray-200 shadow-sm p-8",
+        "w": 500,
+        "h": 407,
+        "x": 448,
+        "y": 1916,
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)",
+        "border": "1px solid rgb(229, 231, 235) / bottom 1px rgb(229, 231, 235)",
+        "radius": "16px",
+        "padding": "32px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+        "font": "16px/24px 400",
+        "position": "relative",
+        "backdrop": "none"
+      },
+      {
+        "label": "card1",
+        "tag": "DIV",
+        "cls": "relative overflow-hidden rounded-2xl bg-white border border-emerald-200 shadow-md p-8",
+        "w": 500,
+        "h": 407,
+        "x": 972,
+        "y": 1916,
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)",
+        "border": "1px solid rgb(167, 243, 208) / bottom 1px rgb(167, 243, 208)",
+        "radius": "16px",
+        "padding": "32px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+        "font": "16px/24px 400",
+        "position": "relative",
+        "backdrop": "none"
+      },
+      {
+        "label": "card2",
+        "tag": "A",
+        "cls": "group relative z-10 rounded-2xl bg-white border border-gray-200 shadow-sm p-6 transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_40px_-12px_rgba(0,0,0,0",
+        "w": 373,
+        "h": 202,
+        "x": 384,
+        "y": 6601,
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)",
+        "border": "1px solid rgb(229, 231, 235) / bottom 1px rgb(229, 231, 235)",
+        "radius": "16px",
+        "padding": "24px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+        "font": "16px/24px 400",
+        "position": "relative",
+        "backdrop": "none"
+      }
+    ],
+    "container": {
+      "label": "container-1280",
+      "tag": "DIV",
+      "cls": "mx-auto max-w-7xl px-6",
+      "w": 1280,
+      "h": 92,
+      "x": 320,
+      "y": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)",
+      "border": "0px solid rgb(229, 231, 235) / bottom 0px rgb(229, 231, 235)",
+      "radius": "0px",
+      "padding": "0px 24px",
+      "shadow": "none",
+      "font": "16px/24px 400",
+      "position": "static",
+      "backdrop": "none"
+    },
+    "bodyBg": "rgba(0, 0, 0, 0)",
+    "htmlClass": "motion-on"
+  },
+  "css": {
+    "mediaDark": 0,
+    "darkClass": 0,
+    "samples": []
+  },
+  "dark": {
+    "matchesDark": true,
+    "bodyBg": "rgba(0, 0, 0, 0)",
+    "htmlClass": "motion-on",
+    "h1Color": "rgb(3, 7, 18)"
+  },
+  "mobile": {
+    "scrollWidth": 390,
+    "headerH": 82,
+    "h1": {
+      "size": "36px",
+      "lh": "37.08px",
+      "ls": "-1.26px",
+      "weight": "600"
+    },
+    "headerButtons": [
+      {
+        "aria": null,
+        "text": "Open menu",
+        "visible": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+[YC 30/03/2017] Ajout d'entrées dans le calendrier
+-- +53 : à adapter : permet de définir le premier jour à ajouter
+-- < 81 : à adapter : permet de définir le nombre de jours à ajouter
+
+
+insert into calendrier
+select date_add(NOW(),interval a.rownum+324 DAY), 0 from 
+(SELECT @rownum:=@rownum+1 rownum, t.*
+FROM (SELECT @rownum:=0) r, calendrier t, calendrier u) a where rownum < 100

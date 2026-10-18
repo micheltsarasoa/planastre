@@ -1,0 +1,15 @@
+Liste des modifications:
+1-Ajout d'une page "Role" qui liste tous les rôles. Les rôles sont gradué en fonction de la colonne niveau avec la règle suivante:
+le niveau 0 a un role
+le niveau 1 a un role + le role du niveau 0
+le niveau 2 a un role + le role du niveau 1 + le role du niveau 0
+ainsi de suite.
+2-Ajout d'une page "Pages" qui liste toutes les pages du programme. 
+On peut trier les menus suivant la colonne ordre de gauche à droite en fonction du numéro d'ordre.
+la colonne url correspond à l'url de la page.
+la colonne image correspond au nom de la classe de l'image affiché à gauche du lien dans le menu du haut.
+3-Ajout d'une page "Droits" qui liste tous les droits suivant les pages.
+Suivant le droit sélectionné, la valeur affiché correspond au droit minimum pour pouvoir exécuter ce droit.
+exemple: visible => VISITEUR, tous les utilisateurs qui auront un niveau supérieur ou égal à visiteur pourront avoir le droit VISIBLE
+4-Modification de l'affichage du menu qui obéit à la page "Pages" => toutes les pages sont affectés.
+ 

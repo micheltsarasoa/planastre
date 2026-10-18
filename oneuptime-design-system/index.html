@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneUptime Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111827; --ink2:#374151; --body:#4B5563; --muted:#6B7280; --subtle:#9CA3AF;
+    --line:#E5E7EB; --line-soft:#F3F4F6; --bg:#FFFFFF; --bg2:#F9FAFB;
+    --sans:Geist, Inter, ui-sans-serif, system-ui, sans-serif;
+    --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--body);font:400 16px/1.5 var(--sans)}
+  .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1280px;margin:0 auto;padding:0 24px;gap:48px}
+  nav.side{position:sticky;top:0;align-self:start;padding:40px 0;font-size:14px}
+  nav.side a{display:block;color:var(--muted);text-decoration:none;padding:4px 0;transition:color .15s cubic-bezier(.4,0,.2,1)}
+  nav.side a:hover{color:var(--ink)}
+  nav.side .grp{font:600 11px/1.5 var(--sans);letter-spacing:1.76px;text-transform:uppercase;color:var(--subtle);margin:20px 0 6px}
+  main{padding:40px 0 128px;min-width:0}
+  header.top{display:flex;align-items:center;gap:16px;padding-bottom:32px;border-bottom:1px solid var(--line)}
+  header.top img{height:32px}
+  .crumb{font-size:12px;color:var(--muted)}
+  h1{font:600 48px/1 var(--sans);letter-spacing:-1.2px;color:var(--ink);margin:24px 0 12px}
+  h2{font:600 30px/1.2 var(--sans);color:var(--ink);margin:64px 0 8px;scroll-margin-top:24px}
+  h3{font:600 18px/1.56 var(--sans);color:var(--ink);margin:32px 0 12px}
+  .eyebrow{font:600 12px/1.33 var(--sans);letter-spacing:.6px;text-transform:uppercase;color:#4F46E5}
+  .lead{font:400 18px/1.78 var(--sans);letter-spacing:-.18px;max-width:720px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{display:inline-flex;padding:6px 12px;border-radius:6px;background:#F9FAFB;color:#4B5563;border:1px solid #D1D5DB;font:500 12px/1.33 var(--sans)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .sw{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .sw .chip{height:72px;border-bottom:1px solid var(--line-soft)}
+  .sw .lbl{padding:10px 12px;font-size:12px;line-height:1.33}
+  .sw .lbl b{display:block;color:var(--ink);font-weight:600;font-size:13px}
+  .sw .lbl code{font-family:var(--mono);color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font:600 11px/1.5 var(--sans);letter-spacing:1.76px;text-transform:uppercase;color:var(--subtle);padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+  td{padding:12px 12px 12px 0;border-top:1px solid var(--line-soft);vertical-align:middle}
+  td code{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .sample{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:520px}
+  .scroll{overflow-x:auto}
+  .row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:24px;border:1px solid var(--line);border-radius:16px;background:#fff}
+  .row.dark{background:#111827;border-color:#111827}
+  .card-c{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+  .card-c .st{font:500 11px/1.5 var(--sans);letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .card-c .st .ok{color:#047857} .card-c .st .no{color:#B45309}
+  .bar{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+  .bar div{background:#E5E7EB;border-radius:4px}
+  .bar span{display:block;font:500 12px/1.33 var(--mono);color:var(--muted);text-align:center;margin-top:6px}
+  .rad{display:flex;gap:16px;flex-wrap:wrap}
+  .rad div{width:96px;height:72px;background:#F9FAFB;border:1px solid #D1D5DB;display:grid;place-items:center;font:500 12px/1.33 var(--mono);color:var(--body)}
+  .elev{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:24px;padding:24px;background:#F9FAFB;border-radius:16px}
+  .elev div{background:#fff;border-radius:12px;height:96px;display:grid;place-items:center;font-size:12px;color:var(--body)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .tile{display:flex;gap:12px;padding:12px;border-radius:12px;border:1px solid transparent;transition:background-color .15s cubic-bezier(.4,0,.2,1)}
+  .tile:hover{background:#F9FAFB}
+  .tile i{flex:none;width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:600}
+  .tile b{display:block;font:500 14px/1.43 var(--sans);color:#111827}
+  .tile small{font-size:12px;color:#6B7280}
+  pre{background:#F9FAFB;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font:400 12px/1.6 var(--mono);color:#374151}
+  .note{font-size:12px;color:var(--muted)}
+  footer{margin-top:96px;padding-top:24px;border-top:1px solid rgba(229,231,235,.6);font-size:12px;color:var(--muted)}
+
+  /* Component recipes, copied from DESIGN.md */
+  .c-button-primary{display:inline-flex;align-items:center;padding:8px 16px;border-radius:6px;border:1px solid rgba(0,0,0,0);background:#111827;color:#fff;font:500 16px/1.5 var(--sans);text-decoration:none;box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}
+  .c-button-primary-lg{display:inline-flex;align-items:center;padding:10px 24px;border-radius:8px;background:#111827;color:#fff;font:500 14px/1.43 var(--sans);text-decoration:none;box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}
+  .c-button-deep{display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:8px;background:#030712;color:#fff;font:500 15px/1 var(--sans);text-decoration:none}
+  .c-button-secondary{display:inline-flex;align-items:center;padding:10px 24px;border-radius:8px;background:#fff;color:#374151;font:500 14px/1.43 var(--sans);text-decoration:none;box-shadow:inset 0 0 0 1px #D1D5DB,0 1px 2px 0 rgba(0,0,0,.05)}
+  .c-button-hero-light{display:inline-flex;align-items:center;padding:16px 32px;border-radius:12px;background:#fff;color:#0F172A;font:600 14px/1.43 var(--sans);text-decoration:none;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)}
+  .c-button-glass{display:inline-flex;align-items:center;padding:14px 28px;border-radius:9999px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.1);font:500 14px/1.43 var(--sans);text-decoration:none}
+  .c-button-pill-dark{display:inline-flex;padding:12px 24px;border-radius:9999px;background:#111827;color:#fff;font:500 14px/1.43 var(--sans);text-decoration:none;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)}
+  .c-chip{display:inline-flex;padding:6px 12px;border-radius:6px;background:#F9FAFB;color:#4B5563;border:1px solid #D1D5DB;font:500 12px/1.33 var(--sans)}
+  .c-chip--white{background:#fff;color:#374151;border-radius:8px}
+  .c-pill-tag{display:inline-flex;padding:6px 16px;border-radius:9999px;font:400 14px/1.43 var(--sans);background:#F9FAFB;color:#4B5563;box-shadow:inset 0 0 0 1px #E5E7EB}
+  .c-pill-tag--blue{background:#EFF6FF;color:#1D4ED8;box-shadow:inset 0 0 0 1px #BFDBFE}
+  .c-pill-tag--emerald{background:#ECFDF5;color:#047857;box-shadow:inset 0 0 0 1px #A7F3D0}
+  .c-badge-float{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:9999px;background:rgba(255,255,255,.7);color:#4B5563;border:1px solid rgba(229,231,235,.8);font:500 12px/1.33 var(--sans);box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}
+  .navlink{color:#6B7280;font:500 16px/1.5 var(--sans);text-decoration:none;transition:color .15s cubic-bezier(.4,0,.2,1)}
+  .navlink:hover{color:#111827}
+  .darklink{color:#fff;font:500 14px/1.43 var(--sans);text-decoration:none}
+  .darklink:hover{color:#D1D5DB}
+
+  @media (max-width:860px){
+    .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:0 16px}
+    nav.side{display:none}
+    h1{font-size:36px;letter-spacing:-.9px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="side" aria-label="Sections">
+    <div class="grp">Overview</div>
+    <a href="#overview">Summary</a>
+    <div class="grp">Visual system</div>
+    <a href="#colors">Colors</a>
+    <a href="#typography">Typography</a>
+    <a href="#spacing">Spacing</a>
+    <a href="#shapes">Shapes</a>
+    <a href="#elevation">Elevation</a>
+    <div class="grp">Components</div>
+    <a href="#buttons">Buttons</a>
+    <a href="#chips">Chips &amp; tags</a>
+    <a href="#links">Links</a>
+    <a href="#tiles">Product tiles</a>
+    <div class="grp">Files</div>
+    <a href="DESIGN.md">DESIGN.md</a>
+    <a href="tailwind.css">tailwind.css</a>
+    <a href="raw/report.dembrandt.html">dembrandt report</a>
+  </nav>
+
+  <main>
+    <header class="top">
+      <img src="assets/logo-wordmark.svg" alt="OneUptime logo">
+      <span class="crumb">Gallery / OneUptime · extracted with dembrandt 0.39.2 · 5 pages · 2026-10-16</span>
+    </header>
+
+    <section id="overview">
+      <div class="eyebrow" style="margin-top:32px">Design system</div>
+      <h1>OneUptime</h1>
+      <p class="lead">A white canvas, near-black ink (<code>#111827</code>) and the stock Tailwind gray ladder, set entirely in Geist. The only brand hue is the green logo dot <code>#7ED957</code>. Colour elsewhere is category coding on pastel product tiles.</p>
+      <div class="meta">
+        <span class="tag">Tailwind CSS 3.4.5</span><span class="tag">Heroicons 2</span><span class="tag">Geist + ui-monospace</span><span class="tag">Light only, no dark theme</span><span class="tag">Coverage 65</span>
+      </div>
+    </section>
+
+    <section id="colors">
+      <h2>Colors</h2>
+      <h3>Brand &amp; action</h3>
+      <div class="grid" id="sw-brand"></div>
+      <h3>Text ladder</h3>
+      <div class="grid" id="sw-text"></div>
+      <h3>Surface &amp; hairlines</h3>
+      <div class="grid" id="sw-surface"></div>
+      <h3>Status / category</h3>
+      <div class="grid" id="sw-status"></div>
+      <h3>Gradients</h3>
+      <div class="grid">
+        <div class="sw"><div class="chip" style="background:linear-gradient(to right bottom,#3B82F6,#4F46E5)"></div><div class="lbl"><b>blue → indigo</b><code>#3B82F6 → #4F46E5</code></div></div>
+        <div class="sw"><div class="chip" style="background:linear-gradient(to right bottom,#8B5CF6,#9333EA)"></div><div class="lbl"><b>violet</b><code>#8B5CF6 → #9333EA</code></div></div>
+        <div class="sw"><div class="chip" style="background:linear-gradient(rgba(249,250,251,.5),#fff)"></div><div class="lbl"><b>section fade</b><code>gray-50/50 → white</code></div></div>
+        <div class="sw"><div class="chip" style="background-image:linear-gradient(to right,rgb(240,240,240) 1px,transparent 1px),linear-gradient(rgb(240,240,240) 1px,transparent 1px);background-size:16px 16px"></div><div class="lbl"><b>grid pattern</b><code>rgb(240,240,240) 1px</code></div></div>
+      </div>
+    </section>
+
+    <section id="typography">
+      <h2>Typography</h2>
+      <p class="note">Geist for everything; ui-monospace for code. Tracking tightens as size grows.</p>
+      <div class="scroll"><table id="type"><thead><tr><th>Token</th><th>Sample</th><th>Spec</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="spacing">
+      <h2>Spacing</h2>
+      <p class="note">4px base. Bar height is proportional to the value, and the label shows the count observed across 5 pages.</p>
+      <div class="bar" id="spacebar"></div>
+    </section>
+
+    <section id="shapes">
+      <h2>Shapes</h2>
+      <div class="rad">
+        <div style="border-radius:4px">xs 4</div><div style="border-radius:6px">sm 6</div><div style="border-radius:8px">md 8</div>
+        <div style="border-radius:12px">lg 12</div><div style="border-radius:16px">xl 16</div><div style="border-radius:24px">2xl 24</div><div style="border-radius:9999px">full</div>
+      </div>
+    </section>
+
+    <section id="elevation">
+      <h2>Elevation &amp; Depth</h2>
+      <div class="elev">
+        <div style="border:1px solid #E5E7EB">0 · hairline</div>
+        <div style="box-shadow:0 0 0 1px #E5E7EB">ring</div>
+        <div style="box-shadow:0 1px 2px 0 rgba(0,0,0,.05)">1 · xs</div>
+        <div style="box-shadow:0 0 0 1px #E5E7EB,0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)">2 · md</div>
+        <div style="box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)">3 · lg</div>
+        <div style="box-shadow:0 0 0 1px #E5E7EB,0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1)">4 · xl</div>
+        <div style="box-shadow:0 0 0 1px rgba(17,24,39,.05),0 25px 50px -12px rgba(0,0,0,.25)">5 · 2xl (modal)</div>
+        <div style="box-shadow:0 10px 15px -3px rgba(139,92,246,.3),0 4px 6px -4px rgba(139,92,246,.3)">glow · violet</div>
+      </div>
+    </section>
+
+    <section id="buttons">
+      <h2>Components</h2>
+      <h3>Buttons</h3>
+      <div class="card-c">
+        <div class="st"><span class="ok">● Measured</span> · on light</div>
+        <div class="row">
+          <a class="c-button-primary" href="#buttons">Sign up</a>
+          <a class="c-button-primary-lg" href="#buttons">Start monitoring free</a>
+          <a class="c-button-deep" href="#buttons">Get started free</a>
+          <a class="c-button-secondary" href="#buttons">Star on GitHub</a>
+          <a class="c-button-pill-dark" href="#buttons">View all contributors</a>
+        </div>
+      </div>
+      <div class="card-c" style="margin-top:12px">
+        <div class="st"><span class="ok">● Measured</span> · on dark (<code>#111827</code>)</div>
+        <div class="row dark">
+          <a class="c-button-hero-light" href="#buttons">See it in action</a>
+          <a class="c-button-glass" href="#buttons">Star on GitHub</a>
+          <a class="darklink" href="#buttons">Contact Sales</a>
+        </div>
+      </div>
+      <p class="note">Hover: only colour shifts were observed. The focus ring is <code>rgb(59 130 246 / 0.5)</code>. The deep CTA's 44px height is a placeholder; the vertical size wasn't measured.</p>
+    </section>
+
+    <section id="chips">
+      <h3>Chips &amp; tags</h3>
+      <div class="card-c">
+        <div class="st"><span class="ok">● Measured</span></div>
+        <div class="row" style="background:#F9FAFB">
+          <span class="c-chip">SOC 2 Type II</span>
+          <span class="c-chip c-chip--white">5,000+ more</span>
+          <span class="c-pill-tag">Open Source Apache 2.0 License</span>
+          <span class="c-pill-tag c-pill-tag--blue">Built for DevOps</span>
+          <span class="c-pill-tag c-pill-tag--emerald">Built for SRE</span>
+          <span class="c-badge-float">Open source 7.7k+ stars</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="links">
+      <h3>Links &amp; nav</h3>
+      <div class="card-c">
+        <div class="st"><span class="ok">● Measured</span> · hover to see the observed delta</div>
+        <div class="row">
+          <a class="navlink" href="#links">Products</a><a class="navlink" href="#links">Enterprise</a><a class="navlink" href="#links">Pricing</a><a class="navlink" href="#links">Resources</a>
+          <span style="flex:1"></span>
+          <a class="navlink" href="#links">Sign in</a><a class="c-button-primary" href="#links">Sign up</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="tiles">
+      <h3>Product tiles (mega-menu)</h3>
+      <div class="card-c">
+        <div class="st"><span class="no">● Screenshot only</span> · ring and fill colours measured, tile dimensions approximated</div>
+        <div class="tiles" id="tilegrid"></div>
+      </div>
+      <h3>Reference capture</h3>
+      <img src="screenshots/desktop-1920-products-menu.png" alt="oneuptime.com at 1920 by 1080 with the Products menu open" style="width:100%;border:1px solid #E5E7EB;border-radius:12px">
+    </section>
+
+    <footer>Extracted from https://oneuptime.com for internal reference. All trademarks belong to OneUptime. Values come from computed styles. See DESIGN.md for the evidence and confidence notes.</footer>
+  </main>
+</div>
+
+<script>
+const sw = (id, items) => document.getElementById(id).innerHTML = items.map(([n,h,u]) =>
+  `<div class="sw"><div class="chip" style="background:${h}"></div><div class="lbl"><b>${n}</b><code>${h}</code>${u?`<div>${u}</div>`:''}</div></div>`).join('');
+sw('sw-brand', [['brand','#7ED957','logo dot only'],['brand-ink','#121212','wordmark'],['primary','#111827','CTA fill'],['primary-deep','#030712','deep CTA'],['primary-soft','#1F2937','pricing CTA'],['accent-indigo','#4F46E5'],['accent-violet','#9333EA'],['info','#2563EB']]);
+sw('sw-text', [['ink','#111827','17.74:1'],['ink-secondary','#374151','10.31:1'],['body','#4B5563','7.56:1'],['muted','#6B7280','4.83:1 AA'],['muted-subtle','#9CA3AF','2.54:1 fail'],['on-dark-muted','#D1D5DB','on #111827']]);
+sw('sw-surface', [['surface','#FFFFFF'],['surface-subtle','#F9FAFB'],['surface-muted','#F3F4F6'],['hairline','#E5E7EB'],['hairline-strong','#D1D5DB'],['surface-inverse','#111827']]);
+sw('sw-status', [['success','#059669'],['success-bright','#10B981'],['success-fill','#ECFDF5'],['danger','#E11D48'],['danger-bright','#F43F5E'],['danger-fill','#FFF1F2'],['warning','#D97706'],['warning-bright','#F59E0B'],['warning-fill','#FFFBEB'],['info-fill','#EFF6FF'],['violet-fill','#FAF5FF'],['data-viz','#34D399','1 page']]);
+
+const T = [
+  ['hero-display',72,600,1,'-2.52px','Know before your customers do.'],
+  ['display',60,600,1.1,'-1.5px','Observability, unified'],
+  ['display-alt',56,500,1.15,'-1.4px','Open source at heart'],
+  ['heading-xl',48,600,1,'-1.2px','Incident response'],
+  ['heading-lg',36,600,1.11,'-0.9px','Built for SRE teams'],
+  ['heading-md',30,600,1.2,'','Status pages'],
+  ['heading-sm',24,600,1.33,'-0.6px','On-call & alerts'],
+  ['title-lg',20,600,1.38,'','Smart routing & escalations'],
+  ['title',18,600,1.56,'','Distributed request tracing'],
+  ['title-sm',16,600,1.5,'','Uptime & synthetic checks'],
+  ['body-lg',20,400,1.4,'','One platform for monitoring and incident response.'],
+  ['body-md',18,400,1.78,'-0.18px','Detect, manage and resolve incidents faster.'],
+  ['body',16,400,1.5,'','Default paragraph text in the gray ladder.'],
+  ['ui',16,500,1.5,'','Products · Enterprise · Pricing'],
+  ['body-sm',14,400,1.63,'','Card descriptions and secondary copy.'],
+  ['button',14,500,1.43,'','Start monitoring free'],
+  ['label',14,600,1.43,'','Table header'],
+  ['caption',12,400,1.33,'','Updated 2 minutes ago'],
+  ['eyebrow',12,600,1.33,'0.6px','Products','uppercase'],
+  ['eyebrow-sm',11,600,1.5,'1.76px','Essentials','uppercase'],
+  ['code',14,400,1.43,'','GET /api/monitor 200 · 42ms','','mono'],
+];
+document.querySelector('#type tbody').innerHTML = T.map(([t,s,w,lh,ls,txt,tt,f]) =>
+  `<tr><td><code>${t}</code></td><td><div class="sample" style="font-family:${f?'var(--mono)':'var(--sans)'};font-size:${s}px;font-weight:${w};line-height:${lh};letter-spacing:${ls||'normal'};text-transform:${tt||'none'}">${txt}</div></td><td><code>${s}px · ${w} · ${lh}${ls?' · '+ls:''}</code></td></tr>`).join('');
+
+const S = [[2,381],[4,176],[6,146],[8,328],[10,337],[12,1510],[16,379],[20,2348],[24,524],[32,155],[48,31],[64,65],[128,63]];
+document.getElementById('spacebar').innerHTML = S.map(([v,c]) =>
+  `<div style="background:none"><div style="width:${Math.max(v,4)}px;height:${v}px;background:#111827;border-radius:2px;margin:0 auto"></div><span>${v}px<br>${c}×</span></div>`).join('');
+
+const tiles = [
+  ['Monitoring','Uptime & synthetic checks','#EFF6FF','#BFDBFE','#2563EB','◎'],
+  ['Status Page','Communicate incidents to users','#ECFDF5','#A7F3D0','#059669','✓'],
+  ['Incidents','Detect, manage & resolve','#FFF1F2','#FECDD3','#E11D48','△'],
+  ['Observability','Logs, metrics & traces in one','#FFFFFF','#C7D2FE','#4F46E5','◉'],
+  ['Logs','Fastest log ingest & search','#FFFBEB','#FED7AA','#D97706','≡'],
+  ['Metrics','Application & infra metrics','#FAF5FF','#DDD6FE','#9333EA','∿'],
+];
+document.getElementById('tilegrid').innerHTML = tiles.map(([n,d,bg,ring,ink,ic]) =>
+  `<div class="tile"><i style="background:${bg};box-shadow:0 0 0 1px ${ring};color:${ink}">${ic}</i><div><b>${n}</b><small>${d}</small></div></div>`).join('');
+</script>
+</body>
+</html>
