@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Renforts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; height: 100vh; min-height: 720px; display: flex; overflow: hidden; background: {{t.bg}}; color: {{t.text}}; font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased;">
+
+<aside style="flex: 0 0 {{sb.w}}; box-sizing: border-box; padding: 20px 12px; border-right: 1px solid {{t.line}}; background: {{t.side}}; display: flex; flex-direction: column; gap: 20px; position: relative; z-index: {{sb.z}}; overflow-y: {{sb.ovf}};">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 0 4px; height: 32px;">
+    <button type="button" aria-label="{{sb.toggleLabel}}" aria-expanded="{{sb.expanded}}" title="{{sb.toggleLabel}}" onClick="{{toggleSide}}" style="width: 32px; height: 32px; flex: 0 0 32px; border: 0; border-radius: 8px; background: transparent; color: {{t.muted}}; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z M9 3v18"></path><path d="{{sb.chevron}}"></path></svg>
+    </button>
+    <sc-if value="{{sb.open}}" hint-placeholder-val="{{ true }}">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="8.5" height="8.5" rx="2.2" fill="{{t.text}}"></rect><rect x="2" y="13.5" width="8.5" height="8.5" rx="2.2" fill="{{t.text}}"></rect><rect x="13.5" y="13.5" width="8.5" height="8.5" rx="2.2" fill="{{t.text}}"></rect><path d="M17.75 1.5 L19 5 L22.5 6.25 L19 7.5 L17.75 11 L16.5 7.5 L13 6.25 L16.5 5 Z" fill="{{t.accent}}"></path></svg>
+    <span style="font-size: 17px; font-weight: 600; letter-spacing: -0.03em;">planastre</span>
+    </sc-if>
+  </div>
+  <button type="button" aria-label="Rechercher" title="Rechercher" style="display: flex; align-items: center; justify-content: {{sb.justify}}; gap: 8px; height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: {{t.raised}}; box-shadow: inset 0 0 0 1px {{t.line}}; color: {{t.muted}}; font: inherit; font-size: 13px; cursor: pointer; text-align: left;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.search}}"></path></svg>
+    <sc-if value="{{sb.open}}" hint-placeholder-val="{{ true }}">
+    <span style="flex: 1 1 auto;">Rechercher</span>
+    <kbd style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; padding: 1px 6px; border-radius: 4px; box-shadow: inset 0 0 0 1px {{t.line2}}; color: {{t.muted}};">Ctrl K</kbd>
+    </sc-if>
+  </button>
+  <nav aria-label="Navigation principale" style="display: flex; flex-direction: column; gap: 20px;">
+    <sc-for list="{{nav}}" as="g" hint-placeholder-count="2">
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <sc-if value="{{sb.open}}" hint-placeholder-val="{{ true }}">
+        <div style="padding: 0 10px 6px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: {{t.muted}};">{{g.label}}</div>
+        </sc-if>
+        <sc-if value="{{sb.closed}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="height: 1px; margin: 0 8px 6px; background: {{t.line}};"></div></sc-if>
+        <sc-for list="{{g.items}}" as="it" hint-placeholder-count="5">
+          <a href="{{it.href}}" aria-current="{{it.current}}" aria-label="{{it.label}}" title="{{it.label}}" style="display: flex; align-items: center; justify-content: {{sb.justify}}; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: {{it.weight}}; background: {{it.bg}}; color: {{it.color}};">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{it.iconColor}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.icon}}"></path></svg>
+            <sc-if value="{{sb.open}}" hint-placeholder-val="{{ true }}">
+            <span style="flex: 1 1 auto;">{{it.label}}</span>
+            <sc-if value="{{it.hasBadge}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{it.badgeLabel}}" style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; background: {{it.badgeBg}}; color: {{it.badgeInk}};">{{it.badge}}</span></sc-if>
+            </sc-if>
+          </a>
+        </sc-for>
+      </div>
+    </sc-for>
+  </nav>
+  <div style="position: relative; margin-top: auto; display: flex; align-items: center; justify-content: {{sb.justify}}; gap: 4px; padding: {{sb.footPad}}; border-radius: 10px; box-shadow: inset 0 0 0 1px {{t.line}};">
+    <sc-if value="{{pm.open}}" hint-placeholder-val="{{ false }}">
+    <div id="profile-menu" role="menu" aria-label="Menu du profil" style="position: absolute; z-index: 30; left: {{pm.left}}; bottom: {{pm.bottom}}; width: 240px; padding: 6px; box-sizing: border-box; border-radius: 12px; background: {{t.surface}}; box-shadow: {{t.pop}}; display: flex; flex-direction: column; gap: 2px;">
+      <div style="display: flex; flex-direction: column; padding: 8px 10px 10px; margin-bottom: 4px; border-bottom: 1px solid {{t.line}}; line-height: 1.3;">
+        <span style="font-size: 13px; font-weight: 600;">{{me.name}}</span>
+        <span style="font-size: 12px; color: {{t.muted}};">{{me.role}} · {{me.id}}</span>
+      </div>
+      <sc-if value="{{pm.isAdmin}}" hint-placeholder-val="{{ true }}">
+      <a role="menuitem" href="{{pm.hrefCollab}}" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; margin-bottom: 4px; border-radius: 6px; background: {{t.accentSoft}}; color: {{t.accentInk}}; font-size: 13px; font-weight: 500; text-decoration: none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"></path></svg>
+        Basculer vers : Collaborateur
+      </a>
+      </sc-if>
+      <sc-for list="{{pm.items}}" as="it" hint-placeholder-count="3">
+        <sc-if value="{{it.isLink}}" hint-placeholder-val="{{ true }}">
+        <a role="menuitem" href="{{it.href}}" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 6px; color: {{t.text}}; font-size: 13px; text-decoration: none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.icon}}"></path></svg>
+          {{it.label}}
+        </a>
+        </sc-if>
+        <sc-if value="{{it.isBtn}}" hint-placeholder-val="{{ false }}">
+        <button type="button" role="menuitem" onClick="{{it.go}}" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: {{t.text}}; font: inherit; font-size: 13px; text-align: left; cursor: pointer;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.icon}}"></path></svg>
+          {{it.label}}
+        </button>
+        </sc-if>
+      </sc-for>
+      <span role="separator" style="height: 1px; margin: 4px 0; background: {{t.line}};"></span>
+      <a role="menuitem" href="{{hrefLogout}}" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 6px; color: {{t.dangerInk}}; font-size: 13px; text-decoration: none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pm.icLogout}}"></path></svg>
+        Se déconnecter
+      </a>
+    </div>
+    </sc-if>
+    <button type="button" aria-haspopup="menu" aria-expanded="{{pm.expanded}}" aria-controls="profile-menu" aria-label="{{pm.label}}" title="{{pm.label}}" onClick="{{pm.toggle}}" style="flex: {{pm.flex}}; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;">
+      <span style="width: 32px; height: 32px; flex: 0 0 32px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; background: {{t.accentSoft}}; color: {{t.accentInk}}; box-shadow: {{pm.ring}}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600;">{{me.id}}</span>
+      <sc-if value="{{sb.open}}" hint-placeholder-val="{{ true }}">
+      <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.3;">
+        <span style="font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{me.name}}</span>
+        <span style="font-size: 12px; color: {{t.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{me.role}}</span>
+      </span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pm.icChevron}}"></path></svg>
+      </sc-if>
+    </button>
+  </div>
+</aside>
+
+<main style="flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column;">
+  <header style="flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 32px; min-height: 60px; box-sizing: border-box; border-bottom: 1px solid {{t.line}};">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: {{t.muted}};">
+      <span>Planification</span>
+      <span aria-hidden="true">/</span>
+      <span style="color: {{t.text}}; font-weight: 500;">Renforts</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <a href="{{themeHref}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="width: 36px; height: 36px; border-radius: 8px; color: {{t.muted}}; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{themeIcon}}"></path></svg>
+      </a>
+      <button type="button" aria-label="Notifications, 4 non lues" title="Notifications" aria-haspopup="dialog" aria-expanded="{{nt.expanded}}" onClick="{{nt.toggle}}" style="position: relative; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: {{t.muted}}; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"></path></svg>
+        <span aria-hidden="true" style="position: absolute; top: 8px; right: 9px; width: 7px; height: 7px; border-radius: 9999px; background: {{t.danger}}; box-shadow: 0 0 0 2px {{t.bg}};"></span>
+      </button>
+      <a href="{{hrefAbsence}}" style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 8px; background: {{t.pri}}; color: {{t.onPri}}; font-size: 14px; font-weight: 500; text-decoration: none; box-shadow: inset 0 0 0 1px {{t.line2}}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.plus}}"></path></svg>
+        Déclarer une absence
+      </a>
+    </div>
+  </header>
+
+  <div style="flex: 1 1 auto; min-height: 0; padding: 24px 32px 20px; display: flex; flex-direction: column; gap: 16px;">
+    <div style="flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+      <div style="max-width: 640px;">
+        <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.035em;">Renforts</h1>
+        <p style="margin: 4px 0 0; color: {{t.muted}};">Cliquez une demi-journée de la grille pour ajouter un renfort. Il s'ajoute à l'astreinte calculée et comble les trous.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+        <div style="display: flex; align-items: center; border-radius: 8px; box-shadow: inset 0 0 0 1px {{t.line2}};">
+          <button type="button" aria-label="Semaine précédente" disabled="{{prevDisabled}}" onClick="{{goPrev}}" style="width: 36px; height: 36px; border: 0; background: transparent; color: {{prevColor}}; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.left}}"></path></svg></button>
+          <span aria-live="polite" style="padding: 0 6px; font-weight: 500; min-width: 196px; text-align: center;">{{weekLabel}}</span>
+          <button type="button" aria-label="Semaine suivante" disabled="{{nextDisabled}}" onClick="{{goNext}}" style="width: 36px; height: 36px; border: 0; background: transparent; color: {{nextColor}}; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.right}}"></path></svg></button>
+        </div>
+        <button type="button" aria-pressed="{{thisWeekPressed}}" onClick="{{goThisWeek}}" style="height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; box-shadow: inset 0 0 0 1px {{t.line2}}; color: {{t.text2}}; font: inherit; font-weight: 500; cursor: pointer;">Cette semaine</button>
+      </div>
+    </div>
+
+    <sc-if value="{{hasGap}}" hint-placeholder-val="{{ true }}">
+      <div role="alert" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 12px; background: {{t.dangerSoft}}; box-shadow: inset 0 0 0 1px {{t.dangerLine}};">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.danger}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.warn}}"></path></svg>
+        <div style="flex: 1 1 360px; min-width: 0;">
+          <div style="font-weight: 600;">{{gap.title}}</div>
+          <div style="color: {{t.text2}}; font-size: 13px;">{{gap.detail}}</div>
+        </div>
+        <button type="button" onClick="{{gap.go}}" style="height: 34px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; box-shadow: inset 0 0 0 1px {{t.dangerLine}}; color: {{t.dangerInk}}; font: inherit; font-weight: 600; font-size: 13px; cursor: pointer;">{{gap.cta}}</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{noGap}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: {{t.okSoft}}; color: {{t.text2}};">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.ok}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.check}}"></path></svg>
+        <span>Plus aucun trou d'ici au 30 novembre.</span>
+      </div>
+    </sc-if>
+
+    <div style="flex: 1 1 auto; min-height: 0; display: flex; gap: 20px;">
+      <section aria-label="Grille des renforts" style="flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; border-radius: 12px; background: {{t.surface}}; box-shadow: {{t.shadow}}; overflow: hidden;">
+        <div tabindex="0" role="grid" aria-label="Renforts de la semaine, défilable dans les deux sens" style="flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: {{t.line2}} transparent; outline-offset: -2px;">
+          <div style="width: {{gridW}};">
+
+            <div role="rowgroup" style="position: sticky; top: 0; z-index: 3;">
+              <div role="row" style="display: grid; grid-template-columns: {{cols}}; grid-template-rows: 34px 22px; background: {{t.surface}}; border-bottom: 1px solid {{t.line2}};">
+                <div role="columnheader" style="grid-column: 1; grid-row: 1 / span 2; position: sticky; left: 0; z-index: 2; display: flex; align-items: flex-end; padding: 0 16px 6px; background: {{t.surface}}; box-shadow: 1px 0 0 {{t.line}}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: {{t.muted}}; width: 124px; height: 51px">TMA · escalade</div>
+                <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+                  <div role="columnheader" title="{{d.tip}}" style="grid-row: 1; grid-column: span 2; display: flex; align-items: center; justify-content: center; gap: 6px; border-left: 1px solid {{t.line2}}; background: {{d.bg}};">
+                    <span style="font-size: 12px; font-weight: {{d.fw}}; color: {{d.color}};">{{d.label}}</span>
+                    <sc-if value="{{d.fer}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 600; color: {{t.accentInk}};">férié</span></sc-if>
+                  </div>
+                </sc-for>
+                <sc-for list="{{halfHeads}}" as="hh" hint-placeholder-count="14">
+                  <div role="columnheader" aria-label="{{hh.full}}" style="grid-row: 2; display: flex; align-items: center; justify-content: center; border-left: 1px solid {{hh.bl}}; background: {{hh.bg}}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.06em; color: {{t.muted}};">{{hh.label}}</div>
+                </sc-for>
+              </div>
+            </div>
+
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="13">
+              <div role="row" style="display: grid; grid-template-columns: {{cols}}; border-bottom: 1px solid {{t.line}};">
+                <div role="rowheader" style="position: sticky; left: 0; z-index: 1; padding: 8px 14px 8px 16px; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; background: {{t.surface}}; box-shadow: 1px 0 0 {{t.line}};">
+                  <span style="font-size: 13px; font-weight: 600; line-height: 1.25;">{{r.name}}</span>
+                  <span title="{{r.chainTip}}" style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; line-height: 1.4; color: {{t.muted}};">{{r.chain}}</span>
+                  <span style="font-size: 10px; color: {{t.muted}};">{{r.cal}}</span>
+                </div>
+                <sc-for list="{{r.cells}}" as="c" hint-placeholder-count="14">
+                  <div role="gridcell" style="min-width: 0; padding: 3px; box-sizing: border-box; border-left: 1px solid {{c.bl}}; background: {{c.colBg}};">
+                    <sc-if value="{{c.off}}" hint-placeholder-val="{{ false }}">
+                      <div title="{{c.offTip}}" style="height: 100%; min-height: 76px; box-sizing: border-box; border-radius: 8px; background: {{c.offBg}}; display: flex; align-items: center; justify-content: center; font-size: 10px; color: {{t.muted}};">{{c.offText}}</div>
+                    </sc-if>
+                    <sc-if value="{{c.on}}" hint-placeholder-val="{{ true }}">
+                      <button type="button" aria-pressed="{{c.pressed}}" aria-label="{{c.aria}}" onClick="{{c.pick}}" style="width: 100%; height: 100%; min-height: 76px; box-sizing: border-box; padding: 5px 5px 4px 6px; border: 0; border-radius: 8px; background: {{c.bg}}; box-shadow: {{c.ring}}; color: {{t.text}}; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px;">
+                        <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; line-height: 15px; white-space: nowrap; color: {{c.autoColor}};">{{c.auto}}</span>
+                        <span style="font-size: 10px; line-height: 14px; font-weight: 600; color: {{c.subColor}};">{{c.sub}}</span>
+                        <span style="margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 2px;">
+                          <span style="display: flex; flex-wrap: wrap; gap: 2px; min-width: 0;">
+                            <sc-for list="{{c.chips}}" as="ch" hint-placeholder-count="1">
+                              <span title="{{ch.tip}}" style="display: inline-flex; align-items: center; height: 20px; padding: 0 5px; border-radius: 5px; background: {{t.accentSoft}}; box-shadow: inset 0 0 0 1px {{t.accent}}; color: {{t.accentInk}}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; white-space: nowrap;">+ {{ch.id}}</span>
+                            </sc-for>
+                          </span>
+                          <span aria-hidden="true" style="width: 28px; height: 28px; flex: 0 0 28px; box-sizing: border-box; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; border: 1px dashed {{c.plusLine}}; color: {{c.plusColor}};">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.plus}}"></path></svg>
+                          </span>
+                        </span>
+                      </button>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 10px 16px; border-top: 1px solid {{t.line}}; font-size: 12px; color: {{t.text2}};">
+          <span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: {{t.muted}};">auto · LGA</span> astreinte calculée (premier disponible)</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-flex; align-items: center; height: 18px; padding: 0 5px; border-radius: 5px; background: {{t.accentSoft}}; box-shadow: inset 0 0 0 1px {{t.accent}}; color: {{t.accentInk}}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600;">+ HFA</span>Renfort</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 14px; border-radius: 4px; background: {{t.dangerSoft}}; box-shadow: inset 0 0 0 1px {{t.dangerLine}};"></span>Trou : aucun disponible</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 14px; border-radius: 4px; background: {{t.warnSoft}};"></span>seul : une seule personne</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 14px; border-radius: 4px; box-shadow: inset 0 0 0 1px {{t.warn}};"></span>Trou si validé</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 14px; border-radius: 4px; background: {{t.off}}; box-shadow: inset 0 0 0 1px {{t.line}};"></span>Pas d'astreinte ce jour (week-end, férié)</span>
+          <span style="color: {{t.muted}};">MAT = matin · APM = après-midi</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position: absolute; right: 32px; bottom: 28px; z-index: 10; display: flex; align-items: center; gap: 12px; max-width: 520px; padding: 10px 10px 10px 16px; border-radius: 12px; background: {{t.sec}}; color: {{t.onSec}}; box-shadow: {{t.pop}}; font-size: 13px;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 18px;"><path d="{{ic.check}}"></path></svg>
+    <span style="flex: 1 1 auto;">{{toast}}</span>
+    <button type="button" onClick="{{undo}}" style="height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: {{t.onSec}}; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer;">Annuler</button>
+    <button type="button" aria-label="Fermer le message" onClick="{{closeToast}}" style="width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: {{t.onSec}}; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.x}}"></path></svg></button>
+  </div>
+</sc-if>
+<sc-if value="{{nt.open}}" hint-placeholder-val="{{ false }}">
+  <dc-import name="NotifPanel" theme="{{nt.theme}}" on-close="{{nt.close}}" on-renfort="{{nt.renfort}}" hint-size="100%,100%"></dc-import>
+</sc-if>
+<sc-if value="{{rs.open}}" hint-placeholder-val="{{ false }}">
+  <dc-import name="RenfortSheet" theme="{{rs.theme}}" tma="{{rs.tma}}" day="{{rs.day}}" halves="{{rs.halves}}" added="{{rs.added}}" on-close="{{rs.close}}" on-added="{{rs.onAdded}}" hint-size="100%,100%"></dc-import>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  tk() {
+    if (this.props.theme === 'light') return {
+      bg: '#F9FAFB', side: '#FFFFFF', surface: '#FFFFFF', raised: '#F3F4F6', cell: '#F3F4F6',
+      line: '#E5E7EB', line2: '#D1D5DB', field: '#8B919C', text: '#111827', text2: '#374151', muted: '#4B5563',
+      accent: '#4F46E5', accentSoft: '#EEF2FF', accentInk: '#4338CA', onAccent: '#FFFFFF',
+      pri: '#4F46E5', onPri: '#FFFFFF', sec: '#111827', onSec: '#FFFFFF',
+      danger: '#E11D48', dangerSoft: '#FFF1F2', dangerLine: '#FDA4AF', dangerInk: '#BE123C', dangerStripe: 'rgba(225,29,72,0.16)',
+      warn: '#B45309', warnSoft: '#FEF3C7', warnInk: '#92400E',
+      ok: '#047857', okSoft: '#ECFDF5', okInk: '#065F46',
+      today: 'rgba(79,70,229,0.06)', closed: 'rgba(17,24,39,0.08)', scrim: 'rgba(17,24,39,0.40)',
+      shadow: '0 0 0 1px #E5E7EB, 0 1px 2px 0 rgba(0,0,0,0.05)',
+      pop: '0 0 0 1px #E5E7EB, 0 12px 32px -8px rgba(17,24,39,0.18)',
+      abs: { fill: '#BFDBFE', ring: '#3B82F6', ink: '#1E3A8A' },
+      mi: { fill: '#99F6E4', ring: '#0D9488', ink: '#134E4A' },
+      me: { fill: '#FED7AA', ring: '#EA580C', ink: '#7C2D12' },
+      bar: '#6B7280', monthLine: '#9CA3AF', faint: '#C4C8CF',
+      off: 'repeating-linear-gradient(135deg, #ECEEF1 0 4px, #FFFFFF 4px 8px)'
+    };
+    return {
+      bg: '#030712', side: '#030712', surface: '#0B0F19', raised: '#111827', cell: 'rgba(255,255,255,0.035)',
+      line: 'rgba(255,255,255,0.08)', line2: 'rgba(255,255,255,0.14)', field: 'rgba(255,255,255,0.36)', text: '#F9FAFB', text2: '#D1D5DB', muted: '#9CA3AF',
+      accent: '#818CF8', accentSoft: 'rgba(129,140,248,0.14)', accentInk: '#C7D2FE', onAccent: '#030712',
+      pri: '#818CF8', onPri: '#030712', sec: '#F9FAFB', onSec: '#030712',
+      danger: '#FB7185', dangerSoft: 'rgba(251,113,133,0.12)', dangerLine: 'rgba(251,113,133,0.40)', dangerInk: '#FECDD3', dangerStripe: 'rgba(251,113,133,0.18)',
+      warn: '#FBBF24', warnSoft: 'rgba(251,191,36,0.12)', warnInk: '#FDE68A',
+      ok: '#34D399', okSoft: 'rgba(52,211,153,0.10)', okInk: '#A7F3D0',
+      today: 'rgba(129,140,248,0.07)', closed: 'rgba(255,255,255,0.06)', scrim: 'rgba(3,7,18,0.62)',
+      shadow: '0 0 0 1px rgba(255,255,255,0.07)',
+      pop: '0 0 0 1px rgba(255,255,255,0.12), 0 16px 40px -8px rgba(0,0,0,0.7)',
+      abs: { fill: 'rgba(96,165,250,0.30)', ring: 'rgba(96,165,250,0.70)', ink: '#BFDBFE' },
+      mi: { fill: 'rgba(45,212,191,0.26)', ring: 'rgba(45,212,191,0.65)', ink: '#99F6E4' },
+      me: { fill: 'rgba(251,146,60,0.28)', ring: 'rgba(251,146,60,0.70)', ink: '#FED7AA' },
+      bar: 'rgba(255,255,255,0.45)', monthLine: 'rgba(255,255,255,0.30)', faint: 'rgba(255,255,255,0.22)',
+      off: 'repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 4px, transparent 4px 8px)'
+    };
+  }
+  icons() {
+    return {
+      home: 'M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25',
+      phone: 'M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z',
+      clock: 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z',
+      cal: 'M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5',
+      sun: 'M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z',
+      check: 'M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+      shield: 'M12 9v3.75m0-10.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.75c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.249-8.25-3.286zm0 13.036h.008v.008H12v-.008z',
+      swap: 'M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5',
+      users: 'M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z',
+      grid: 'M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z',
+      search: 'M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z',
+      moon: 'M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z',
+      plus: 'M12 4.5v15m7.5-7.5h-15',
+      left: 'M15.75 19.5L8.25 12l7.5-7.5',
+      right: 'M8.25 4.5l7.5 7.5-7.5 7.5',
+      x: 'M6 18L18 6M6 6l12 12',
+      info: 'M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z',
+      warn: 'M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z'
+    };
+  }
+  href(k) {
+    const L = this.props.theme === 'light';
+    if (k === 'Main') return L ? 'Planning-clair.dc.html' : 'Main.dc.html';
+    return L ? k + '-clair.dc.html' : k + '.dc.html';
+  }
+  nav(t, active, role) {
+    const P = this.icons();
+    const mk = (id, file, label, icon, badge, tone) => {
+      const on = id === active;
+      return { label, icon, href: this.href(file), current: on ? 'page' : undefined,
+        bg: on ? t.raised : 'transparent', color: on ? t.text : t.muted, iconColor: on ? t.accent : t.muted,
+        weight: on ? '500' : '400', badge: badge || '', hasBadge: !!badge,
+        badgeBg: tone === 'danger' ? t.dangerSoft : t.accentSoft, badgeInk: tone === 'danger' ? t.dangerInk : t.accentInk,
+        badgeLabel: !badge ? '' : tone === 'danger' ? badge + ' trous dans les 30 prochains jours' : badge + ' demandes à valider' };
+    };
+    // Profil Utilisateur (collaborateur) : son espace, le planning et les astreintes en lecture, ses absences.
+    if (role === 'user') return [
+      { label: 'Mon espace', items: [
+        mk('moi', 'Collaborateur', 'Mon espace', P.home),
+        mk('planning', 'Main', 'Planning', P.cal),
+        mk('astreintes', 'Astreintes', 'Astreintes', P.phone),
+        mk('absence', 'Collaborateur', 'Absences', P.sun) ] }
+    ];
+    return [
+      { label: 'Planification', items: [
+        mk('accueil', 'Accueil', 'Accueil', P.home),
+        mk('planning', 'Main', 'Planning', P.cal),
+        mk('astreintes', 'Astreintes', 'Astreintes', P.phone),
+        mk('absence', 'Absences', 'Absences', P.sun),
+        mk('validation', 'Validation', 'À valider', P.check, '4', 'accent'),
+        mk('couverture', 'Couverture', 'Couverture', P.shield, '3', 'danger'),
+        mk('renforts', 'Attributions', 'Renforts', P.swap) ] },
+      { label: 'Paramètres', items: [
+        mk('users', 'Utilisateurs', 'Utilisateurs et droits', P.users),
+        mk('tma', 'TMA', 'TMA et calendriers', P.grid) ] }
+    ];
+  }
+  // Données de référence (spec §4), calcul copié de Main.dc.html.
+  data() {
+    const WEEK = [1, 2, 3, 4, 5];
+    const FERIES = [1101, 1111];
+    const days = [];
+    [[9, 31], [10, 30]].forEach(([m, n]) => {
+      for (let d = 1; d <= n; d++) days.push({ k: (m + 1) * 100 + d, d, m: m + 1, wd: new Date(2026, m, d).getDay() });
+    });
+    const people = [
+      ['CLE', 'Claire Lefèvre'], ['ADS', 'Antoine Desmarais'], ['MDU', 'Marie Dubois'], ['TBE', 'Thomas Bernard'],
+      ['LGA', 'Léa Garnier'], ['NPE', 'Nicolas Petit'], ['SRO', 'Sophie Roux'], ['HFA', 'Hugo Fabre'],
+      ['CMA', 'Camille Martin'], ['YBL', 'Yanis Blanc'], ['EVI', 'Emma Vincent'], ['PGI', 'Paul Girard']
+    ];
+    const nBase = people.length;
+    const tmas = [
+      { id: 'fin', name: 'Finance', chain: ['ADS', 'MDU', 'TBE'], closed: [], wd: WEEK },
+      { id: 'rh', name: 'RH', chain: ['LGA', 'NPE'], closed: [], wd: WEEK },
+      { id: 'pc', name: 'Portail Client', chain: ['SRO', 'HFA', 'CMA'], closed: [1002], wd: [0, 1, 2, 3, 4, 5, 6], ferie: true },
+      { id: 'log', name: 'Logistique', chain: ['YBL', 'EVI', 'TBE'], closed: [], wd: [1, 2, 3, 4, 5, 6] },
+      { id: 'paie', name: 'Paie', chain: ['PGI', 'LGA'], closed: [1030], wd: WEEK }
+    ];
+    [
+      ['ach', 'Achats', [['JMO', 'Julien Moreau'], ['SLA', 'Sarah Laurent'], ['KSI', 'Kevin Simon'], ['IMI', 'Inès Michel'], ['MLE', 'Maxime Lefebvre']]],
+      ['jur', 'Juridique', [['CRO', 'Chloé Rousseau'], ['ADA', 'Alexandre David'], ['MBE', 'Manon Bertrand'], ['LMO', 'Lucas Morel'], ['PFO', 'Pauline Fournier']]],
+      ['crm', 'CRM', [['RBO', 'Romain Bonnet'], ['JDU', 'Julie Dupont'], ['MLA', 'Mathieu Lambert'], ['OFO', 'Océane Fontaine'], ['FCH', 'Florian Chevalier']]],
+      ['data', 'Data et BI', [['LRO', 'Laura Robin'], ['QMA', 'Quentin Masson'], ['CSA', 'Clara Sanchez'], ['BMU', 'Benoît Muller'], ['EHE', 'Élise Henry']]],
+      ['tres', 'Trésorerie', [['SPE', 'Sébastien Perrin'], ['AMO', 'Anaïs Morin'], ['DMA', 'Damien Mathieu'], ['LCL', 'Lucie Clément'], ['VGA', 'Vincent Gauthier']]],
+      ['fact', 'Facturation', [['MLO', 'Mélanie Lopez'], ['AFO', 'Arnaud Fontaine'], ['CME', 'Céline Mercier'], ['GBL', 'Guillaume Blanchard'], ['NGA', 'Noémie Garcia']]],
+      ['qual', 'Qualité', [['OFA', 'Olivier Faure'], ['MAN', 'Margaux André'], ['TLE', 'Thibault Lemoine'], ['JLE', 'Justine Leclerc'], ['AGA', 'Adrien Gaillard']]],
+      ['intra', 'Intranet', [['CBR', 'Charlotte Brun'], ['JPI', 'Jérôme Picard'], ['ARO', 'Amandine Roger'], ['FCO', 'Fabien Colin'], ['SAR', 'Solène Arnaud']]]
+    ].forEach(([id, name, mem]) => {
+      tmas.push({ id, name, chain: mem.map((m) => m[0]), closed: [], wd: WEEK });
+      mem.forEach((m) => people.push(m));
+    });
+    const DEFAULT = { wd: WEEK };
+    const works = (tm, x) => tm.wd.indexOf(x.wd) >= 0 && (FERIES.indexOf(x.k) < 0 || !!tm.ferie);
+    const abs = [
+      { p: 'ADS', a: 1012, b: 1016, k: 'abs', l: 'congés' },
+      { p: 'ADS', a: 1106, b: 1106, k: 'abs', l: 'RTT' },
+      { p: 'MDU', a: 1006, b: 1008, k: 'me', l: 'mission externe' },
+      { p: 'MDU', a: 1123, b: 1127, k: 'abs', l: 'congés' },
+      { p: 'TBE', a: 1009, b: 1009, k: 'abs', l: 'RTT' },
+      { p: 'TBE', a: 1026, b: 1030, k: 'abs', l: 'congés', w: 1 },
+      { p: 'TBE', a: 1109, b: 1110, k: 'me', l: 'mission externe' },
+      { p: 'LGA', a: 1019, b: 1020, k: 'mi', l: 'mission interne' },
+      { p: 'LGA', a: 1117, b: 1117, k: 'mi', l: 'mission interne' },
+      { p: 'NPE', a: 1019, b: 1023, k: 'abs', l: 'congés' },
+      { p: 'NPE', a: 1130, b: 1130, k: 'abs', l: 'congés' },
+      { p: 'SRO', a: 1124, b: 1124, k: 'abs', l: 'RTT' },
+      { p: 'HFA', a: 1002, b: 1002, k: 'abs', l: 'absence' },
+      { p: 'HFA', a: 1028, b: 1028, k: 'abs', l: 'congés' },
+      { p: 'HFA', a: 1102, b: 1106, k: 'abs', l: 'congés' },
+      { p: 'CMA', a: 1026, b: 1028, k: 'me', l: 'mission externe' },
+      { p: 'CMA', a: 1023, b: 1023, h: 'pm', k: 'abs', l: 'congés' },
+      { p: 'CMA', a: 1116, b: 1119, k: 'me', l: 'mission externe' },
+      { p: 'YBL', a: 1013, b: 1015, k: 'me', l: 'mission externe' },
+      { p: 'YBL', a: 1029, b: 1030, k: 'me', l: 'mission externe' },
+      { p: 'YBL', a: 1112, b: 1113, k: 'abs', l: 'congés' },
+      { p: 'EVI', a: 1026, b: 1030, k: 'abs', l: 'congés', w: 1 },
+      { p: 'EVI', a: 1120, b: 1120, k: 'abs', l: 'RTT' },
+      { p: 'PGI', a: 1016, b: 1016, h: 'am', k: 'abs', l: 'RTT' },
+      { p: 'PGI', a: 1102, b: 1102, k: 'abs', l: 'RTT', w: 1 },
+      { p: 'PGI', a: 1116, b: 1120, k: 'abs', l: 'congés' },
+      { p: 'CLE', a: 1030, b: 1030, k: 'abs', l: 'congés' },
+      { p: 'CLE', a: 1113, b: 1113, k: 'abs', l: 'congés' }
+    ];
+    // Temps partiel de Sophie Roux le mercredi après-midi : validé en octobre, en attente en novembre.
+    days.forEach((x) => {
+      if (x.wd !== 3) return;
+      const r = { p: 'SRO', a: x.k, b: x.k, h: 'pm', k: 'abs', l: 'temps partiel' };
+      if (x.m === 11) r.w = 1;
+      abs.push(r);
+    });
+    // Absences des 40 collaborateurs des nouvelles TMA (même génération que Main).
+    const W = days.filter((x) => works(DEFAULT, x));
+    const KINDS = [['abs', 'congés'], ['mi', 'mission interne'], ['abs', 'RTT'], ['me', 'mission externe'], ['abs', 'congés']];
+    people.slice(nBase).forEach(([p], i) => {
+      const k1 = KINDS[i % 5];
+      const i1 = (i * 5 + 2) % W.length;
+      const n1 = k1[1] === 'RTT' ? 1 : 1 + (i * 3) % 5;
+      abs.push({ p, a: W[i1].k, b: W[Math.min(i1 + n1 - 1, W.length - 1)].k, k: k1[0], l: k1[1] });
+      const i2 = (i * 7 + 23) % W.length;
+      if (i % 4 === 1) abs.push({ p, a: W[i2].k, b: W[i2].k, h: i % 8 === 1 ? 'am' : 'pm', k: 'abs', l: 'RTT' });
+      else { const k2 = KINDS[(i + 3) % 5]; abs.push({ p, a: W[i2].k, b: W[Math.min(i2 + (i % 3), W.length - 1)].k, k: k2[0], l: k2[1] }); }
+      if (i % 13 === 6) W.forEach((x) => { if (x.wd === 5) abs.push({ p, a: x.k, b: x.k, h: 'pm', k: 'abs', l: 'temps partiel' }); });
+    });
+    const renf = { 'rh-1019-am': 'HFA', 'rh-1019-pm': 'HFA', 'pc-1021-pm': 'MDU', 'log-1031-am': 'ADS', 'log-1031-pm': 'ADS' };
+    const names = {};
+    people.forEach(([id, n]) => { names[id] = n; });
+    return { FERIES, days, tmas, works, abs, renf, names };
+  }
+  // Sheet partagé « Ajouter un renfort » : il lit et complète les renforts ajoutés sur cet écran.
+  rsVals() {
+    const s = this.state || {};
+    const r = s.rs || null;
+    return { rs: {
+      open: !!r, theme: this.props.theme === 'light' ? 'light' : 'dark',
+      tma: r ? r.tma : 'rh', day: r ? r.day : 1020, halves: r ? r.halves : 'both', added: s.added || {},
+      close: () => this.setState({ rs: null }),
+      onAdded: (res) => { const nx = Object.assign({}, (this.state && this.state.added) || {}); res.keys.forEach((k) => { nx[k] = (nx[k] || []).concat([res.who]); }); this.setState({ rs: null, added: nx, toast: res }); }
+    } };
+  }
+  // Panneau partagé des notifications (NotifPanel.dc.html), ouvert depuis la cloche de l'en-tête.
+  ntVals() {
+    const s = this.state || {};
+    const open = s.ntOpen === undefined ? !!this.props.notif : !!s.ntOpen;
+    return { nt: {
+      open, expanded: open ? 'true' : 'false', theme: this.props.theme === 'light' ? 'light' : 'dark',
+      toggle: () => this.setState({ ntOpen: !open, profileMenu: false }),
+      close: () => this.setState({ ntOpen: false }),
+      renfort: (tma, day, halves) => this.setState({ ntOpen: false, rs: { tma, day, halves }, rsToast: null })
+    } };
+  }
+  renderVals() {
+    const b = this.baseVals();
+    return Object.assign(b, this.sideVals(b), this.rsVals(), this.ntVals());
+  }
+
+  // Sidebar (repli, menu du profil, déconnexion) et bouton de thème de l'en-tête.
+  sideVals(b) {
+    const S = this.state || {};
+    const open = !S.sideClosed;
+    const menu = !!S.profileMenu;
+    const L = this.props.theme === 'light';
+    const t = b.t;
+    const me = b.me || { id: 'CLE', name: 'Claire Lefèvre', role: 'Administratrice' };
+    const self = 'Attributions';
+    const other = self === 'Main' ? (L ? 'Main.dc.html' : 'Planning-clair.dc.html') : (L ? self + '.dc.html' : self + '-clair.dc.html');
+    const P = {
+      user: 'M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z',
+      cal: 'M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5',
+      bell: 'M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0',
+      logout: 'M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9',
+      updown: 'M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9',
+      sun: 'M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z',
+      moon: 'M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z'
+    };
+    // Dans Mon espace, les deux premières entrées changent d'onglet ; ailleurs, elles ouvrent Mon espace.
+    const here = self === 'Collaborateur';
+    const item = (label, icon, file, tab) => (here && tab
+      ? { label, icon, isLink: false, isBtn: true, go: () => this.setState({ tab, profileMenu: false }) }
+      : { label, icon, isLink: true, isBtn: false, href: this.href(file) });
+    return {
+      sb: {
+        open, closed: !open, expanded: open ? 'true' : 'false',
+        w: open ? '232px' : '64px', justify: open ? 'flex-start' : 'center',
+        footPad: open ? '10px' : '4px',
+        toggleLabel: open ? 'Replier le menu' : 'Déplier le menu',
+        chevron: open ? 'M16 15l-3-3 3-3' : 'M13 9l3 3-3 3',
+        z: menu ? '40' : 'auto', ovf: menu ? 'visible' : 'auto'
+      },
+      toggleSide: () => this.setState({ sideClosed: open, profileMenu: false }),
+      me,
+      themeHref: other, themeIcon: L ? P.moon : P.sun, themeLabel: L ? 'Passer au thème sombre' : 'Passer au thème clair',
+      hrefLogout: this.href('Connexion'),
+      pm: {
+        open: menu, expanded: menu ? 'true' : 'false', toggle: () => this.setState({ profileMenu: !menu }),
+        label: 'Menu du profil, ' + me.name, flex: open ? '1 1 auto' : '0 0 auto',
+        left: open ? '0' : 'calc(100% + 8px)', bottom: open ? 'calc(100% + 8px)' : '0',
+        ring: menu ? '0 0 0 2px ' + t.accent : 'none',
+        icLogout: P.logout, icChevron: P.updown,
+        // Compte administrateur : bascule vers sa vue collaborateur (Espace collaborateur, rôle admin).
+        isAdmin: /^Admin/.test(me.role || ''), hrefCollab: this.href('Collaborateur-admin'),
+        items: [
+          item('Mon compte', P.user, 'Collaborateur', 'compte'),
+          item('Mes absences', P.cal, 'Collaborateur', 'absences'),
+          { label: 'Préférences de notifications', icon: P.bell, isLink: false, isBtn: true, go: () => this.setState({ ntOpen: true, profileMenu: false }) }
+        ]
+      }
+    };
+  }
+
+  baseVals() {
+    const t = this.tk();
+    const s = this.state || {};
+    const L = this.props.theme === 'light';
+    const P = this.icons();
+    const { FERIES, days: PERIOD, tmas, works, abs, renf, names } = this.data();
+    const TODAY = 1019;
+    const DN = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+    const DF = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    const MN = { 9: 'sept.', 10: 'oct.', 11: 'nov.', 12: 'déc.' };
+    const MF = { 9: 'septembre', 10: 'octobre', 11: 'novembre', 12: 'décembre' };
+    const HL = { am: 'matin', pm: 'après-midi' };
+    const HALVES = ['am', 'pm'];
+    const NW = 10; // semaines du lun. 28 sept. au lun. 30 nov.
+    const WEEK0 = 3; // semaine du 19 octobre
+    const DEF_SEL = { tm: 'rh', k: 1020, hs: ['am', 'pm'] };
+
+    const dayOf = (date) => { const m = date.getMonth() + 1; const d = date.getDate(); return { k: m * 100 + d, d, m, wd: date.getDay(), inP: m === 10 || m === 11 }; };
+    const weekDays = (i) => [0, 1, 2, 3, 4, 5, 6].map((j) => dayOf(new Date(2026, 8, 28 + 7 * i + j)));
+    const weekOf = (k) => Math.floor((Date.UTC(2026, Math.floor(k / 100) - 1, k % 100) - Date.UTC(2026, 8, 28)) / 864e5 / 7);
+    const xOf = (k) => dayOf(new Date(2026, Math.floor(k / 100) - 1, k % 100));
+    const dnum = (d) => (d === 1 ? '1er' : String(d));
+    const label = (x) => DN[x.wd] + ' ' + dnum(x.d) + ' ' + MN[x.m];
+    const full = (x) => DF[x.wd] + ' ' + dnum(x.d) + ' ' + MF[x.m];
+    const hsText = (hs) => (hs.length === 2 ? 'toute la journée' : HL[hs[0]]);
+    const tmById = {};
+    tmas.forEach((tm) => { tmById[tm.id] = tm; });
+
+    const week = typeof s.week === 'number' ? s.week : WEEK0;
+    const added = s.added || {};
+    const sel = s.sel || DEF_SEL;
+    const selTm = tmById[sel.tm];
+    const selX = xOf(sel.k);
+
+    const find = (p, k, h, pend) => abs.find((x) => x.p === p && k >= x.a && k <= x.b && (!x.h || x.h === h) && (pend || !x.w));
+    const renfOf = (key) => (renf[key] ? [renf[key]] : []).concat(added[key] || []);
+    const status = (tm, x, h) => {
+      if (!x.inP || !works(tm, x)) return { kind: 'off' };
+      if (tm.closed.indexOf(x.k) >= 0) return { kind: 'closed' };
+      const key = tm.id + '-' + x.k + '-' + h;
+      const av = tm.chain.filter((p) => !find(p, x.k, h, false));
+      const avP = tm.chain.filter((p) => !find(p, x.k, h, true));
+      const r = renfOf(key);
+      const n = av.length + r.length;
+      const nP = avP.length + r.length;
+      return { kind: n === 0 ? 'gap' : nP === 0 ? 'pend' : n === 1 ? 'single' : 'ok', n, av, r, key };
+    };
+    const why = (tm, k, h) => tm.chain.map((p) => { const a = find(p, k, h, false); return p + ' : ' + (a ? a.l : 'indisponible'); }).join(' · ');
+
+    // Trous à venir (demandes en attente exclues), comme dans Main.
+    const gaps = [];
+    tmas.forEach((tm) => {
+      let run = null;
+      PERIOD.filter((x) => x.k >= TODAY).forEach((x0) => HALVES.forEach((h) => {
+        const x = Object.assign({ inP: true }, x0);
+        const st = status(tm, x, h);
+        if (st.kind === 'gap') { if (run) { run.end = { x, h }; run.n++; run.hs.push(h); } else run = { tm, start: { x, h }, end: { x, h }, n: 1, hs: [h] }; }
+        else if (st.kind !== 'off' && run) { gaps.push(run); run = null; }
+      }));
+      if (run) gaps.push(run);
+    });
+    gaps.sort((a, b) => a.start.x.k - b.start.x.k || (a.start.h === 'am' ? -1 : 1));
+    const spanOf = (g) => (g.start.x.k === g.end.x.k ? label(g.start.x) + ', ' + (g.n === 2 ? 'toute la journée' : HL[g.start.h]) : label(g.start.x) + ' ' + HL[g.start.h] + ' → ' + label(g.end.x) + ' ' + HL[g.end.h]);
+    let gap = { title: '', detail: '', cta: '', go: () => {} };
+    if (gaps.length) {
+      const g = gaps[0];
+      const inSoon = gaps.filter((o) => o !== g && o.start.x.k <= 1117).length;
+      const isSel = sel.tm === g.tm.id && sel.k === g.start.x.k;
+      gap = {
+        title: 'TMA ' + g.tm.name + ' sans astreinte — ' + spanOf(g) + ' (' + why(g.tm, g.start.x.k, g.start.h) + ')',
+        detail: 'Ajoutez un renfort sur ce trou, ou cliquez une autre demi-journée de la grille.' + (inSoon ? ' Et ' + inSoon + ' autre' + (inSoon > 1 ? 's' : '') + ' trou' + (inSoon > 1 ? 's' : '') + ' dans les 30 prochains jours : ' + gaps.filter((o) => o !== g && o.start.x.k <= 1117).map((o) => 'TMA ' + o.tm.name + ', ' + spanOf(o)).join(' ; ') + '.' : ''),
+        cta: 'Ajouter un renfort',
+        go: () => this.setState({ week: weekOf(g.start.x.k), sel: { tm: g.tm.id, k: g.start.x.k, hs: g.start.x.k === g.end.x.k ? g.hs.slice() : [g.start.h] }, rs: { tma: g.tm.id, day: g.start.x.k, halves: g.start.x.k === g.end.x.k && g.hs.length === 2 ? 'both' : g.start.h } })
+      };
+    }
+
+    // Semaine affichée.
+    const wd = weekDays(week);
+    const first = wd[0]; const last = wd[6];
+    const weekLabel = 'Semaine du ' + dnum(first.d) + (first.m === last.m ? '' : ' ' + MN[first.m]) + ' au ' + dnum(last.d) + ' ' + MN[last.m];
+    const dayList = wd.map((x) => {
+      const today = x.k === TODAY;
+      const fer = FERIES.indexOf(x.k) >= 0;
+      return { label: DN[x.wd] + ' ' + dnum(x.d), fer, fw: today ? '600' : '500', color: today ? t.accent : x.inP ? t.text2 : t.muted,
+        bg: today ? t.today : 'transparent', tip: full(x) + (today ? ' · aujourd’hui' : '') + (fer ? ' · jour férié' : '') + (x.inP ? '' : ' · hors période') };
+    });
+    const halfHeads = [];
+    wd.forEach((x) => HALVES.forEach((h) => halfHeads.push({ label: h === 'am' ? 'MAT' : 'APM', full: full(x) + ', ' + HL[h], bl: h === 'am' ? t.line2 : t.line, bg: x.k === TODAY ? t.today : 'transparent' })));
+
+    const pick = (tid, k, h) => () => {
+      const cur = (this.state && this.state.sel) || DEF_SEL;
+      let hs;
+      if (cur.tm === tid && cur.k === k) {
+        hs = cur.hs.indexOf(h) >= 0 ? cur.hs.filter((z) => z !== h) : cur.hs.concat([h]);
+        if (!hs.length) hs = [h];
+      } else hs = [h];
+      this.setState({ sel: { tm: tid, k, hs: [h] }, rs: { tma: tid, day: k, halves: h } });
+    };
+    const DAYS_TXT = (tm) => (tm.wd.length === 7 ? '7j/7' + (tm.ferie ? ', fériés compris' : '') : tm.wd.length === 6 ? 'lun.–sam.' : 'lun.–ven.');
+    const rows = tmas.map((tm) => ({
+      name: tm.name, chain: tm.chain.join(' → '), chainTip: 'Ordre d’escalade : ' + tm.chain.join(', '), cal: DAYS_TXT(tm),
+      cells: [].concat.apply([], wd.map((x) => HALVES.map((h) => {
+        const st = status(tm, x, h);
+        const base = { bl: h === 'am' ? t.line2 : t.line, colBg: x.k === TODAY ? t.today : 'transparent' };
+        if (st.kind === 'off' || st.kind === 'closed') {
+          const fer = FERIES.indexOf(x.k) >= 0;
+          const offTip = !x.inP ? 'Hors période' : st.kind === 'closed' ? 'TMA ' + tm.name + ' fermée ce jour' : 'Pas d’astreinte ce jour (' + (fer ? 'férié' : 'week-end') + ')';
+          return Object.assign(base, { off: true, on: false, offTip, offText: st.kind === 'closed' && h === 'am' ? 'fermée' : '', offBg: st.kind === 'closed' ? t.closed : t.off,
+            pressed: 'false', aria: '', pick: () => {}, auto: '', autoColor: t.muted, sub: '', subColor: t.muted, chips: [], bg: 'transparent', ring: 'none', plusLine: t.line2, plusColor: t.muted });
+        }
+        const on = sel.tm === tm.id && sel.k === x.k && sel.hs.indexOf(h) >= 0;
+        const tone = st.kind === 'gap' ? { bg: t.dangerSoft, ring: 'inset 0 0 0 1px ' + t.dangerLine, sub: 'trou', subColor: t.dangerInk, line: t.danger, plus: t.dangerInk }
+          : st.kind === 'pend' ? { bg: 'transparent', ring: 'inset 0 0 0 1px ' + t.warn, sub: 'si validé', subColor: t.warnInk, line: t.line2, plus: t.muted }
+          : st.kind === 'single' ? { bg: t.warnSoft, ring: 'none', sub: 'seul', subColor: t.warnInk, line: t.line2, plus: t.muted }
+          : { bg: 'transparent', ring: 'none', sub: '', subColor: t.muted, line: t.line2, plus: t.muted };
+        const stTxt = st.kind === 'gap' ? 'trou' : st.kind === 'pend' ? 'trou si validé' : st.kind === 'single' ? 'une seule personne' : st.n + ' disponibles';
+        return Object.assign(base, {
+          off: false, on: true, offTip: '', offText: '', offBg: 'transparent',
+          auto: 'auto · ' + (st.av.length ? st.av[0] : '—'), autoColor: st.av.length ? t.muted : t.dangerInk,
+          sub: tone.sub, subColor: tone.subColor,
+          chips: st.r.map((id) => ({ id, tip: id + ' · ' + (names[id] || id) + ' · renfort' })),
+          bg: on ? t.accentSoft : tone.bg, ring: on ? 'inset 0 0 0 2px ' + t.accent : tone.ring,
+          plusLine: on ? t.accent : tone.line, plusColor: on ? t.accentInk : tone.plus,
+          pressed: on ? 'true' : 'false',
+          aria: 'Ajouter un renfort, TMA ' + tm.name + ', ' + full(x) + ', ' + HL[h] + ' : ' + stTxt + (st.r.length ? ', renfort ' + st.r.join(', ') : ''),
+          pick: pick(tm.id, x.k, h)
+        });
+      })))
+    }));
+
+    // Panneau : la sélection.
+    const hs = sel.hs;
+    const selSt = HALVES.map((h) => ({ h, st: status(selTm, selX, h) }));
+    const chosen = selSt.filter((o) => hs.indexOf(o.h) >= 0);
+    const valid = chosen.filter((o) => o.st.kind !== 'off' && o.st.kind !== 'closed');
+    let info;
+    const kinds = valid.map((o) => o.st.kind);
+    const whenTxt = (list) => (list.length === 2 ? 'toute la journée' : list.length ? HL[list[0].h] : '');
+    if (!hs.length) info = { tone: 'neutral', title: 'Aucune demi-journée cochée.', text: 'Cochez le matin, l’après-midi ou les deux.' };
+    else if (kinds.indexOf('gap') >= 0) {
+      const g = valid.filter((o) => o.st.kind === 'gap');
+      info = { tone: 'danger', title: 'Trou ' + whenTxt(g) + '.', text: 'Aucun disponible (' + why(selTm, selX.k, g[0].h) + ').' };
+    } else if (kinds.indexOf('single') >= 0 || kinds.indexOf('pend') >= 0) {
+      const o = valid.find((v) => v.st.kind === 'single' || v.st.kind === 'pend');
+      const who1 = o.st.av.concat(o.st.r);
+      info = o.st.kind === 'pend'
+        ? { tone: 'warn', title: 'Trou si validé, ' + HL[o.h] + '.', text: 'Des demandes en attente retireraient ' + who1.join(', ') + '.' }
+        : { tone: 'warn', title: 'Une seule personne, ' + HL[o.h] + ' :', text: who1[0] + (o.st.r.indexOf(who1[0]) >= 0 ? ' (renfort).' : '.') };
+    } else {
+      const n = Math.min.apply(null, valid.map((o) => o.st.n));
+      info = { tone: 'ok', title: 'Couverte :', text: n + ' disponibles au minimum. Un renfort reste possible.' };
+    }
+    const TONES = {
+      danger: { bg: t.dangerSoft, ink: t.dangerInk, icon: t.danger, path: P.warn },
+      warn: { bg: t.warnSoft, ink: t.warnInk, icon: t.warn, path: P.warn },
+      ok: { bg: t.okSoft, ink: t.okInk, icon: t.ok, path: P.check },
+      neutral: { bg: t.raised, ink: t.text2, icon: t.muted, path: P.info }
+    };
+    const tone = TONES[info.tone];
+
+    // Candidats : hors de la chaîne, disponibles sur les demi-journées cochées, pas déjà en renfort ailleurs.
+    const busyAsRenfort = (p, k, h) => Object.keys(renf).concat(Object.keys(added)).some((key) => { const parts = key.split('-'); return +parts[1] === k && parts[2] === h && renfOf(key).indexOf(p) >= 0; });
+    const pool = [];
+    tmas.forEach((tm) => tm.chain.forEach((p) => { if (pool.indexOf(p) < 0) pool.push(p); }));
+    const weekKeys = wd.map((x) => x.k);
+    let cands = [];
+    if (valid.length) {
+      cands = pool.filter((p) => selTm.chain.indexOf(p) < 0)
+        .filter((p) => valid.every((o) => !find(p, selX.k, o.h, false) && !busyAsRenfort(p, selX.k, o.h)))
+        .map((p) => {
+          const homes = tmas.filter((tm) => tm.chain.indexOf(p) >= 0);
+          let worst = null;
+          homes.forEach((tm) => valid.forEach((o) => {
+            const st = status(tm, selX, o.h);
+            if (st.kind === 'off' || st.kind === 'closed' || st.av.indexOf(p) < 0) return;
+            const left = st.n - 1;
+            if (left <= 1 && (!worst || left < worst.left)) worst = { left, tm, h: o.h };
+          }));
+          const pend = valid.some((o) => !!find(p, selX.k, o.h, true));
+          const prior = PERIOD.filter((x) => weekKeys.indexOf(x.k) >= 0).some((x) => HALVES.some((h) => renfOf(selTm.id + '-' + x.k + '-' + h).indexOf(p) >= 0));
+          const lvl = Math.max.apply(null, homes.map((tm) => tm.chain.indexOf(p) + 1));
+          let note = ''; let noteInk = t.muted; let notePath = P.info;
+          if (worst && worst.left === 0) { note = 'Crée un trou sur ' + worst.tm.name + ' (' + HL[worst.h] + ').'; noteInk = t.dangerInk; notePath = P.warn; }
+          else if (worst) { note = 'Une seule personne restera sur ' + worst.tm.name + ' (' + HL[worst.h] + ').'; noteInk = t.warnInk; notePath = P.warn; }
+          else if (pend) { note = 'Demande d’absence en attente ce jour-là.'; noteInk = t.warnInk; notePath = P.warn; }
+          else if (prior) { note = 'Déjà en renfort sur ' + selTm.name + ' cette semaine.'; noteInk = t.accentInk; notePath = P.check; }
+          return { id: p, name: names[p] || p, origin: homes.map((tm) => tm.name + ' · niveau ' + (tm.chain.indexOf(p) + 1)).join(' · '),
+            score: (worst ? (worst.left === 0 ? 3 : 2) : 0) + (pend ? 1 : 0), prior, lvl, note, noteInk, notePath };
+        })
+        .sort((a, b) => a.score - b.score || (b.prior ? 1 : 0) - (a.prior ? 1 : 0) || b.lvl - a.lvl || (a.id < b.id ? -1 : 1));
+    }
+    const ids = cands.map((c) => c.id);
+    const who = s.who && ids.indexOf(s.who) >= 0 ? s.who : (ids[0] || null);
+    const SHOW = 5;
+    const more = !!s.more;
+    const shown = more ? cands : cands.slice(0, SHOW);
+    if (!more && who && ids.indexOf(who) >= SHOW) shown.push(cands[ids.indexOf(who)]);
+    const candList = shown.map((c) => ({
+      id: c.id, name: c.name, origin: c.origin, note: c.note, hasNote: !!c.note, noteInk: c.noteInk, notePath: c.notePath,
+      checked: c.id === who ? true : undefined,
+      bg: c.id === who ? t.accentSoft : 'transparent', ring: c.id === who ? 'inset 0 0 0 1px ' + t.accent : 'none',
+      pick: () => this.setState({ who: c.id })
+    }));
+    const halvesUi = HALVES.map((h) => {
+      const on = hs.indexOf(h) >= 0;
+      return { label: h === 'am' ? 'Matin' : 'Après-midi', checked: on ? true : undefined,
+        bg: on ? t.accentSoft : 'transparent', ring: on ? t.accent : t.field,
+        toggle: () => {
+          const cur = (this.state && this.state.sel) || DEF_SEL;
+          const nh = cur.hs.indexOf(h) >= 0 ? cur.hs.filter((z) => z !== h) : cur.hs.concat([h]);
+          this.setState({ sel: { tm: cur.tm, k: cur.k, hs: HALVES.filter((z) => nh.indexOf(z) >= 0) }, who: null });
+        } };
+    });
+    const canAdd = !!who && valid.length > 0;
+    const add = () => {
+      if (!canAdd) return;
+      const nx = Object.assign({}, added);
+      const keys = valid.map((o) => selTm.id + '-' + selX.k + '-' + o.h);
+      keys.forEach((kk) => { nx[kk] = (nx[kk] || []).concat([who]); });
+      this.setState({ added: nx, who: null, more: false,
+        toast: { text: 'Renfort ajouté : ' + who + ' sur TMA ' + selTm.name + ', ' + label(selX) + ', ' + hsText(valid.map((o) => o.h)) + '.', keys, who } });
+    };
+    const undo = () => {
+      const tt = this.state && this.state.toast;
+      if (!tt) return;
+      const nx = Object.assign({}, (this.state && this.state.added) || {});
+      tt.keys.forEach((kk) => { nx[kk] = (nx[kk] || []).filter((p) => p !== tt.who); if (!nx[kk].length) delete nx[kk]; });
+      this.setState({ added: nx, toast: null });
+    };
+    const isDefSel = sel.tm === DEF_SEL.tm && sel.k === DEF_SEL.k;
+
+    return {
+      t, ic: P, nav: this.nav(t, 'renforts'), hrefAbsence: this.href('Absence'),
+      themeIcon: L ? P.sun : P.moon, themeLabel: L ? 'Passer au thème sombre' : 'Passer au thème clair',
+      weekLabel, days: dayList, halfHeads, rows,
+      cols: '156px repeat(14, 88px)', gridW: (156 + 14 * 88) + 'px',
+      prevDisabled: week <= 0 ? true : undefined, nextDisabled: week >= NW - 1 ? true : undefined,
+      prevColor: week <= 0 ? t.faint : t.text2, nextColor: week >= NW - 1 ? t.faint : t.text2,
+      goPrev: () => { const w = this.state && typeof this.state.week === 'number' ? this.state.week : WEEK0; this.setState({ week: Math.max(0, w - 1) }); },
+      goNext: () => { const w = this.state && typeof this.state.week === 'number' ? this.state.week : WEEK0; this.setState({ week: Math.min(NW - 1, w + 1) }); },
+      goThisWeek: () => this.setState({ week: WEEK0 }),
+      thisWeekPressed: week === WEEK0 ? 'true' : 'false',
+      gap, hasGap: gaps.length > 0, noGap: gaps.length === 0,
+      panel: {
+        sub: 'TMA ' + selTm.name + ' · ' + full(selX),
+        infoBg: tone.bg, infoInk: tone.ink, infoIcon: tone.icon, infoPath: tone.path, infoTitle: info.title, infoText: info.text,
+        halves: halvesUi,
+        cands: candList, candCount: cands.length + ' disponible' + (cands.length > 1 ? 's' : ''),
+        noCand: valid.length > 0 && cands.length === 0, noCandText: 'Aucun collaborateur hors de la chaîne n’est disponible sur ces demi-journées.',
+        hasMore: cands.length > SHOW, moreExpanded: more ? 'true' : 'false',
+        moreLabel: more ? 'Afficher moins' : 'Afficher les ' + (cands.length - SHOW) + ' autres',
+        toggleMore: () => this.setState({ more: !(this.state && this.state.more) }),
+        comment: isDefSel ? 'Renfort pendant la mission interne de LGA et les congés de NPE' : '',
+        cancel: () => this.setState({ sel: DEF_SEL, who: null, more: false, week: WEEK0 }),
+        add, addDisabled: canAdd ? undefined : true,
+        addBg: canAdd ? t.pri : t.raised, addInk: canAdd ? t.onPri : t.muted
+      },
+      hasToast: !!s.toast, toast: s.toast ? s.toast.text : '', undo, closeToast: () => this.setState({ toast: null })
+    };
+  }
+}
+</script>
+</body>
+</html>
