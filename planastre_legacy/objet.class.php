@@ -1745,6 +1745,24 @@ class objet
 		return htmlspecialchars($this->url.'?'.http_build_query($param,'','&'));
 	}
 
+	/*JMS 18/12/2026 : lien vers le formulaire de commentaire d'une attribution.
+	Les valeurs sont passées en valeurs et non en noms de paramètres : PHP remplace les espaces et les points des noms par "_".
+	*/
+	function lien_commentaire($row,$p)
+	{
+		$param = array(
+			'modifCommentaire' => '1',
+			'nom' => $row['NOM'],
+			'tma' => $row['TMA'],
+			'jour' => $row['jour'],
+			'demijour' => $row['DemiJour'],
+			'commentaire' => (string)$row['CommentaireAtt'],
+			'plage' => $p['plage'],
+			'date' => $p['date']
+		);
+		return htmlspecialchars($this->url.'?'.http_build_query($param,'','&'));
+	}
+
 	/*JMS 18/12/2026 : flèches mois (ou semaine) précédent / suivant, dans le coin du tableau*/
 	function fleches_planning($p)
 	{
@@ -2330,7 +2348,6 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 		//JMS 18/12/2026 : sélecteur de plage, entêtes et deux premières colonnes fixes (styles .planning-scroll de css/bootstrap.css).
 		//La fonction catsel, qui affiche le tableau de la TMA choisie, est dans js/planning.js
 		$p=$this->plage_planning();
-		$suiteLien='&plage='.$p['plage'].'&date='.$p['date'];
 	// Création de la liste déroulante en fonction des TMA
 		$cal='
 	<form method="POST" action="'.$this->lien_planning($p['plage'],$p['date']).'" class="planning-form planning-attributions planning-'.$p['plage'].'">
@@ -2680,7 +2697,7 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 					<div class="popup" onmouseover="showPopupAttrib'.$idpopup.'a()" onmouseout="hidePopupAttrib'.$idpopup.'a()">
 					<input class="deselectCal" type="checkbox" id="desattrib'.$iddesattrib.'a" name="desattrib[]" value="\''.$row['NOM'].'\',\''.$row['TMA'].'\',\''.$row['jour'].'\',\''.$row['DemiJour'].'\'"" >
 					<label for="desattrib'.$iddesattrib.'a">
-					<a href ="'.$this->url.'?modifCommentaire&'.$row["NOM"].'&'.$row["TMA"].'&'.$row["jour"].'&'.$row["DemiJour"].'&'.$row["CommentaireAtt"].$suiteLien.'" style="max-height:1px;margin-bottom:-3px;margin-top:6px;display:inline;cursor:default;">
+					<a href ="'.$this->lien_commentaire($row,$p).'" style="max-height:1px;margin-bottom:-3px;margin-top:6px;display:inline;cursor:default;">
 					<input class="button" type="button" style="max-height:15px;margin-bottom:0px;margin-top:0px;margin-right:-15px;padding:3px;display:inline;cursor:default;background-color:#0E3D76;border:none" title="Modifier le commentaire">
 					<span class="popuptext" id="myPopup'.$idpopup.'a">'.$row['CommentaireAtt'].'</span>
 					</a>
@@ -2692,7 +2709,7 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 					<div class="popup" onmouseover="showPopupAttrib'.$idpopup.'b()" onmouseout="hidePopupAttrib'.$idpopup.'b()">
 					<input class="deselectCal" type="checkbox" id="desattrib'.$iddesattrib.'b" name="desattrib[]" value="\''.$row['NOM'].'\',\''.$row['TMA'].'\',\''.$row['jour'].'\',\''.$row['DemiJour'].'\'"" >
 					<label for="desattrib'.$iddesattrib.'b">
-					<a href ="'.$this->url.'?modifCommentaire&'.$row["NOM"].'&'.$row["TMA"].'&'.$row["jour"].'&'.$row["DemiJour"].'&'.$row["CommentaireAtt"].$suiteLien.'" style="max-height:1px;margin-bottom:-3px;margin-top:6px;display:inline;cursor:default;">
+					<a href ="'.$this->lien_commentaire($row,$p).'" style="max-height:1px;margin-bottom:-3px;margin-top:6px;display:inline;cursor:default;">
 					<input class="button" type="button" style="max-height:15px;margin-bottom:0px;margin-top:0px;margin-right:-15px;padding:3px;display:inline;cursor:default;background-color:#0E3D76;border:none" title="Modifier le commentaire">
 					<span class="popuptext" id="myPopup'.$idpopup.'b">'.$row['CommentaireAtt'].'</span>
 					</a>
@@ -2728,7 +2745,7 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 					<div>
 					<input class="deselectCal" type="checkbox" id="desattrib'.$iddesattrib.'a" name="desattrib[]" value="\''.$row['NOM'].'\',\''.$row['TMA'].'\',\''.$row['jour'].'\',\''.$row['DemiJour'].'\'"" >
 					<label for="desattrib'.$iddesattrib.'a" style="color:#FFC445;">
-					<a href ="'.$this->url.'?modifCommentaire&'.$row["NOM"].'&'.$row["TMA"].'&'.$row["jour"].'&'.$row["DemiJour"].'&Commentaire'.$suiteLien.'" style="height:4px">
+					<a href ="'.$this->lien_commentaire($row,$p).'" style="height:4px">
 					<input class="button" type="button" style="max-height:15px;margin-bottom:0px;margin-top:0px;margin-right:-15px;padding:3px;display:inline;cursor:default;border:none" title="Ajouter un commentaire">
 					</a>
 					</div>
@@ -2738,7 +2755,7 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 					<div>
 					<input class="deselectCal" type="checkbox" id="desattrib'.$iddesattrib.'b" name="desattrib[]" value="\''.$row['NOM'].'\',\''.$row['TMA'].'\',\''.$row['jour'].'\',\''.$row['DemiJour'].'\'"" >
 					<label for="desattrib'.$iddesattrib.'b" style="color:#FFC445;">
-					<a href ="'.$this->url.'?modifCommentaire&'.$row["NOM"].'&'.$row["TMA"].'&'.$row["jour"].'&'.$row["DemiJour"].'&Commentaire'.$suiteLien.'" style="height:4px">
+					<a href ="'.$this->lien_commentaire($row,$p).'" style="height:4px">
 					<input class="button" type="button" style="max-height:15px;margin-bottom:0px;margin-top:0px;margin-right:-15px;padding:3px;display:inline;cursor:default;border:none" title="Ajouter un commentaire">
 					</a>
 					</div>
@@ -2971,8 +2988,13 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 			if (isset($_GET['modifCommentaire']))
 			{
 				$p = $this->plage_planning(); //JMS 18/12/2026 : garde la plage affichée après la validation
-				$get = array_keys($_GET);
-				$sql = "SELECT * FROM (attributions) WHERE nom='".$get[1]."', TMA='".$get[2]."', jour='".$get[3]."', DemiJour='".$get[4]."';";
+				//JMS 18/12/2026 : valeurs lues par nom (voir lien_commentaire) et protégées pour l'affichage
+				$get = array();
+				foreach(array('nom','tma','jour','demijour','commentaire') as $champ)
+				{
+				$get[$champ] = (isset($_GET[$champ]) && is_string($_GET[$champ])) ? htmlspecialchars($_GET[$champ],ENT_QUOTES,'UTF-8') : '';
+				}
+				//JMS fin modif
 				$script = "";
 				
 				$form = "
@@ -2986,7 +3008,7 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 							<label> Utilisateur :&nbsp;&nbsp;&nbsp </label>
 							</th>
 							<th>
-							<input id='usr' value=".$get[1]." type='text' class='input-large' style='height:30px;margin-right:15px' name='nom' readonly='readonly'>
+							<input id='usr' value='".$get['nom']."' type='text' class='input-large' style='height:30px;margin-right:15px' name='nom' readonly='readonly'>
 							</th>
 						</tr>
 						<tr>
@@ -2994,7 +3016,7 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 							<label> TMA :&nbsp;&nbsp;&nbsp</label>
 							</th>
 							<th>
-							<input id='tma' value=".$get[2]." type='text' class='input-large' style='height:30px;margin-right:15px' name='tma' readonly='readonly'> 
+							<input id='tma' value='".$get['tma']."' type='text' class='input-large' style='height:30px;margin-right:15px' name='tma' readonly='readonly'> 
 							</th>
 						</tr>
 						<tr>
@@ -3002,7 +3024,7 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 							<label> Jour :&nbsp;&nbsp;&nbsp</label>
 							</th>
 							<th>
-							<input id='jour' value=".$get[3]." type='text' class='input-large' style='height:30px;margin-right:15px' name='jour' readonly='readonly'>
+							<input id='jour' value='".$get['jour']."' type='text' class='input-large' style='height:30px;margin-right:15px' name='jour' readonly='readonly'>
 							</th>
 						</tr>
 						<tr>
@@ -3010,7 +3032,7 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 							<label> Demi journée :&nbsp;&nbsp;&nbsp</label>
 							</th>
 							<th>
-							<input id='jour' value=".$get[4]." type='text' class='input-large' style='height:30px;margin-right:15px' name='demijour' readonly='readonly'>
+							<input id='jour' value='".$get['demijour']."' type='text' class='input-large' style='height:30px;margin-right:15px' name='demijour' readonly='readonly'>
 							</th>
 						</tr>
 						<tr>
@@ -3018,13 +3040,13 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 							<label>Commentaire :&nbsp;&nbsp;&nbsp</label>
 							</th>
 							<th>";
-						if ($get[5]=="Commentaire"){
+						if ($get['commentaire']==''){
 							$form.="
 							<input id='inputMdp1' type='text' class='input-large' maxlength='50' style='height:30px;margin-right:15px' name='NvCommentaire' placeholder='Commentaire'>";
 						}
 						else{
 							$form.="
-							<input id='inputMdp1' type='text' class='input-large' maxlength='50' style='height:30px;margin-right:15px' name='NvCommentaire' value='".$get[5]."'>";
+							<input id='inputMdp1' type='text' class='input-large' maxlength='50' style='height:30px;margin-right:15px' name='NvCommentaire' value='".$get['commentaire']."'>";
 						}
 						$form.="
 						</th>
@@ -3044,10 +3066,10 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 	function modif_commentaire()
 	{
 		if (isset($_POST['NvCommentaire'])){
-			$sql="UPDATE attributions SET  commentaire = '".$_POST['NvCommentaire']."' WHERE nom = '".$_POST['nom']."' AND tma='".$_POST['tma']."' AND jour='".$_POST['jour']."' AND DemiJour='".$_POST['demijour']."';";
-			$this->dbh->beginTransaction();
-			$count = $this->dbh->exec($sql);
-			$this->dbh->commit();
+			//JMS 18/12/2026 : requête préparée, une apostrophe dans le commentaire provoquait une erreur SQL
+			$requete = $this->dbh->prepare("UPDATE attributions SET commentaire = ? WHERE nom = ? AND tma = ? AND jour = ? AND DemiJour = ?");
+			$requete->execute(array($_POST['NvCommentaire'],$_POST['nom'],$_POST['tma'],$_POST['jour'],$_POST['demijour']));
+			//JMS fin modif
 		}
 		
 	}
