@@ -340,6 +340,8 @@ class objet
 	$date = new datetime($datevalue);
 	$tabDate = getDate($date->getTimestamp());
 	$form = "<input type='hidden' name='".$nom."' value=''>";
+	//JMS 18/12/2026 : js/calendrier.js masque les trois listes de ce bloc et les remplit depuis un calendrier
+	$form .= "<span class='cal-champ'>";
 	$form .= "<select name='".$nom."_jour' style='width:55px;'>";
 	for($i=1;$i<32;$i++)
 	{
@@ -388,9 +390,46 @@ class objet
 		}
 	$form .=">".$i."</option>";
 	}
-	$form .= "</select>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
+	$form .= "</select></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
 	return $form;
 	}
+	/*JMS 18/12/2026 : jours fériés à griser dans le calendrier de saisie, au format AAAA-MM-JJ.
+	Jusqu'au dernier jour de la table calendrier, ce sont ceux de la table (comme dans les plannings).
+	Au-delà, les 11 jours fériés nationaux sont calculés.
+	*/
+	function jours_feries()
+	{
+		$annee = (int)date("Y");
+		$dernier = (string)$this->dbh->query("SELECT MAX(JOUR) FROM calendrier")->fetchColumn();
+		$requete = $this->dbh->prepare("SELECT JOUR FROM calendrier WHERE FERIE = 1 AND JOUR >= ?");
+		$requete->execute(array($annee."-01-01"));
+		$feries = $requete->fetchAll(PDO::FETCH_COLUMN);
+
+		for($a=$annee;$a<$annee+10;$a++)
+		{
+			$jours = array("01-01","05-01","05-08","07-14","08-15","11-01","11-11","12-25");
+			//Dimanche de Pâques (calendrier grégorien)
+			$siecle = intdiv($a,100);
+			$lune = (19*($a%19) + $siecle - intdiv($siecle,4) - intdiv($siecle-intdiv($siecle+8,25)+1,3) + 15) % 30;
+			$semaine = (32 + 2*($siecle%4) + 2*intdiv($a%100,4) - $lune - ($a%100)%4) % 7;
+			$correction = intdiv($a%19 + 11*$lune + 22*$semaine,451);
+			$n = $lune + $semaine - 7*$correction + 114;
+			$paques = new DateTimeImmutable($a."-".intdiv($n,31)."-".($n%31+1));
+			foreach(array(1,39,50) as $ecart)//Lundi de Pâques, Ascension, lundi de Pentecôte
+			{
+				$jours[] = $paques->modify("+".$ecart." days")->format("m-d");
+			}
+			foreach($jours as $jour)
+			{
+				if($a."-".$jour > $dernier)
+				{
+					$feries[] = $a."-".$jour;
+				}
+			}
+		}
+		return $feries;
+	}
+	//JMS fin modif
 	/*void setTablename(string tablename)
 	Modifie le nom de la table de l'objet.
 	lecture: NA
@@ -4710,6 +4749,13 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 				}
 			$contenu .= "</div>";
 			}
+		//JMS 18/12/2026 : calendrier de saisie, seulement sur les pages qui ont un champ date
+		if(strpos($contenu,"class='cal-champ'") !== false)
+		{
+			$contenu .= "<script>window.planastreFeries = ".json_encode($this->jours_feries()).";</script>
+			<script src='".$this->urlVersion("./js/calendrier.js")."'></script>";
+		}
+		//JMS fin modif
 		echo $contenu;
 	}
 //MGRR 03/04/2013: Fonction de log
