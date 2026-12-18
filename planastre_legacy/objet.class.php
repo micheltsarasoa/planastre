@@ -54,7 +54,7 @@ class objet
     		}
 	
 		$this->dbh = new PDO($this->dsn, $this->login, $this->mdp);
-
+		$this->dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 		if($this->isLogged())
 		{
@@ -1264,7 +1264,7 @@ class objet
 		}
 	$form2 .= "</table>";
 	$temp = "<div style='position:absolute;";
-	$temp .= "overflow-y:scroll;overflow-x:hidden;";
+	$temp .= "overflow-y:hidden;scrollbar-gutter:stable;overflow-x:hidden;"; //JMS 18/12/2026
 	if($scrollwidth)
 	{
 	$temp .= "width:35px;z-index:4";
@@ -1655,10 +1655,251 @@ class objet
 	}
 	
 	
+	/*JMS 18/12/2026 : ajoute la date du fichier à son adresse : le navigateur le recharge dès qu'il change*/
+	function urlVersion($fichier)
+	{
+		return $fichier.'?v='.(int)@filemtime(__DIR__.'/'.$fichier);
+	}
+
+	/*JMS 18/12/2026 : plage de dates des plannings (accueil et attributions).
+	Lit "plage" (une des clés de $plages) et "date" (AAAA-MM-JJ) dans l'URL. Toute valeur invalide est remplacée : les dates retournées
+	peuvent donc être placées dans les requêtes.
+	*/
+	function plage_planning($plages = array('semaine' => 'Semaine','mois' => 'Mois','2mois' => '2 mois'))
+	{
+		$plage = isset($_GET['plage']) ? $_GET['plage'] : '';
+		if(!is_string($plage) || !isset($plages[$plage]))
+		{
+		$plage = '2mois';
+		}
+		$ajd = date('Y-m-d');
+		$date = $ajd;
+		if(isset($_GET['date']) && is_string($_GET['date']) && preg_match('/^([0-9]{4})-([0-9]{2})-([0-9]{2})$/D',$_GET['date'],$d) && checkdate((int)$d[2],(int)$d[3],(int)$d[1]))
+		{
+		$date = $_GET['date'];
+		}
+		$mois = array(1 => 'janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.');
+		if($plage == 'semaine')
+		{
+		$debut = new DateTime($date);
+		$debut->modify('-'.($debut->format('N') - 1).' days');
+		$fin = clone $debut;
+		$fin->modify('+6 days');
+		$pas = '7 days';
+		}
+		else
+		{
+		$debut = new DateTime(substr($date,0,8).'01');
+		$fin = clone $debut;
+		$nbMois = array('mois' => 1,'2mois' => 2,'6mois' => 6);
+		$fin->modify('+'.$nbMois[$plage].' months');
+		$fin->modify('-1 day');
+		$pas = '1 month';
+		}
+		$precedent = clone $debut;
+		$precedent->modify('-'.$pas);
+		$suivant = clone $debut;
+		$suivant->modify('+'.$pas);
+
+		//Titre : "14 – 20 déc. 2026", "Déc. 2026" ou "Oct. – nov. 2026"
+		$titreDebut = $mois[(int)$debut->format('n')];
+		$titreFin = $mois[(int)$fin->format('n')].' '.$fin->format('Y');
+		if($debut->format('Y') != $fin->format('Y'))
+		{
+		$titreDebut .= ' '.$debut->format('Y');
+		}
+		if($plage == 'semaine')
+		{
+		$titreDebut = $debut->format('j').($debut->format('n') != $fin->format('n') ? ' '.$titreDebut : '');
+		$titreFin = $fin->format('j').' '.$titreFin;
+		}
+		$titre = ($plage == 'mois') ? ucfirst($titreFin) : ucfirst($titreDebut).' – '.$titreFin;
+
+		$debut = $debut->format('Y-m-d');
+		$fin = $fin->format('Y-m-d');
+		return array(
+			'plage' => $plage,
+			'plages' => $plages,
+			'debut' => $debut,
+			'fin' => $fin,
+			//Date gardée quand on change de plage : aujourd'hui s'il est affiché, sinon le début de la plage
+			'date' => ($ajd >= $debut && $ajd <= $fin) ? $ajd : $debut,
+			'precedent' => $precedent->format('Y-m-d'),
+			'suivant' => $suivant->format('Y-m-d'),
+			'titre' => $titre
+		);
+	}
+
+	/*JMS 18/12/2026 : lien vers le planning pour une plage et une date. Garde le choix Equipe / Domaine de l'accueil.*/
+	function lien_planning($plage,$date,$info = false)
+	{
+		$param = array('plage' => $plage,'date' => $date);
+		if(isset($_GET['SWITCHER']))
+		{
+		$param['SWITCHER'] = ($_GET['SWITCHER'] == '1') ? '1' : '0';
+		}
+		if($info)
+		{
+		$param['info'] = '1';
+		}
+		return htmlspecialchars($this->url.'?'.http_build_query($param,'','&'));
+	}
+
+	/*JMS 18/12/2026 : flèches mois (ou semaine) précédent / suivant, dans le coin du tableau*/
+	function fleches_planning($p)
+	{
+		return '<a href="'.$this->lien_planning($p['plage'],$p['precedent']).'" class="icon-backward" style="margin-right:10px" title="Précédent"></a>
+			<a href="'.$this->lien_planning($p['plage'],$p['suivant']).'" class="icon-forward" title="Suivant"></a>';
+	}
+
+	/*JMS 18/12/2026 : légende et sélecteur de plage affichés au-dessus des plannings*/
+	function selecteur_plage($p,$legende = true)
+	{
+		$form = '';
+		if($legende)
+		{
+		$form .= '
+	<a href="'.$this->lien_planning($p['plage'],$p['date'],true).'" class="icon-info-sign icon-black" title="Légende"></a>';
+		}
+		$form .= '
+	<span class="plage-bloc plage-nav">
+		<a href="'.$this->lien_planning($p['plage'],$p['precedent']).'" title="Précédent">&lsaquo;</a>
+		<strong>'.$p['titre'].'</strong>
+		<a href="'.$this->lien_planning($p['plage'],$p['suivant']).'" title="Suivant">&rsaquo;</a>
+	</span>
+	<a class="plage-bloc plage-ajd" href="'.$this->lien_planning($p['plage'],date('Y-m-d')).'">Aujourd\'hui</a>
+	<span class="plage-bloc plage-choix">';
+		foreach($p['plages'] as $plage => $libelle)
+		{
+		$form .= '
+		<a href="'.$this->lien_planning($plage,$p['date']).'"'.($plage == $p['plage'] ? ' class="actif"' : '').'>'.$libelle.'</a>';
+		}
+		$form .= '
+	</span>';
+		return $form;
+	}
+
+	/*JMS 18/12/2026 : planning des astreintes : une ligne par TMA, une colonne par jour.
+	Chaque case liste les personnes disponibles (NOM-NIVEAU) par ordre de niveau : affectées à la TMA et sans absence ce jour-là.
+	*/
+	function planning_astreintes()
+	{
+		$p = $this->plage_planning(array('mois' => 'Mois','2mois' => '2 mois','6mois' => '6 mois'));
+		$bornes = array($p['debut'],$p['fin']);
+
+		$fermetures = array();
+		$requete = $this->dbh->prepare("SELECT TMA AS TMA, DATE_FERM AS JOUR FROM fermetures WHERE DATE_FERM BETWEEN ? AND ?");
+		$requete->execute($bornes);
+		foreach($requete as $row)
+		{
+		$fermetures[strtolower($row['TMA'])][substr($row['JOUR'],0,10)] = true;
+		}
+
+		$listes = array();
+		$nbLignes = 1;
+		$requete = $this->dbh->prepare("SELECT calendrier.JOUR AS JOUR, affectations.TMA AS TMA,
+			GROUP_CONCAT(CONCAT(affectations.NOM,'-',affectations.NIVEAU) ORDER BY affectations.NIVEAU SEPARATOR '/') AS LISTE
+			FROM calendrier CROSS JOIN affectations
+			WHERE calendrier.JOUR BETWEEN ? AND ?
+			AND DAYOFWEEK(calendrier.JOUR) BETWEEN 2 AND 6
+			AND NOT EXISTS (SELECT 1 FROM absences WHERE absences.NOM = affectations.NOM AND absences.DATE_ABS = calendrier.JOUR)
+			GROUP BY calendrier.JOUR, affectations.TMA");
+		$requete->execute($bornes);
+		foreach($requete as $row)
+		{
+		$listes[strtolower($row['TMA'])][substr($row['JOUR'],0,10)] = $row['LISTE'];
+		//Nombre de lignes dans la case : 16 caractères par ligne, sans couper un nom
+		$lignes = 1;
+		$longueur = 0;
+			foreach(explode('/',(string)$row['LISTE']) as $personne)
+			{
+			$taille = strlen($personne) + 1;
+				if($longueur > 0 && $longueur + $taille > 16)
+				{
+				$lignes++;
+				$longueur = 0;
+				}
+			$longueur += $taille;
+			}
+		$nbLignes = max($nbLignes,$lignes);
+		}
+		//Même hauteur pour toutes les cases : celle de la liste la plus longue
+		$hauteur = max(30,$nbLignes * 14 + 4);
+
+		//Entête : un jour par colonne, étroite pour les week-ends et jours fériés
+		$jours = array();
+		$entete = '';
+		foreach($this->dbh->query($this->jours_planning_pec($p['debut'],$p['fin'])) as $row)
+		{
+		$jour = substr($row['JOUR'],0,10);
+		$ferme = ($row['ferie'] == 1 || $row['weekend'] == 1);
+		$jours[$jour] = $ferme;
+		$date = date_format(date_create($jour),'D d-m-Y');
+		$classe = ($ferme ? '' : ' astreinte-jour').($jour == date('Y-m-d') ? ' planning-ajd' : '');
+		$entete .= '
+		<th class="planning-th'.$classe.'">'.$this->convertDate($date,$ferme ? 'd m' : 'l d F Y',true).'</th>';
+		}
+
+		$cal = '
+	<div class="planning-form planning-astreintes">
+	<div class="planning-barre">'.$this->selecteur_plage($p,false).'
+		<span class="astreinte-legende"><i style="background-color:#A2A2A2"></i>Fermé</span>
+		<span class="astreinte-legende"><i style="background-color:#FC4120"></i>Personne de disponible</span>
+	</div>
+	<div class="planning-scroll">
+	<table class="planning-table">
+	<thead>
+	<tr>
+		<th class="planning-th planning-coin">
+			'.$this->fleches_planning($p).'
+		</th>'.$entete.'
+	</tr>
+	</thead>
+	<tbody>';
+		foreach($this->dbh->query("SELECT DISTINCT TMA AS TMA FROM tma ORDER BY TMA") as $row)
+		{
+		$cle = strtolower($row['TMA']);
+		$nom = htmlspecialchars($row['TMA']);
+		$cal .= '
+	<tr style="height:'.($hauteur + 1).'px">
+		<th class="planning-th planning-nom">'.$nom.'</th>';
+			foreach($jours as $jour => $ferme)
+			{
+				if($ferme)
+				{
+				$cal .= '<td bgcolor="#A2A2A2" class="planning-we-td"></td>';
+				}
+				elseif(isset($fermetures[$cle][$jour]))
+				{
+				$cal .= '<td bgcolor="#A2A2A2" class="astreinte-jour" title="'.$nom.' : fermé"></td>';
+				}
+				elseif(empty($listes[$cle][$jour]))
+				{
+				$cal .= '<td bgcolor="#FC4120" class="astreinte-jour" title="'.$nom.' : personne de disponible"></td>';
+				}
+				else
+				{
+				$liste = htmlspecialchars($listes[$cle][$jour]);
+				$cal .= '<td class="astreinte-jour" title="'.$nom.' : '.$liste.'"><div style="height:'.$hauteur.'px">'.'<span>'.str_replace('/','/</span><span>',$liste).'</span></div></td>';
+				}
+			}
+		$cal .= '
+	</tr>';
+		}
+		$cal .= '
+	</tbody>
+	</table>
+	</div>
+	</div>
+	<script type="text/javascript" src="'.$this->urlVersion('./js/planning.js').'"></script>
+	';
+		return $cal;
+	}
+	//JMS fin modif
+
 	/*WSE 04/01/2021 : Génère la requête pour le planning des absences*/
-	function requete_planning_abs($debut)
-	{		
-		$fin=date('Y-m-01', strtotime('+4 month',strtotime($debut)));		
+	function requete_planning_abs($debut,$fin) //JMS 18/12/2026 : $fin en paramètre
+	{
 		$sql="SELECT CalendTMA.nom, 
 	CalendTMA.jour, 
 	CalendTMA.DemiJour, 
@@ -1687,12 +1928,11 @@ ORDER BY CalendTMA.nom, CalendTMA.jour, CalendTMA.DemiJour;";
 	return($sql);
 	}
 	
-	function jours_planning_abs($debut){
-		$fin=date('Y-m-01', strtotime('+4 month',strtotime($debut)));	
+	function jours_planning_abs($debut,$fin){ //JMS 18/12/2026 : $fin en paramètre
 		$jours = "select calendrier.JOUR, calendrier.ferie,
 	(CASE WHEN DAYOFWEEK(calendrier.JOUR)=7 OR DAYOFWEEK(calendrier.JOUR)=1 THEN 1 ELSE 0 END) AS weekend
 	from calendrier 
-	where jour BETWEEN '".$debut."' and '".$fin."';";
+	where jour BETWEEN '".$debut."' and '".$fin."' ORDER BY calendrier.JOUR;";
 	return($jours);
 	}
 	
@@ -1705,33 +1945,26 @@ ORDER BY CalendTMA.nom, CalendTMA.jour, CalendTMA.DemiJour;";
 		{
 		array_push($listeEquipe,$row['NOM']);
 		}	
-$cal='';
-$cal.='<a href='.$this->url.'?info <span class="icon-info-sign icon-black" style="margin : 20px 10px 10px"></span></a>
-';
- 	$cal.='
-<form method="POST" action="'.$this->url.'" style="margin-left:10px;width:100%">';
+//JMS 18/12/2026 : sélecteur de plage, entêtes et colonne des noms fixes (styles .planning-scroll de css/bootstrap.css)
+$p=$this->plage_planning();
+$cal='
+<form method="POST" action="'.$this->lien_planning($p['plage'],$p['date']).'" class="planning-form planning-'.$p['plage'].'">
+<div class="planning-barre">'.$this->selecteur_plage($p).'
+</div>';
 
 ////// Tableau	
 $cal.='
-<div style="display:block;overflow-x:auto; width:1630px; border:none;">
-<table border="2px">
+<div class="planning-scroll">
+<table class="planning-table">
+<thead>
 <tr>
-	<th rowspan=2 colspan=2 class="planning-th" >';
-
-	if (!isset($_GET['date'])){
-		$dateDeb=date('Y-m-d');	
-	}
-	else{
-		$dateDeb=$_GET['date'];
-	}
-	
-	$cal.='
-			<a href='.$this->url.'?passe&&date='.date('Y-m-01', strtotime('-1 month',strtotime($dateDeb))).' <i class="icon-backward" style="margin-right:10px" title="Mois précédent"></i></a>
-			<a href='.$this->url.'?futur&&date='.date('Y-m-01', strtotime('+1 month',strtotime($dateDeb))).' <i class="icon-forward" title="Mois suivant"></i></a>
-		 </th>';
+	<th rowspan=2 colspan=2 class="planning-th planning-coin">
+		'.$this->fleches_planning($p).'
+	</th>';
+//JMS fin modif
 		 
-	$requete=$this->requete_planning_abs($dateDeb);
-	$jours=$this->jours_planning_abs($dateDeb);
+	$requete=$this->requete_planning_abs($p['debut'],$p['fin']);
+	$jours=$this->jours_planning_abs($p['debut'],$p['fin']);
 
 	//Affichage de la liste des jours sur la première ligne
 	$nbJours=0;
@@ -1744,8 +1977,9 @@ $cal.='
 		$jour = date_format($date,'d');
 		$mois = date_format($date,'m');		
 		$formatdate = $jsemaine.' '.$jour.' '.$mois;	
+		$ajdClasse = (date_format($date,'Y-m-d') == date('Y-m-d')) ? ' planning-ajd' : ''; //JMS 18/12/2026
 		$cal .= '
-		<th colspan=2 class="planning-th" style="background-color:#ddd;font-size:10px">'.$formatdate.'</th>';
+		<th colspan=2 class="planning-th'.$ajdClasse.'" style="background-color:#ddd;font-size:10px">'.$formatdate.'</th>';
 		$nbJours=$nbJours+1;
 		$entete.='
 		<th colspan=2 class="planning-th" style="background-color:#ddd;font-size:10px">'.$formatdate.'</th>';
@@ -1775,7 +2009,9 @@ $cal.='
 		}
 	}
 	$cal .='
-</tr>';
+</tr>
+</thead>
+<tbody>';
 	$entete .='
 </tr>';
 
@@ -1798,7 +2034,7 @@ $cal.='
 					if($personneCours==''){
 						$cal.='
 		<tr>
-			<th class="planning-th" colspan=2 style="background-color:#ddd;width:10px">'.$row['nom'].'</th>';
+			<th class="planning-th planning-nom" colspan=2 style="background-color:#ddd;width:10px">'.$row['nom'].'</th>';
 						$premier=false;
 						$personneCours=$row['nom'];
 					}
@@ -1806,7 +2042,7 @@ $cal.='
 						$cal.='
 		</tr>
 		<tr>
-			<th class="planning-th" colspan=2 style="background-color:#ddd;width:10px">'.$row['nom'].'</th>';
+			<th class="planning-th planning-nom" colspan=2 style="background-color:#ddd;width:10px">'.$row['nom'].'</th>';
 						$personneCours=$row['nom'];
 					}
 				}
@@ -1908,14 +2144,14 @@ $cal.='
 				$prochain=true;
 			}
 		}
+	//JMS 18/12/2026 : fermeture des balises
 	$cal.='
 </tr>
-</tr>
+</tbody>
 </table>
 </div>
-</div>
-</div>
-
+</form>
+<script type="text/javascript" src="'.$this->urlVersion('./js/planning.js').'"></script>
 ';	
 	return($cal);
 }
@@ -2009,9 +2245,8 @@ $cal.='
 	
 	
 	/*WSE 22/12/2020 : Génère la requête pour le planning des prises en charge*/
-	function requete_planning_pec($date)
-	{		
-		$fin=date('Y-m-01', strtotime('+3 month',strtotime($date)));
+	function requete_planning_pec($date,$fin) //JMS 18/12/2026 : $fin en paramètre
+	{
 		$sql="SELECT  CalendTMA.TMA,
 		CalendTMA.jour, 
         CalendTMA.DemiJour,
@@ -2079,13 +2314,12 @@ ORDER BY tma, TypeLigne DESC, NOM, jour, DemiJour;";
 	return($sql);
 	}
 	
-	function jours_planning_pec($date)
+	function jours_planning_pec($date,$fin) //JMS 18/12/2026 : $fin en paramètre
 	{
-		$fin=date('Y-m-01', strtotime('+3 month',strtotime($date)));
 		$jours = "select calendrier.JOUR, calendrier.ferie,
 (CASE WHEN DAYOFWEEK(calendrier.JOUR)=7 OR DAYOFWEEK(calendrier.JOUR)=1 THEN 1 ELSE 0 END) AS weekend
 from calendrier 
-where jour BETWEEN '".$date."' and '".$fin."';";
+where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 	return($jours);
 	}
 		
@@ -2093,29 +2327,18 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 	/*WSE 11/2020 : Création du planning d'affectations avec possibilité de choisir les personnes attribuées*/
 	function planning_pec($tma,$tma_respo)
 	{	
-		$cal = "<head>
-					<title></title>
-				</head>
-				<body>";
-		//Fonction permettant de changer le contenu de la page en fonction de la sélection dans la liste déroulante
-		$cal.='
-		<script type="text/javascript">
-		function catsel(sel) {
-        var opt=sel.getElementsByTagName("option" );
-        for (var i=0; i<opt.length; i++) {
-          var x=document.getElementById(opt[i].value);
-          if (x) x.style.display="none";
-        }
-        var cat = document.getElementById(sel.value);
-        if (cat) cat.style.display="block";
-      }
-    </script>';
-	
+		//JMS 18/12/2026 : sélecteur de plage, entêtes et deux premières colonnes fixes (styles .planning-scroll de css/bootstrap.css).
+		//La fonction catsel, qui affiche le tableau de la TMA choisie, est dans js/planning.js
+		$p=$this->plage_planning();
+		$suiteLien='&plage='.$p['plage'].'&date='.$p['date'];
 	// Création de la liste déroulante en fonction des TMA
-		$cal.='<div>&nbsp&nbsp&nbsp Par TMA :
-			<td>
-			  <select style="margin-bottom:9px" onchange="catsel(this)">
+		$cal='
+	<form method="POST" action="'.$this->lien_planning($p['plage'],$p['date']).'" class="planning-form planning-attributions planning-'.$p['plage'].'">
+	<div class="planning-barre">
+			<span>Par TMA :</span>
+			  <select id="planning-tma" onchange="catsel(this)">
 			  <option value="tout">Tout</option>';
+		//JMS fin modif
 		  
 	$i=0;
 	$resultat = $this->dbh->query($tma);
@@ -2135,63 +2358,34 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 		array_push($listeTMArespo,$row['TMA']);
 	}
 	if (count($listeTMA)!=0){
-		$cal.='</select>
-		</td>'
-		;	
-	$cal.='
-	<form method="POST" action="'.$this->url.'" style="margin-left:15px">';
-
+		//JMS 18/12/2026
+		$cal.='</select>';
 		if ((in_array($row['TMA'],$listeTMArespo) OR $this->isAdmin())){
 		$cal.='
-	<div>
-	<input type="submit" value="Enregistrer" style="margin-bottom:10px" name="attributions">
-	<input type="button" onclick="window.location.reload(false)" value="Annuler" style="margin-left:15px;margin-bottom:10px"/>';
+	<input type="submit" value="Enregistrer" name="attributions">
+	<input type="button" onclick="window.location.reload(false)" value="Annuler"/>';
 	}
-	$cal.='<a href='.$this->url.'?info <span class="icon-info-sign icon-black" style="margin-left:15px;margin-bottom:10px"></span></a>
+	$cal.=$this->selecteur_plage($p).'
 	</div>';
 
-	$cal.='<script type="text/javascript">
-			function catsel(sel) {
-			var opt=sel.getElementsByTagName("option" );
-			for (var i=0; i<opt.length; i++) {
-			  var x=document.getElementById(opt[i].value);
-			  if (x) x.style.display="none";
-			}
-			var cat = document.getElementById(sel.value);
-			if (cat) cat.style.display="block";
-		  }
-		</script>';
-
 	////// Tableau	
+	$fleches=$this->fleches_planning($p);
 	$cal.='
-	<div id="tout" style="display:block;overflow-x:auto; width:1630px;border:none;">
-	<table border="1px">
+	<div id="tout" class="planning-scroll">
+	<table class="planning-table">
+	<thead>
 	<tr>
-		<th rowspan=2 colspan=2 class="planning-th" >';
-
-		if (!isset($_GET['date'])){
-			$dateDeb=date('Y-m-d');	
-		}
-		else{
-			$dateDeb=$_GET['date'];
-		}
-		
-		$cal.='
-				<a href='.$this->url.'?passe&&date='.date('Y-m-01', strtotime('-1 month',strtotime($dateDeb))).' <i class="icon-backward" style="margin-right:10px" title="Mois précédent"></i></a>
-				<a href='.$this->url.'?futur&&date='.date('Y-m-01', strtotime('+1 month',strtotime($dateDeb))).' <i class="icon-forward" title="Mois suivant"></i></a>
-			 </th>';
-		$fleches='
-				<a href='.$this->url.'?passe&&date='.date('Y-m-01', strtotime('-1 month',strtotime($dateDeb))).' <i class="icon-backward" style="margin-right:10px" title="Mois précédent"></i></a>
-				<a href='.$this->url.'?futur&&date='.date('Y-m-01', strtotime('+1 month',strtotime($dateDeb))).' <i class="icon-forward" title="Mois suivant"></i></a>
-			 </th>';
+		<th rowspan=2 colspan=2 class="planning-th planning-coin">'.$fleches.'</th>';
+	//JMS fin modif
 			 
-		$requete=$this->requete_planning_pec($dateDeb);
-		$jours=$this->jours_planning_pec($dateDeb);
+		$requete=$this->requete_planning_pec($p['debut'],$p['fin']);
+		$jours=$this->jours_planning_pec($p['debut'],$p['fin']);
 
 		//Affichage de la liste des jours sur la première ligne
 		$nbJours=0;
 		$entete='';
 		foreach  ($this->dbh->query($jours) as $row){	
+			$ajdClasse = (substr($row['JOUR'],0,10) == date('Y-m-d')) ? ' planning-ajd' : ''; //JMS 18/12/2026
 			if($row['ferie']==1 OR $row['weekend']==1){
 				$date=date_create($row['JOUR']);
 				$date=date_format($date,'D d-m-Y');
@@ -2203,10 +2397,10 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 			$formatdate = $this->convertDate($date,'l d F Y',true);
 			}
 			$cal .= '
-			<th colspan=2 class="planning-th">'.$formatdate.'</th>';
+			<th colspan=2 class="planning-th'.$ajdClasse.'">'.$formatdate.'</th>';
 			$nbJours=$nbJours+1;
 			$entete.='
-			<th colspan=2 class="planning-th">'.$formatdate.'</th>';
+			<th colspan=2 class="planning-th'.$ajdClasse.'">'.$formatdate.'</th>';
 		}
 		$cal .='
 	</tr>
@@ -2233,9 +2427,13 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 			}
 		}
 		$cal .='
-	</tr>';
+	</tr>
+	</thead>
+	<tbody>';
 		$entete .='
-	</tr>';
+	</tr>
+	</thead>
+	<tbody>';
 
 		//Remplissage du tableau ligne par ligne
 		$tmaCours='';
@@ -2254,23 +2452,33 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 		if (in_array($row['TMA'],$listeTMA) && $prochain){
 			$dateLigne=date(('Ymd'),strtotime($row['jour']));
 			if ($row['TMA']!=$tmaCours){
-				$tma.='</tr></table></div></div>
-	<div id="'.$id.'" style="display:none;overflow-x:auto; border:#000000 1px solid;margin-left:15px;width:1630px">
-	<table style="width:100%" border="1px">
+				//JMS 18/12/2026
+				if ($id>0){
+					$tma.='
+	</tr>
+	</tbody>
+	</table>
+	</div>';
+				}
+				$tma.='
+	<div id="'.$id.'" class="planning-scroll" style="display:none">
+	<table class="planning-table">
+	<thead>
 	<tr>
-		<th rowspan=2 colspan=2 class="planning-th" >'.$fleches.'</th>
+		<th rowspan=2 colspan=2 class="planning-th planning-coin">'.$fleches.'</th>
 	';
+				//JMS fin modif
 				$tma.=$entete;
 				$tma.='
 	<tr>
-		<th rowspan='.($nbPer[$cpt]+2).' class="planning-th">'.$row['TMA'].'</th>';
+		<th rowspan='.($nbPer[$cpt]+2).' class="planning-th planning-tma">'.$row['TMA'].'</th>';
 				
 				$id+=1;
 				
 				if ($premier){
 					$cal.='
 	<tr>
-		<th rowspan='.($nbPer[$cpt]+2).' class="planning-th">'.$row['TMA'].'</th>';
+		<th rowspan='.($nbPer[$cpt]+2).' class="planning-th planning-tma">'.$row['TMA'].'</th>';
 					$tmaCours=$row['TMA'];
 					$personneCours='';
 				}
@@ -2279,7 +2487,7 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 	</tr>
 	</tr>
 	<tr>
-		<th rowspan='.($nbPer[$cpt]+2).' class="planning-th">'.$row['TMA'].'</th>';	
+		<th rowspan='.($nbPer[$cpt]+2).' class="planning-th planning-tma">'.$row['TMA'].'</th>';	
 					$tmaCours=$row['TMA'];
 					$personneCours='';
 				}
@@ -2291,10 +2499,10 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 				if($personneCours==''){
 					$cal.='
 	<tr>
-		<th class="planning-th">'.$row['NOM'].'</th>';
+		<th class="planning-th planning-personne">'.$row['NOM'].'</th>';
 					$tma.='
 	<tr>
-		<th class="planning-th">'.$row['NOM'].'</th>';
+		<th class="planning-th planning-personne">'.$row['NOM'].'</th>';
 					$premier=false;
 					$personneCours=$row['NOM'];
 				}
@@ -2302,11 +2510,11 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 					$cal.='
 	</tr>
 	<tr>
-		<th class="planning-th">'.$row['NOM'].'</th>';
+		<th class="planning-th planning-personne">'.$row['NOM'].'</th>';
 					$tma.='
 	</tr>
 	<tr>
-		<th class="planning-th">'.$row['NOM'].'</th>';
+		<th class="planning-th planning-personne">'.$row['NOM'].'</th>';
 					$personneCours=$row['NOM'];
 				}
 			}
@@ -2366,7 +2574,6 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 						}
 						
 						$couleur_abs="#AFAFB9";
-						print($row['CauseAbs']);
 						if($row['CauseAbs']=="Conges"){
 							$motif="c ";
 							if ($row['valid']==1){
@@ -2473,7 +2680,7 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 					<div class="popup" onmouseover="showPopupAttrib'.$idpopup.'a()" onmouseout="hidePopupAttrib'.$idpopup.'a()">
 					<input class="deselectCal" type="checkbox" id="desattrib'.$iddesattrib.'a" name="desattrib[]" value="\''.$row['NOM'].'\',\''.$row['TMA'].'\',\''.$row['jour'].'\',\''.$row['DemiJour'].'\'"" >
 					<label for="desattrib'.$iddesattrib.'a">
-					<a href ="'.$this->url.'?modifCommentaire&'.$row["NOM"].'&'.$row["TMA"].'&'.$row["jour"].'&'.$row["DemiJour"].'&'.$row["CommentaireAtt"].'" style="max-height:1px;margin-bottom:-3px;margin-top:6px;display:inline;cursor:default;">
+					<a href ="'.$this->url.'?modifCommentaire&'.$row["NOM"].'&'.$row["TMA"].'&'.$row["jour"].'&'.$row["DemiJour"].'&'.$row["CommentaireAtt"].$suiteLien.'" style="max-height:1px;margin-bottom:-3px;margin-top:6px;display:inline;cursor:default;">
 					<input class="button" type="button" style="max-height:15px;margin-bottom:0px;margin-top:0px;margin-right:-15px;padding:3px;display:inline;cursor:default;background-color:#0E3D76;border:none" title="Modifier le commentaire">
 					<span class="popuptext" id="myPopup'.$idpopup.'a">'.$row['CommentaireAtt'].'</span>
 					</a>
@@ -2485,7 +2692,7 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 					<div class="popup" onmouseover="showPopupAttrib'.$idpopup.'b()" onmouseout="hidePopupAttrib'.$idpopup.'b()">
 					<input class="deselectCal" type="checkbox" id="desattrib'.$iddesattrib.'b" name="desattrib[]" value="\''.$row['NOM'].'\',\''.$row['TMA'].'\',\''.$row['jour'].'\',\''.$row['DemiJour'].'\'"" >
 					<label for="desattrib'.$iddesattrib.'b">
-					<a href ="'.$this->url.'?modifCommentaire&'.$row["NOM"].'&'.$row["TMA"].'&'.$row["jour"].'&'.$row["DemiJour"].'&'.$row["CommentaireAtt"].'" style="max-height:1px;margin-bottom:-3px;margin-top:6px;display:inline;cursor:default;">
+					<a href ="'.$this->url.'?modifCommentaire&'.$row["NOM"].'&'.$row["TMA"].'&'.$row["jour"].'&'.$row["DemiJour"].'&'.$row["CommentaireAtt"].$suiteLien.'" style="max-height:1px;margin-bottom:-3px;margin-top:6px;display:inline;cursor:default;">
 					<input class="button" type="button" style="max-height:15px;margin-bottom:0px;margin-top:0px;margin-right:-15px;padding:3px;display:inline;cursor:default;background-color:#0E3D76;border:none" title="Modifier le commentaire">
 					<span class="popuptext" id="myPopup'.$idpopup.'b">'.$row['CommentaireAtt'].'</span>
 					</a>
@@ -2521,7 +2728,7 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 					<div>
 					<input class="deselectCal" type="checkbox" id="desattrib'.$iddesattrib.'a" name="desattrib[]" value="\''.$row['NOM'].'\',\''.$row['TMA'].'\',\''.$row['jour'].'\',\''.$row['DemiJour'].'\'"" >
 					<label for="desattrib'.$iddesattrib.'a" style="color:#FFC445;">
-					<a href ="'.$this->url.'?modifCommentaire&'.$row["NOM"].'&'.$row["TMA"].'&'.$row["jour"].'&'.$row["DemiJour"].'&Commentaire" style="height:4px">
+					<a href ="'.$this->url.'?modifCommentaire&'.$row["NOM"].'&'.$row["TMA"].'&'.$row["jour"].'&'.$row["DemiJour"].'&Commentaire'.$suiteLien.'" style="height:4px">
 					<input class="button" type="button" style="max-height:15px;margin-bottom:0px;margin-top:0px;margin-right:-15px;padding:3px;display:inline;cursor:default;border:none" title="Ajouter un commentaire">
 					</a>
 					</div>
@@ -2531,7 +2738,7 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 					<div>
 					<input class="deselectCal" type="checkbox" id="desattrib'.$iddesattrib.'b" name="desattrib[]" value="\''.$row['NOM'].'\',\''.$row['TMA'].'\',\''.$row['jour'].'\',\''.$row['DemiJour'].'\'"" >
 					<label for="desattrib'.$iddesattrib.'b" style="color:#FFC445;">
-					<a href ="'.$this->url.'?modifCommentaire&'.$row["NOM"].'&'.$row["TMA"].'&'.$row["jour"].'&'.$row["DemiJour"].'&Commentaire" style="height:4px">
+					<a href ="'.$this->url.'?modifCommentaire&'.$row["NOM"].'&'.$row["TMA"].'&'.$row["jour"].'&'.$row["DemiJour"].'&Commentaire'.$suiteLien.'" style="height:4px">
 					<input class="button" type="button" style="max-height:15px;margin-bottom:0px;margin-top:0px;margin-right:-15px;padding:3px;display:inline;cursor:default;border:none" title="Ajouter un commentaire">
 					</a>
 					</div>
@@ -2571,26 +2778,28 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 			$prochain=true;
 		}
 		}
+		//JMS 18/12/2026 : fermeture des balises
 		$cal.='
 	</tr>
-	</tr>
+	</tbody>
 	</table>
-	</div>
-	</div>
-	</div>
-
-	';	
-		$cal.=$tma;
-
+	</div>';
+		if ($id>0){
+			$cal.=$tma.'
+	</tr>
+	</tbody>
+	</table>
+	</div>';
+		}
 		$cal.='
-	</tr>
-	</table>
-	</div>
-	</div>
 	</form>
-
-
+	<script type="text/javascript" src="'.$this->urlVersion('./js/planning.js').'"></script>
 	';
+		//JMS fin modif
+	}
+	//JMS 18/12/2026 : aucune TMA à afficher
+	else{
+		$cal.='</select></div></form>';
 	}
 	return($cal);
 }
@@ -2761,13 +2970,14 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 		// {
 			if (isset($_GET['modifCommentaire']))
 			{
+				$p = $this->plage_planning(); //JMS 18/12/2026 : garde la plage affichée après la validation
 				$get = array_keys($_GET);
 				$sql = "SELECT * FROM (attributions) WHERE nom='".$get[1]."', TMA='".$get[2]."', jour='".$get[3]."', DemiJour='".$get[4]."';";
 				$script = "";
 				
 				$form = "
 				<div id='formCom' style='background-color:#FFFFFF;position:absolute;right:40%;top:30%;z-index:11;border-style:solid;border-color:black;'>
-					<form class='form-horizontal' method='post' action='".$this->url."'><ul>";
+					<form class='form-horizontal' method='post' action='".$this->lien_planning($p['plage'],$p['date'])."'><ul>";
 				$form .= "<p align='right'><input type='button' onclick=\"window.document.getElementById('formCom').style.visibility='hidden';\" value='X'>&nbsp;&nbsp;</p>";
 				$form .= "<input type='hidden' name='formCommentaire'><legend>Modifier le commentaire :&nbsp;&nbsp&nbsp;&nbsp</legend>";
 				$form.= "<table>
@@ -3146,7 +3356,9 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 			{
 			$nb_lignes = $row["nb"];
 			}
-			$form .= "<div style='position:absolute;width:100%;max-height:40px;overflow-y:scroll;z-index:6'>";
+			//JMS 18/12/2026 : l'en-tête ne défile plus avec la molette
+			$form .= "<div style='position:absolute;width:100%;max-height:40px;overflow-y:hidden;scrollbar-gutter:stable;z-index:6'>";
+			//JMS fin modif
 			$form .= "<table class='table'><input type='hidden' name='type' value='selection'>";
 			$form .= "<tr><th bgcolor='white'><i class='icon-refresh'></i></a>&nbsp;".$nb_lignes."</th>";
 			
@@ -3675,7 +3887,144 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 			}
 		}
 	}
-	
+
+	/* JMS 18/12/2026 : suppression d'une TMA complète (tous ses logiciels et les données liées)
+	GET ?suppression&TMA=... : demande de confirmation, ne supprime rien
+	POST type=suppression_tma : suppression en une seule transaction
+	*/
+	function deleteTma()
+	{
+		$post = isset($_POST["type"]) && $_POST["type"] == "suppression_tma";
+		if (!$post && !isset($_GET["suppression"])) {
+			return;
+		}
+		if (!$this->isAutoriser("SUPPRIMER")) {
+			$this->addPage($this->panneauTma("Vous n'avez pas le droit de supprimer."));
+			return;
+		}
+
+		$tma = $post ? ($_POST["TMA"] ?? "") : str_replace(':et', '&', $_GET["TMA"] ?? "");
+		if (!is_string($tma) || $tma === "") {
+			$this->addPage($this->panneauTma("Aucune TMA indiquée."));
+			return;
+		}
+		$nomTma = htmlspecialchars($tma, ENT_QUOTES, 'UTF-8', false);
+		// Les tables liées d'abord, tma en dernier (clés étrangères)
+		$tables = array("attributions", "responsables", "affectations", "fermetures", "tma");
+
+		try {
+			if (!$post) {
+				$liste = "";
+				$nbTma = 0;
+				foreach ($tables as $table) {
+					$req = $this->dbh->prepare("SELECT COUNT(*) FROM " . $table . " WHERE TMA = ?");
+					$req->execute(array($tma));
+					$nbTma = (int)$req->fetchColumn(); // la dernière table lue est tma
+					$liste .= "<li>" . ($table == "tma" ? "logiciels" : $table) . " : " . $nbTma . "</li>";
+					$liste .= "<input type='hidden' name='attendu[" . $table . "]' value='" . $nbTma . "'>";
+				}
+
+				if ($nbTma == 0) {
+					$this->addPage($this->panneauTma("La TMA " . $nomTma . " n'existe pas."));
+					return;
+				}
+				$form = "<form method='post' action='" . $this->url . "'>";
+				$form .= "<input type='hidden' name='type' value='suppression_tma'>";
+				$form .= "<input type='hidden' name='TMA' value='" . htmlspecialchars($tma, ENT_QUOTES, 'UTF-8') . "'>";
+				$form .= "<p>Supprimer définitivement la TMA <b>" . $nomTma . "</b> et toutes ses données ?</p>";
+				$form .= "<ul>" . $liste . "</ul>";
+				$form .= "<label><input type='checkbox' name='export' value='1' checked> Exporter l'historique</label>";
+				$form .= "<a class='btn' href='" . $this->url . "'>Annuler</a> ";
+				$form .= "<input type='submit' class='btn btn-danger' value='Supprimer définitivement'></form>";
+				$this->addPage($this->panneauTma($form, false));
+				return;
+			}
+
+			unset($_SESSION["EXPORT_TMA"]);
+			$this->dbh->beginTransaction();
+			$csv = isset($_POST["export"]) ? $this->exportTma($tables, $tma) : "";
+			$nb = 0;
+			foreach ($tables as $table) {
+				$req = $this->dbh->prepare("DELETE FROM " . $table . " WHERE TMA = ?");
+				$req->execute(array($tma));
+				$nb = $req->rowCount(); // la dernière table traitée est tma
+				if ((string)$nb !== ($_POST["attendu"][$table] ?? "")) {
+					throw new UnexpectedValueException("nombre de lignes différent pour " . $table);
+				}
+			}
+			if ($nb == 0) {
+				$this->dbh->rollBack();
+				$this->addPage($this->panneauTma("La TMA " . $nomTma . " n'existe pas."));
+				return;
+			}
+			$this->dbh->commit();
+
+			$message = "La TMA " . $nomTma . " a été supprimée.";
+			if ($csv != "") {
+				$_SESSION["EXPORT_TMA"] = $csv;
+				$message .= "<br><a href='" . $this->url . "?export_tma'>Télécharger l'historique</a>";
+			}
+			$this->addPage($this->panneauTma($message));
+		} catch (Exception $e) {
+			if ($this->dbh->inTransaction()) {
+				$this->dbh->rollBack();
+			}
+			error_log("deleteTma : " . $e->getMessage());
+			if ($e instanceof UnexpectedValueException) {
+				$this->addPage($this->panneauTma("Les données de la TMA " . $nomTma . " ont changé depuis la confirmation. Rien n'a été supprimé, veuillez recommencer."));
+			} else {
+				$this->addPage($this->panneauTma("Erreur : la TMA " . $nomTma . " n'a pas été supprimée. Aucune donnée n'a été modifiée."));
+			}
+		}
+	}
+
+	// Historique de la TMA en CSV : la première colonne donne la table d'origine
+	function exportTma($tables, $tma)
+	{
+		$f = fopen("php://temp", "w+");
+		fwrite($f, "\xEF\xBB\xBF");
+		foreach ($tables as $table) {
+			$req = $this->dbh->prepare("SELECT * FROM " . $table . " WHERE TMA = ?");
+			$req->execute(array($tma));
+			$premiere = true;
+			foreach ($req->fetchAll(PDO::FETCH_ASSOC) as $row) {
+				if ($premiere) {
+					fputcsv($f, array_merge(array("TABLE"), array_keys($row)), ";", '"', "");
+					$premiere = false;
+				}
+				fputcsv($f, array_merge(array($table), array_values($row)), ";", '"', "");
+			}
+		}
+		rewind($f);
+		$csv = stream_get_contents($f);
+		fclose($f);
+		return $csv;
+	}
+
+	// GET ?export_tma : envoie le CSV gardé en session
+	function telechargerExportTma()
+	{
+		if (isset($_GET["export_tma"]) && $this->isAutoriser("SUPPRIMER") && isset($_SESSION["EXPORT_TMA"])) {
+			while (ob_get_level() > 0) {
+				ob_end_clean();
+			}
+			header("Content-Type: text/csv; charset=UTF-8");
+			header("Content-Disposition: attachment; filename=\"historique_tma_" . date("Y-m-d") . ".csv\"");
+			echo $_SESSION["EXPORT_TMA"];
+			exit;
+		}
+	}
+
+	function panneauTma($contenu, $ok = true)
+	{
+		$form = "<div style='background-color:#FFFFFF;position:absolute;left:30%;top:20%;width:13cm;padding:10px;z-index:1000;border:solid black;'>" . $contenu;
+		if ($ok) {
+			$form .= "<p align='center'><a class='btn' href='" . $this->url . "'>OK</a></p>";
+		}
+		return $form . "</div>";
+	}
+	//JMS fin modif
+
 	/*WSE 07/07/2020 : fonction de calcul du nombre de jours entre deux dates 
 	param : String dateDébut, String dateFin
 	return : int nbJour 
@@ -4281,12 +4630,6 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 				<html>
 				<head>
 					<title></title>
-					<script type='text/javascript' src='jquery.doubleScroll.js'></script>
-					<script type='text/javascript'>
-						$(document).ready(function(){
-						$('.double-scroll').doubleScroll();
-						});
-					</script>
 				</head>
 				<body>";
 		if($this->isIE())
@@ -4298,16 +4641,11 @@ where jour BETWEEN '".$date."' and '".$fin."';";
 				<html>
 				<head>
 					<title></title>
-					<script type='text/javascript' src='jquery.doubleScroll.js'></script>
-					<script type='text/javascript'>
-						$(document).ready(function(){
-						$('.double-scroll').doubleScroll();
-						});
-					</script>
 				</head>
 				<body>";
 		}
-		$contenu .= "<link rel='stylesheet' href='./css/bootstrap.css' rel='stylesheet' >
+		//JMS 18/12/2026 : jquery.doubleScroll.js retiré (fichier absent, erreur 404) ; version ajoutée au css pour éviter l'ancien fichier en cache
+		$contenu .= "<link rel='stylesheet' href='".$this->urlVersion("./css/bootstrap.css")."' rel='stylesheet' >
 		<link rel='stylesheet' href='./css/bootstrap-responsive.css' rel='stylesheet' >
 		<link rel='stylesheet' type='text/css' href='./assets/css/ng_all.css'>
 		";
