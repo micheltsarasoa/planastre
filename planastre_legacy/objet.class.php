@@ -407,27 +407,70 @@ class objet
 
 		for($a=$annee;$a<$annee+10;$a++)
 		{
-			$jours = array("01-01","05-01","05-08","07-14","08-15","11-01","11-11","12-25");
-			//Dimanche de Pâques (calendrier grégorien)
-			$siecle = intdiv($a,100);
-			$lune = (19*($a%19) + $siecle - intdiv($siecle,4) - intdiv($siecle-intdiv($siecle+8,25)+1,3) + 15) % 30;
-			$semaine = (32 + 2*($siecle%4) + 2*intdiv($a%100,4) - $lune - ($a%100)%4) % 7;
-			$correction = intdiv($a%19 + 11*$lune + 22*$semaine,451);
-			$n = $lune + $semaine - 7*$correction + 114;
-			$paques = new DateTimeImmutable($a."-".intdiv($n,31)."-".($n%31+1));
-			foreach(array(1,39,50) as $ecart)//Lundi de Pâques, Ascension, lundi de Pentecôte
+			foreach($this->feries_nationaux($a) as $jour)
 			{
-				$jours[] = $paques->modify("+".$ecart." days")->format("m-d");
-			}
-			foreach($jours as $jour)
-			{
-				if($a."-".$jour > $dernier)
+				if($jour > $dernier)
 				{
-					$feries[] = $a."-".$jour;
+					$feries[] = $jour;
 				}
 			}
 		}
 		return $feries;
+	}
+	/*JMS 18/12/2026 : les 11 jours fériés nationaux d'une année, au format AAAA-MM-JJ*/
+	function feries_nationaux($a)
+	{
+		$jours = array();
+		foreach(array("01-01","05-01","05-08","07-14","08-15","11-01","11-11","12-25") as $jour)
+		{
+			$jours[] = $a."-".$jour;
+		}
+		//Dimanche de Pâques (calendrier grégorien)
+		$siecle = intdiv($a,100);
+		$lune = (19*($a%19) + $siecle - intdiv($siecle,4) - intdiv($siecle-intdiv($siecle+8,25)+1,3) + 15) % 30;
+		$semaine = (32 + 2*($siecle%4) + 2*intdiv($a%100,4) - $lune - ($a%100)%4) % 7;
+		$correction = intdiv($a%19 + 11*$lune + 22*$semaine,451);
+		$n = $lune + $semaine - 7*$correction + 114;
+		$paques = new DateTimeImmutable($a."-".intdiv($n,31)."-".($n%31+1));
+		foreach(array(1,39,50) as $ecart)//Lundi de Pâques, Ascension, lundi de Pentecôte
+		{
+			$jours[] = $paques->modify("+".$ecart." days")->format("Y-m-d");
+		}
+		return $jours;
+	}
+	/*JMS 18/12/2026 : prolonge la table calendrier pour couvrir les 24 prochains mois, jours fériés compris.
+	Appelée à chaque connexion. Ajoute seulement les jours après le dernier jour saisi : les jours existants ne sont jamais modifiés.
+	Une erreur est écrite dans le journal de PHP, sans empêcher la connexion.
+	*/
+	function prolonger_calendrier()
+	{
+		try
+		{
+			$fin = new DateTimeImmutable("today +24 months");
+			$dernier = $this->dbh->query("SELECT MAX(JOUR) FROM calendrier")->fetchColumn();
+			$jour = $dernier ? new DateTimeImmutable($dernier." +1 day") : new DateTimeImmutable("today");
+			$valeurs = array();
+			$feries = array();
+			for(;$jour<=$fin;$jour=$jour->modify("+1 day"))
+			{
+				$a = (int)$jour->format("Y");
+				if(!isset($feries[$a]))
+				{
+					$feries[$a] = $this->feries_nationaux($a);
+				}
+				$date = $jour->format("Y-m-d");
+				$valeurs[] = "('".$date."',".(int)in_array($date,$feries[$a]).")";
+			}
+			if(count($valeurs) > 0)
+			{
+				//IGNORE : deux connexions simultanées peuvent ajouter les mêmes jours
+				$this->dbh->exec("INSERT IGNORE INTO calendrier (JOUR,FERIE) VALUES ".implode(",",$valeurs));
+			}
+		}
+		catch(Exception $e)
+		{
+			error_log("Planastre : prolongation du calendrier impossible : ".$e->getMessage());
+		}
 	}
 	//JMS fin modif
 	/*void setTablename(string tablename)
@@ -3806,6 +3849,7 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 			{
 			$_SESSION["ROLE"] = $this->role;
 			$_SESSION["LOGIN"] = htmlspecialchars($_POST["LOGIN"]);
+			$this->prolonger_calendrier();//JMS 18/12/2026
 			//echo "<script>document.location.href='./index.php';</script>";
 			return false;
 			}
