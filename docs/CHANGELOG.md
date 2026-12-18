@@ -1,0 +1,104 @@
+# Journal des versions de Planastre (v1.5 à v1.53)
+
+Ce document retrace les changements de l'application `planastre_legacy/`, de la plus récente à la plus ancienne version. Le numéro de version est affiché sur la page « A propos ».
+
+Les numéros de besoin renvoient à [l'analyse des évolutions de décembre 2026](analyse-evolutions-decembre-2026.md).
+
+| Version | Date | Contenu | Besoins | Commits |
+|---|---|---|---|---|
+| [v1.53](#v153--18122026) | 18/12/2026 | Calendrier prolongé automatiquement | 6 | `947e667` et le commit qui ajoute ce document |
+| [v1.52](#v152--18122026) | 18/12/2026 | Choix des dates dans un calendrier | 3 et 5 | `9a26986` |
+| [v1.51](#v151--18122026) | 18/12/2026 | Nouveaux plannings, suppression d'une TMA | 1 et 2 | `dbb9c8f`, `141c276` |
+| [v1.5](#v15--08012021) | 08/01/2021 | Demi-journées, attributions, responsables de TMA | – | `f8d5258` (import) |
+
+Les versions v1.51 à v1.53 sont installées sur le site de test `planastre-dev.groupe-spc.local`. Elles ne changent pas la structure de la base de données.
+
+Le besoin 4 (saisir une absence sur une période déjà occupée) n'est pas encore traité.
+
+## v1.53 – 18/12/2026
+
+### Ajouté
+
+- **Calendrier prolongé automatiquement (besoin 6).** À chaque connexion réussie, l'application ajoute les jours manquants à la fin du calendrier, pour couvrir les 24 prochains mois. Les jours existants ne sont jamais modifiés.
+- **Jours fériés calculés.** Les 11 jours fériés nationaux sont marqués dans les jours ajoutés, y compris le lundi de Pâques, l'Ascension et le lundi de Pentecôte. Les jours fériés régionaux ne sont pas gérés.
+
+### Modifié
+
+- **Ajout manuel sur la page Calendrier.** Les jours fériés nationaux sont aussi marqués. Avant, tous les jours étaient ajoutés comme non fériés.
+
+### Retiré
+
+- `addDayInCalendar()`, un ancien brouillon en commentaire, remplacé par la prolongation automatique.
+
+### À savoir
+
+- **Données :** la première connexion après l'installation ajoute des lignes à la table `calendrier`. Sur le site de test, 475 jours ont été ajoutés (du 01/09/2027 au 18/12/2028).
+- **En cas d'erreur** pendant la prolongation, la connexion fonctionne quand même. L'erreur est écrite dans le journal de PHP.
+- **Limite connue :** le formulaire d'ajout manuel refuse les dates à plus d'un an, et n'accepte que les dates situées après la fin du calendrier. Comme le calendrier couvre maintenant 24 mois, ce formulaire refuse toutes les dates.
+
+Fichiers : `objet.class.php`, `version.php`.
+
+## v1.52 – 18/12/2026
+
+### Ajouté
+
+- **Choix des dates dans un calendrier (besoin 3).** Il remplace à l'écran les trois listes jour, mois et année. Les week-ends et les jours fériés sont grisés, mais restent sélectionnables.
+- **Date de fin remplie automatiquement (besoin 5).** Choisir la date de début donne la même valeur à la date de fin.
+
+### À savoir
+
+- Les trois listes restent dans le formulaire, masquées. L'enregistrement des dates ne change donc pas.
+
+Fichiers : `js/calendrier.js` (nouveau), `css/bootstrap.css`, `objet.class.php`, `version.php`.
+
+## v1.51 – 18/12/2026
+
+### Ajouté
+
+- **Choix de la période affichée** sur les plannings : semaine, mois ou 2 mois pour l'accueil et les attributions ; mois, 2 mois ou 6 mois pour les astreintes. Des flèches permettent de passer d'une période à l'autre.
+- **Suppression complète d'une TMA (besoin 1).** Une page de confirmation indique le nombre de lignes concernées. La TMA est ensuite supprimée avec ses attributions, responsables, affectations et fermetures, en une seule opération. L'historique peut être exporté en CSV.
+
+### Modifié
+
+- **Page Astreintes** : même présentation que les autres plannings, avec une ligne par TMA et une colonne par jour.
+- **Entêtes des plannings** : les dates et les noms restent visibles pendant le défilement.
+
+### Corrigé
+
+- **Entêtes des listes (besoin 2)** : ils ne défilent plus avec la molette.
+- **Commentaires d'attribution** (`141c276`) : ils n'étaient pas enregistrés quand le nom de la TMA contenait un espace ou un point. Une apostrophe dans le commentaire provoquait une erreur 500.
+- **Page Pbastreintes** : une requête utilisait encore l'ancien nom de la base et des noms de tables en majuscules, refusés sous Linux.
+- **Fichiers CSS et JavaScript** : le navigateur recharge la feuille de style et le script des plannings dès qu'ils changent. L'appel à `jquery.doubleScroll.js`, un fichier absent, est retiré.
+
+Fichiers : `js/planning.js` (nouveau), `css/bootstrap.css`, `objet.class.php`, `index.php`, `astreintes.php`, `Pbastreintes.php`, `absence.php`, `tma.php`, `version.php`.
+
+## v1.5 – 08/01/2021
+
+Version de référence, livrée sous forme de package dans `V1.5 WSE 2021/Package_Migration/`.
+
+### Ajouté
+
+- **Demi-journées** (matin et après-midi) sur le planning des indisponibilités et dans la détection des journées problématiques.
+- **Commentaires** sur les absences.
+- **Types d'absence** Mission Interne et Mission Externe. Les anciennes « Mission » deviennent « Mission Externe ».
+- **Responsables de TMA** : ils voient et gèrent des TMA auxquelles ils ne sont pas affectés (nouvelle page `responsables.php`).
+- **Attributions** : désignation, par demi-journée, de la personne qui prend en charge une TMA (nouvelle page `attributions.php`).
+
+### Base de données
+
+Script `Maj_BDD/Maj_BDD.sql` :
+
+- nouvelles tables `responsables` et `attributions` ;
+- nouvelle colonne `COMMENTAIRE` dans `absences` ;
+- contenu de la table `pages` entièrement remplacé.
+
+### Différences entre le package de 2021 et la version importée
+
+Le commit `f8d5258` (18/12/2026) ajoute l'application complète au dépôt. Son numéro est resté v1.5, mais elle diffère du package de 2021 sur ces points :
+
+- connexion à la base adaptée au serveur Debian : le mot de passe est lu dans un fichier hors du site, et `mcrypt`, absent de PHP 8.4, n'est plus appelé au démarrage ;
+- noms de tables écrits en minuscules, car MariaDB distingue les majuscules sous Linux ;
+- type « Activité Partielle » (AP) affiché « Temps Partiel » (TP) ;
+- absences « Congés » (avec accent) reconnues sur le planning.
+
+La migration vers Debian est décrite dans [le readme de l'application](../planastre_legacy/readme.md).

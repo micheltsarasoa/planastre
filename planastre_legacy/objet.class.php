@@ -438,6 +438,11 @@ class objet
 		}
 		return $jours;
 	}
+	/*JMS 18/12/2026 : 1 si le jour (AAAA-MM-JJ) est un jour férié national, sinon 0 (colonne FERIE)*/
+	function est_ferie($jour)
+	{
+		return (int)in_array($jour,$this->feries_nationaux((int)substr($jour,0,4)));
+	}
 	/*JMS 18/12/2026 : prolonge la table calendrier pour couvrir les 24 prochains mois, jours fériés compris.
 	Appelée à chaque connexion. Ajoute seulement les jours après le dernier jour saisi : les jours existants ne sont jamais modifiés.
 	Une erreur est écrite dans le journal de PHP, sans empêcher la connexion.
@@ -4327,14 +4332,16 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 
 				$sql="INSERT INTO calendrier VALUES ";
 				
+				//JMS 18/12/2026 : les jours fériés nationaux sont marqués (FERIE = 1)
 				for($i=0;$i<$nb;$i++)
 				{
 					$dateCur = date('Y-m-d', strtotime('+'.$i.' day', $date));	
-					$sql.= "('".$dateCur."', 0), \n";	
+					$sql.= "('".$dateCur."', ".$this->est_ferie($dateCur)."), \n";	
 				}
 
 				$dateCur = date('Y-m-d', strtotime('+'.$nb.' day', $date));
-				$sql.= "('".$dateCur."', 0); \n";
+				$sql.= "('".$dateCur."', ".$this->est_ferie($dateCur)."); \n";
+				//JMS fin modif
 				
 				
 				$this->dbh->beginTransaction();
@@ -4835,36 +4842,5 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 	{
 	return "<script>alert('".$message."');</script>";
 	}
-	/*
-	Permet de renseigner automatiquement le calendrier.
-	Evolution à mettre en place
-	function addDayInCalendar()
-	{
-		$sql = "select max(JOUR) from calendrier";
-		$query = $this->dbh->query($sql);
-		$today = new dateTime(date("Y-m-d"));
-		$max = new dateTime(date("Y-m-d"));
-		$maxDay = $today;
-		foreach($query as $row)
-		{
-			$maxDay = new dateTime($row[0]);
-		}
-		date_add($max,new DateInterval("P3M"));
-		$diff = date_diff($maxDay,$max);
-		$diff = intval($diff->format("%R%a"));
-		$sql = "";
-		for($i=0;$i<$diff;$i++)
-		{
-		$sql .= "insert into calendrier(JOUR) values('".$maxDay->format("Y-m-d")."');";
-		date_add($maxDay,new DateInterval("P1D"));
-		}
-		if($sql != "")
-		{
-			$this->dbh->beginTransaction();
-			$count = $this->dbh->exec($sql);
-			$this->dbh->commit();
-		}
-	}
-	*/
 }
 ?>
