@@ -1,4 +1,4 @@
-# Journal des versions de Planastre (v1.5 à v1.53)
+# Journal des versions de Planastre (v1.5 à v1.54)
 
 Ce document retrace les changements de l'application `planastre_legacy/`, de la plus récente à la plus ancienne version. Le numéro de version est affiché sur la page « A propos ».
 
@@ -6,14 +6,27 @@ Les numéros de besoin renvoient à [l'analyse des évolutions de décembre 2026
 
 | Version | Date | Contenu | Besoins | Commits |
 |---|---|---|---|---|
-| [v1.53](#v153--18122026) | 18/12/2026 | Calendrier prolongé automatiquement | 6 | `947e667` et le commit qui ajoute ce document |
+| [v1.54](#v154--18122026) | 18/12/2026 | Correction de la page Pbastreintes | – | le commit qui ajoute cette ligne |
+| [v1.53](#v153--18122026) | 18/12/2026 | Calendrier prolongé automatiquement | 6 | `947e667`, `3b0956b` |
 | [v1.52](#v152--18122026) | 18/12/2026 | Choix des dates dans un calendrier | 3 et 5 | `9a26986` |
 | [v1.51](#v151--18122026) | 18/12/2026 | Nouveaux plannings, suppression d'une TMA | 1 et 2 | `dbb9c8f`, `141c276` |
 | [v1.5](#v15--08012021) | 08/01/2021 | Demi-journées, attributions, responsables de TMA | – | `f8d5258` (import) |
 
-Les versions v1.51 à v1.53 sont installées sur le site de test `planastre-dev.groupe-spc.local`. Elles ne changent pas la structure de la base de données.
+Les versions v1.51 à v1.54 sont installées sur le site de test `planastre-dev.groupe-spc.local`. Elles ne changent pas la structure de la base de données.
 
 Le besoin 4 (saisir une absence sur une période déjà occupée) n'est pas encore traité.
+
+## v1.54 – 18/12/2026
+
+### Corrigé
+
+- **Page Pbastreintes** : les week-ends, les jours fériés et les jours de fermeture de la TMA ne sont plus signalés comme des jours sans personne disponible. La règle est la même que sur le planning des attributions.
+
+### À savoir
+
+- Une TMA à laquelle personne n'est affecté reste signalée chaque jour ouvré. Pour qu'elle disparaisse de la liste, il faut lui affecter quelqu'un, ou la supprimer si elle n'est plus utilisée.
+
+Fichiers : `Pbastreintes.php`, `version.php`.
 
 ## v1.53 – 18/12/2026
 

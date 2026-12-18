@@ -16,6 +16,7 @@ $astreintes->addAttribut("TMA", "SELECT", "tma");
 $astreintes->setTypeForm("LISTING");
 
 //WSE 31/07/2020 : Requête permettant de trouver les demi-journées problématiques
+//JMS 18/12/2026 : sans les week-ends, les jours fériés et les jours de fermeture de la TMA (WHERE), comme le planning des attributions
 $sql1 = "SELECT  CalendTMA.TMA, 
 		CalendTMA.jour as JOUR,
 		CalendTMA.DemiJour,
@@ -32,6 +33,8 @@ FROM
 LEFT OUTER JOIN fermetures ON fermetures.TMA = CalendTMA.TMA AND fermetures.date_ferm= CalendTMA.jour
 LEFT OUTER JOIN affectations ON affectations.TMA = CalendTMA.TMA
 LEFT OUTER JOIN absences ON absences.nom = affectations.nom AND  absences.date_abs = CalendTMA.jour
+
+WHERE CalendTMA.ferie=0 AND ISNULL(fermetures.date_ferm) AND DAYOFWEEK(CalendTMA.jour) between 2 and 6
 
 group by JOUR, demiJour, TMA
 
