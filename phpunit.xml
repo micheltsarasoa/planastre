@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lancer les tests : "phpunit" depuis ce dossier (voir tests/README.md) -->
+<phpunit bootstrap="tests/demarrage.php" colors="true" cacheResult="false"
+         displayDetailsOnTestsThatTriggerWarnings="true" failOnWarning="true">
+  <testsuites>
+    <testsuite name="pages"><directory>tests/pages</directory></testsuite>
+  </testsuites>
+</phpunit>

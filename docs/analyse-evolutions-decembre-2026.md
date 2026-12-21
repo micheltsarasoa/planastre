@@ -122,16 +122,18 @@ Recommandation : **garder latin1** pour la migration, vu l'échéance, et passer
 
 ### 6.3 Phases 3 et 4 : correctifs et évolutions
 
-| # | Besoin | Type | Faisable | Effort | Charge estimée | Ordre |
-|---|---|---|---|---|---|---|
-| 1 | Supprimer une TMA et ses données | Correctif | ✅ Oui | Moyen | 1 à 2 j | Phase 3 |
-| 2 | Retirer le scroll des entêtes de tableau | Correctif | ✅ Oui | Faible | 0,5 à 1 j | Phase 3 |
-| 5 | Date de fin = date de début par défaut | Évolution | ✅ Oui | Très faible | 0,25 j | Phase 4 |
-| 3 | Choisir les dates dans un calendrier | Évolution | ✅ Oui | Faible | 0,5 à 1 j | Phase 4 |
-| 6 | Calendrier prolongé automatiquement | Évolution | ✅ Oui | Faible à moyen | 1 à 2 j | Phase 4 |
-| 4 | Saisir une absence sur une période déjà occupée | Évolution | ⚠️ En partie | Élevé | 2 à 4 j | Phase 4 |
-| | **Total développement** | | | | **5,25 à 10,25 j** | |
-| | Analyse, fiches de test, recette, mise en production | | | | + 3 à 4 j | |
+| # | Besoin | Type | Faisable | Effort | Charge estimée | Ordre | Statut au 21/12/2026 |
+|---|---|---|---|---|---|---|---|
+| 1 | Supprimer une TMA et ses données | Correctif | ✅ Oui | Moyen | 1 à 2 j | Phase 3 | ✅ Déployé en test (v1.51) |
+| 2 | Retirer le scroll des entêtes de tableau | Correctif | ✅ Oui | Faible | 0,5 à 1 j | Phase 3 | ✅ Déployé en test (v1.51) |
+| 5 | Date de fin = date de début par défaut | Évolution | ✅ Oui | Très faible | 0,25 j | Phase 4 | ✅ Déployé en test (v1.52) |
+| 3 | Choisir les dates dans un calendrier | Évolution | ✅ Oui | Faible | 0,5 à 1 j | Phase 4 | ✅ Déployé en test (v1.52) |
+| 6 | Calendrier prolongé automatiquement | Évolution | ✅ Oui | Faible à moyen | 1 à 2 j | Phase 4 | ✅ Déployé en test (v1.53) |
+| 4 | Saisir une absence sur une période déjà occupée | Évolution | ⚠️ En partie | Élevé | 2 à 4 j | Phase 4 | ⏳ Pas commencé |
+| | **Total développement** | | | | **5,25 à 10,25 j** | | |
+| | Analyse, fiches de test, recette, mise en production | | | | + 3 à 4 j | | |
+
+**Où en est-on (21/12/2026).** Les besoins 1, 2, 3, 5 et 6 sont déployés sur le **site de test** (`planastre-dev.groupe-spc.local`), dans la version en place, la v1.54. Ils **ne sont pas encore en production**. Le détail de chaque version est dans le [journal des versions](CHANGELOG.md). Le besoin 4 attend une décision sur la validation automatique (section 8).
 
 Ces besoins sont développés **sur la version migrée**, pour ne pas les faire deux fois.
 
