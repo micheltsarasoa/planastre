@@ -82,13 +82,14 @@ $home->addPage($home->form_identification());
 }
 else
 {
+	//JMS 18/12/2026 : bouton placé à gauche du sélecteur de plage (.planning-switch)
 	if((!isset($_GET["SWITCHER"]) AND $home->isAdmin()) || (isset($_GET["SWITCHER"]) && $_GET["SWITCHER"] == '0'))
 	{
-	$form = "<form method='get' action='index.php'><input type='hidden' name='SWITCHER' value='1'><input type='submit' value='Planning Equipe' style='margin-bottom:-30px;margin-left:10px'></form>";
+	$form = "<form method='get' action='index.php' class='planning-switch'><input type='hidden' name='SWITCHER' value='1'><input type='submit' value='Planning Equipe'></form>";
 	}
 	else
 	{
-	$form = "<form method='get' action='index.php'><input type='hidden' name='SWITCHER' value='0'><input type='submit' value='Planning Domaine' style='margin-bottom:-30px;margin-left:10px'></form>";
+	$form = "<form method='get' action='index.php' class='planning-switch'><input type='hidden' name='SWITCHER' value='0'><input type='submit' value='Planning Domaine'></form>";
 	}
 $home->legende_abs();
 $home->addPage($form);

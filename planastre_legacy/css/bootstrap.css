@@ -1394,6 +1394,213 @@ table {
   border-spacing: 0;
   background-color: transparent;
 }
+/*JMS 18/12/2026 : plannings (accueil et attributions)
+  Le tableau defile dans son cadre ; entetes et premieres colonnes fixes.*/
+.planning-form {
+  margin: 0 0 0 15px;
+}
+.planning-switch {
+  float: left;
+  margin: 0 5px 0 15px;
+}
+.planning-switch input {
+  margin: 4px 0 0;
+}
+.planning-barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+  line-height: 20px;
+}
+.planning-barre select,
+.planning-barre input {
+  margin: 0;
+}
+.plage-bloc {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 36px;
+  border: 1px solid #d5d8de;
+  border-radius: 8px;
+  background-color: #fafbfc;
+  font-size: 14px;
+}
+.plage-bloc,
+.plage-bloc a {
+  color: #222222;
+  text-decoration: none;
+}
+.plage-nav strong {
+  min-width: 190px;
+  text-align: center;
+}
+.plage-nav a {
+  padding: 6px 14px;
+  font-size: 20px;
+}
+.plage-ajd {
+  padding: 0 12px;
+}
+.plage-choix {
+  padding: 2px;
+  background-color: #f0f1f4;
+}
+.plage-choix a {
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+.plage-choix a.actif {
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  font-weight: bold;
+}
+.plage-nav a:hover,
+.plage-ajd:hover,
+.plage-choix a:hover {
+  background-color: #ffffff;
+}
+
+.planning-scroll {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(100vw - 45px);
+  max-height: calc(100vh - 130px); /* affine par js/planning.js */
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #333333;
+}
+/* "separate" : avec "collapse", les bordures des cellules fixes disparaissent au defilement */
+.planning-table {
+  width: min-content;
+  min-width: 100%;
+  max-width: none;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.planning-table th,
+.planning-table td {
+  border: 0 solid #333333;
+  border-width: 0 1px 1px 0;
+}
+.planning-table .planning-td,
+.planning-table .planning-td-total,
+.planning-table .planning-we-td {
+  width: auto;
+}
+.planning-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+.planning-table thead th {
+  height: 13px;
+  line-height: 13px;
+}
+.planning-table .planning-coin,
+.planning-table .planning-nom,
+.planning-table .planning-tma,
+.planning-table .planning-personne {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  line-height: 12px;
+}
+.planning-table .planning-coin,
+.planning-table .planning-nom {
+  width: 120px;
+  min-width: 120px;
+  max-width: 120px;
+}
+.planning-table .planning-tma {
+  width: 75px;
+  min-width: 75px;
+  max-width: 75px;
+  overflow-wrap: anywhere;
+}
+.planning-table .planning-personne {
+  left: 75px;
+  width: 45px;
+  min-width: 45px;
+  max-width: 45px;
+  overflow-wrap: anywhere;
+}
+/* Semaine et mois : la largeur disponible va aux jours ouvres, pas aux week-ends */
+.planning-semaine thead th:not([colspan]) {
+  min-width: calc((100vw - 230px) / 10);
+}
+.planning-mois thead th:not([colspan]) {
+  min-width: calc((100vw - 410px) / 46);
+}
+/* Hauteur fixe : les marges en % agrandissaient les cases avec la largeur de la colonne */
+.planning-table input[type="checkbox"].selectCal + label {
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0;
+}
+.planning-table input[type="checkbox"].deselectCal + label {
+  padding-top: 3px;
+}
+/* Attributions : demi-journees de meme largeur, sauf jours fermes */
+.planning-attributions.planning-2mois thead th:not([colspan]) {
+  box-sizing: border-box;
+  min-width: 32px;
+}
+.planning-attributions.planning-mois thead th:not([colspan]) {
+  box-sizing: border-box;
+  min-width: max(32px, calc((100vw - 410px) / 46));
+}
+/* Astreintes : toutes les cases ont la meme taille, sauf jours fermes */
+.planning-astreintes .planning-scroll {
+  overflow-x: scroll;
+}
+.planning-astreintes .planning-table {
+  min-width: 0;
+}
+.planning-astreintes thead th {
+  height: 30px;
+}
+.planning-table .astreinte-jour {
+  box-sizing: border-box;
+  width: 110px;
+  min-width: 110px;
+  max-width: 110px;
+  padding: 0 3px;
+  text-align: center;
+}
+.astreinte-jour div {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 14px;
+}
+.astreinte-jour span {
+  white-space: nowrap;
+}
+.astreinte-legende i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
+  border: 1px solid #333333;
+  vertical-align: -3px;
+}
+/* Commentaires sous la case : au-dessus, ils seraient coupes par le haut du cadre */
+.planning-scroll .popup .popuptext {
+  top: 100%;
+  bottom: auto;
+  z-index: 6;
+  line-height: 16px;
+}
+/*JMS fin modif*/
+
 .table {
   width: 100%;
   margin-bottom: 18px;
@@ -4198,4 +4405,146 @@ a.thumbnail:hover {
 }
 .invisible {
   visibility: hidden;
+}
+/*JMS 18/12/2026 : calendrier de saisie des dates (js/calendrier.js)*/
+.cal-actif select {
+  display: none;
+}
+.cal-bouton {
+  min-width: 130px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #222222;
+  text-align: left;
+}
+.cal-bouton:hover,
+.cal-bouton[aria-expanded="true"] {
+  border-color: #0069a6;
+}
+.cal-popup {
+  position: fixed;
+  z-index: 2000;
+  padding: 8px;
+  border: 1px solid #d5d8de;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  color: #222222;
+}
+.cal-popup button {
+  border: 0;
+  border-radius: 4px;
+  background-color: transparent;
+  color: inherit;
+}
+.cal-popup button:hover {
+  background-color: #dbe9f3;
+}
+.cal-popup button:focus,
+.cal-bouton:focus {
+  outline: 2px solid #0069a6;
+  outline-offset: 1px;
+}
+.cal-entete {
+  display: flex;
+  align-items: center;
+}
+.cal-entete strong {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+}
+.cal-entete button {
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+}
+.cal-popup table {
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+.cal-popup th,
+.cal-popup td {
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  text-align: center;
+}
+.cal-popup .cal-jour {
+  width: 32px;
+  height: 28px;
+  padding: 0;
+}
+.cal-popup .cal-off {
+  background-color: #e4e6ea;
+  color: #6b7078;
+}
+.cal-popup .cal-ajd {
+  box-shadow: inset 0 0 0 1px #0069a6;
+}
+.cal-popup .cal-choisi,
+.cal-popup .cal-choisi:hover {
+  background-color: #0069a6;
+  color: #ffffff;
+}
+.cal-pied {
+  text-align: center;
+}
+.cal-pied button {
+  height: 28px;
+  padding: 0 12px;
+}
+/*JMS 21/12/2026 : accueil
+  Formulaire de connexion : titre a gauche, champs en haut a droite.*/
+.form-identification {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin: 0 15px 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e5e5;
+}
+.form-identification legend {
+  width: auto;
+  margin: 0;
+  border: 0;
+  line-height: 30px;
+}
+.identification-champs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.identification-champs label,
+.identification-champs input,
+.identification-champs button {
+  margin: 0;
+}
+.identification-champs input {
+  height: 30px;
+  box-sizing: border-box;
+}
+/* Planning de l'accueil : un jour ouvre fait au moins 68 px (34 px par demi-journee),
+   un jour de week-end ou ferie 30 px. Le tableau defile a l'horizontale ;
+   si l'ecran est plus large, les jours ouvres s'elargissent pour le remplir. */
+.planning-accueil thead tr + tr th:not([colspan]) {
+  box-sizing: border-box;
+  min-width: 34px;
+}
+.planning-accueil.planning-semaine thead tr + tr th:not([colspan]) {
+  min-width: max(34px, calc((100vw - 230px) / 10));
+}
+.planning-accueil.planning-mois thead tr + tr th:not([colspan]) {
+  min-width: max(34px, calc((100vw - 410px) / 46));
+}
+.planning-accueil .planning-table .planning-we-td {
+  box-sizing: border-box;
+  width: 15px;
+  min-width: 15px;
 }

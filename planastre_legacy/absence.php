@@ -1,4 +1,4 @@
-﻿<?php session_start();
+<?php session_start();
 
 header("Content-Type:text/html; charset=iso-8859-1");
 include_once("./objet.class.php");
