@@ -1,0 +1,5 @@
+$kind: collection
+name: '2 Compléter'
+description: |-
+  MARTIN (utilisateur) choisit « Compléter » : son mardi en RTT reste tel quel, seuls les jours libres sont ajoutés.
+order: 2000

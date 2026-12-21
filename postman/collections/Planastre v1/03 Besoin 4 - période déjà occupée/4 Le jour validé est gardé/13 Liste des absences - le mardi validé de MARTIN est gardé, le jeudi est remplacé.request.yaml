@@ -1,0 +1,23 @@
+$kind: http-request
+name: '13 Liste des absences : le mardi validé de MARTIN est gardé, le jeudi est remplacé'
+method: GET
+url: '{{base_url}}/absence.php'
+order: 13000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Lignes de la liste des absences, préparées par le script de la collection
+      const lignes = JSON.parse(pm.variables.get('lignes'));
+      const absence = (nom, jour) => lignes.find((l) => l.NOM === nom && l.DATE_ABS === pm.variables.get(jour));
+      const etat = (nom, jour) => { const a = absence(nom, jour); return a ? a.TYPE_ABS + a.VALID_ABS : 'aucune absence'; };
+      pm.test('Le mardi validé de MARTIN est gardé, le jeudi est remplacé (type suivi de 1 si validée, 0 sinon)', () => {
+          const attendu = { lundi: 'Congés0', mardi: 'Mission1', mercredi: 'Congés0', jeudi: 'Congés0', vendredi: 'Congés0' };
+          const constate = {};
+          Object.keys(attendu).forEach((jour) => { constate[jour] = etat('MARTIN', jour); });
+          pm.expect(constate, 'FAILLE DE DROITS ou ÉCHEC : après « Écraser », la semaine de MARTIN (utilisateur) n\'est pas celle attendue. Le mardi validé ne doit jamais être écrasé.').to.eql(attendu);
+      });
+      pm.test('Le mardi garde son commentaire « mission-validee »', () => {
+          const trouvee = absence('MARTIN', 'mardi');
+          pm.expect(trouvee ? trouvee.COMMENTAIRE : 'aucune absence', 'ÉCHEC : le mardi de MARTIN n\'a plus son commentaire d\'origine.').to.equal('mission-validee');
+      });

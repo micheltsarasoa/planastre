@@ -1,0 +1,5 @@
+$kind: collection
+name: '2 Une personne absente n''est pas d''astreinte'
+description: |-
+  MARTIN (utilisateur) est absent le mardi : il disparaît des astreintes de la TMA ALPHA.
+order: 2000

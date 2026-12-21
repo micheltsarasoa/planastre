@@ -1,0 +1,5 @@
+$kind: collection
+name: '1 Confirmation puis Écraser'
+description: |-
+  MARTIN (utilisateur) a un mardi en RTT, pose la semaine en Congés et choisit « Écraser » : toute la semaine est en Congés, en validation.
+order: 1000

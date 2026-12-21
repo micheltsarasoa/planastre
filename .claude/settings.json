@@ -1,4 +1,7 @@
 {
+  "enabledPlugins": {
+    "superpowers@anthropic-plugin-directory": true
+  },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
       "source": {
@@ -6,8 +9,5 @@
         "repo": "anthropics/claude-plugins-official"
       }
     }
-  },
-  "enabledPlugins": {
-    "mattpocock-skills@claude-plugins-official": true
   }
 }

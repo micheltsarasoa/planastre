@@ -1,0 +1,5 @@
+$kind: collection
+name: '5 Responsable - validation automatique'
+description: |-
+  DUPONT (responsable de la TMA BETA) a un lundi validé et un mardi non validé, pose la semaine et choisit « Écraser » : le mardi écrasé est validé automatiquement, les jours libres restent en validation, le récapitulatif détaille chaque jour.
+order: 5000

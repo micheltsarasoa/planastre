@@ -1,0 +1,25 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/{{lien_suppression}}'
+order: 11000
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: |-
+      // Le lien « Supprimer » du mardi est relu dans la liste juste avant le clic.
+      // Il n'est pas transmis par la requête précédente : dans un Flow, chaque bloc est lancé à part.
+      const mardi = pm.variables.get('mardi');
+      const entetes = [];
+      const sessionFlux = pm.environment.get('session_flux');
+      if (sessionFlux) {
+          entetes.push({ key: 'Cookie', value: 'PHPSESSID=' + sessionFlux });
+      }
+      pm.sendRequest({ url: pm.variables.replaceIn('{{base_url}}/absence.php'), method: 'GET', header: entetes }, (erreur, reponse) => {
+          let lien = null;
+          if (!erreur) {
+              const page = Buffer.from(reponse.stream).toString('utf8');
+              const ligneDuMardi = page.split(/<tr\b/i).find((ligne) => ligne.includes(`filtrerapide&DATE_ABS=${mardi}`)) || '';
+              lien = ligneDuMardi.match(/href='(absence\.php\?suppression&[^']*)'>Supprimer<\/a>/);
+          }
+          pm.variables.set('lien_suppression', lien ? lien[1].replace(/&amp;/g, '&') : 'absence.php');
+      });

@@ -1,0 +1,5 @@
+$kind: collection
+name: '1 Lettre au planning'
+description: |-
+  DUPONT (utilisateur) pose son mardi en Congés : le planning affiche « c » tant que l'absence n'est pas validée, puis « C ».
+order: 1000

@@ -1,0 +1,13 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/index.php'
+order: 3000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('La page affiche le planning', () => {
+          const page = pm.variables.get('page');
+          pm.expect(page, 'ÉCHEC : la session est perdue, la page est affichée sans connexion.').to.include('Déconnexion (');
+          pm.expect(page, 'ÉCHEC : la page index.php n\'affiche pas le planning.').to.include('planning-nom');
+      });

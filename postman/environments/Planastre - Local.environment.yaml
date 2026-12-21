@@ -1,0 +1,37 @@
+name: Planastre - Local
+values:
+  - key: base_url
+    value: 'http://127.0.0.1:8099'
+    enabled: true
+    type: default
+    description: Serveur de test local, lancé par « php tests/postman-serveur.php ».
+  - key: ecritures_autorisees
+    value: 'oui'
+    enabled: true
+    type: default
+    description: Autorise les dossiers qui modifient les données (03 et 04). Base temporaire, rien n'est écrit dans la vraie base.
+  - key: login
+    value: MARTIN
+    enabled: true
+    type: default
+    description: Compte utilisé par les dossiers 01 et 02.
+  - key: mot_de_passe
+    value: mdp-martin
+    enabled: true
+    type: default
+    description: Mot de passe de test, défini dans tests/donnees/jeu-de-donnees.sql (pas un vrai mot de passe).
+  - key: mdp_martin
+    value: mdp-martin
+    enabled: true
+    type: default
+    description: Compte de test MARTIN (utilisateur).
+  - key: mdp_dupont
+    value: mdp-dupont
+    enabled: true
+    type: default
+    description: Compte de test DUPONT (utilisateur, responsable de la TMA BETA).
+  - key: mdp_chef
+    value: mdp-chef
+    enabled: true
+    type: default
+    description: Compte de test CHEF (administrateur, responsable de la TMA ALPHA).

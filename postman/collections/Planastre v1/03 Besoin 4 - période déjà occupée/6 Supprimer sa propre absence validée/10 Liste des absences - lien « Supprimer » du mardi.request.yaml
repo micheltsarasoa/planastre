@@ -1,0 +1,16 @@
+$kind: http-request
+name: '10 Liste des absences : lien « Supprimer » du mardi'
+method: GET
+url: '{{base_url}}/absence.php'
+order: 10000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Le lien « Supprimer » de la ligne du mardi, tel que MARTIN le voit dans sa liste
+      const mardi = pm.variables.get('mardi');
+      const ligneDuMardi = pm.variables.get('page').split(/<tr\b/i).find((ligne) => ligne.includes(`filtrerapide&DATE_ABS=${mardi}`)) || '';
+      const lien = ligneDuMardi.match(/href='(absence\.php\?suppression&[^']*)'>Supprimer<\/a>/);
+      pm.test('La ligne du mardi validé a un lien « Supprimer »', () => {
+          pm.expect(lien, `ÉCHEC : la liste de MARTIN (utilisateur) n'a pas de lien « Supprimer » sur son absence validée du ${mardi}.`).to.not.equal(null);
+      });

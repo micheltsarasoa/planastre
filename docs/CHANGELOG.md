@@ -16,6 +16,8 @@ Les numéros de besoin renvoient à [l'analyse des évolutions de décembre 2026
 
 Les versions v1.51 à v1.56 sont installées sur le site de test `planastre-dev.groupe-spc.local`. Elles ne changent pas la structure de la base de données.
 
+Outils de test, sans changement de l'application : les parcours principaux sont aussi rejouables avec Postman, sur le serveur de test local ou, en lecture seule, sur le site de test. Voir [postman/README.md](../postman/README.md).
+
 ## v1.56 – 21/12/2026
 
 Besoin 4. Le détail, étape par étape, avec les tests et les décisions prises en cours de route, est dans [le suivi du besoin 4](besoin-4-suivi.md).

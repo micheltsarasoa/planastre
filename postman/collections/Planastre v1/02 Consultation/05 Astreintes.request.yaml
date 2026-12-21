@@ -1,0 +1,13 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/astreintes.php'
+order: 5000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('La page affiche le tableau des astreintes', () => {
+          const page = pm.variables.get('page');
+          pm.expect(page, 'ÉCHEC : la session est perdue, la page est affichée sans connexion.').to.include('Déconnexion (');
+          pm.expect(page, 'ÉCHEC : la page astreintes.php n\'affiche pas le tableau des astreintes.').to.include('astreinte-jour');
+      });

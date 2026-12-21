@@ -1,0 +1,566 @@
+{
+  "version": 1,
+  "name": "Besoin 4 - Supprimer absence validee",
+  "description": "MARTIN (utilisateur) supprime son absence validée à venir, avec le lien « Supprimer » de sa liste.\n\nRejoue le dossier « 03 Besoin 4 - période déjà occupée/6 Supprimer sa propre absence validée » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+  "flow": {
+    "description": "MARTIN (utilisateur) supprime son absence validée à venir, avec le lien « Supprimer » de sa liste.\n\nRejoue le dossier « 03 Besoin 4 - période déjà occupée/6 Supprimer sa propre absence validée » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+    "nodes": {
+      "42Hxd3jW": {
+        "type": "ev/endpoint@3",
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "config": {
+          "inputs": [],
+          "data": "",
+          "language": "json",
+          "allowAnyType": false
+        },
+        "ui": {
+          "data": {
+            "triggerType": "ev/endpoint@3"
+          },
+          "namedInputsExpanded": true
+        }
+      },
+      "Bm3aIF4j": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/6 Supprimer sa propre absence validée/01 Remettre les données de départ.request.yaml",
+            "name": "01 Remettre les données de départ",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "ETfWc5L5",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "ggfOxvbW": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/6 Supprimer sa propre absence validée/02 Se déconnecter.request.yaml",
+            "name": "02 Se déconnecter",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "9iEdzfrH",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "7BTm5ZFw": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1200,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/6 Supprimer sa propre absence validée/03 Se connecter (MARTIN, utilisateur).request.yaml",
+            "name": "03 Se connecter (MARTIN, utilisateur)",
+            "method": "POST"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "FTiQ_rp-",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "RrRVjVjx",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mdp_martin"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "39w8Jpfh": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1600,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/6 Supprimer sa propre absence validée/04 Poser le mardi en Mission.request.yaml",
+            "name": "04 Poser le mardi en Mission",
+            "method": "POST"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "EemadZ0Y",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "UL2FzFOu",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mardi_jour"
+            },
+            {
+              "id": "HM8GaO6Z",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mardi_mois"
+            },
+            {
+              "id": "m4J9qSRi",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mardi_annee"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "95ZFciFV": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 0,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/6 Supprimer sa propre absence validée/05 Se déconnecter.request.yaml",
+            "name": "05 Se déconnecter",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "oO2qBjkw",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "9CgedOyb": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/6 Supprimer sa propre absence validée/06 Se connecter (CHEF, administrateur).request.yaml",
+            "name": "06 Se connecter (CHEF, administrateur)",
+            "method": "POST"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "sv8kdyDw",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "0cDkcA_Y",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mdp_chef"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "laDqvQx9": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/6 Supprimer sa propre absence validée/07 Valider l'absence de MARTIN du mardi.request.yaml",
+            "name": "07 Valider l'absence de MARTIN du mardi",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "DzJNat82",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "PFYQX0cu",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mardi"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "MUAeKAyt": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1200,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/6 Supprimer sa propre absence validée/08 Se déconnecter.request.yaml",
+            "name": "08 Se déconnecter",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "lOBqc3FW",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "0D0rDI9E": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1600,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/6 Supprimer sa propre absence validée/09 Se connecter (MARTIN, utilisateur).request.yaml",
+            "name": "09 Se connecter (MARTIN, utilisateur)",
+            "method": "POST"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "0Kjz_yOA",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "KHvxVq_i",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mdp_martin"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "fiQIAhT6": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 0,
+          "y": 520
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/6 Supprimer sa propre absence validée/10 Liste des absences - lien « Supprimer » du mardi.request.yaml",
+            "name": "10 Liste des absences : lien « Supprimer » du mardi",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "6EjctvpW",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "Zchb96lM": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 520
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/6 Supprimer sa propre absence validée/11 Cliquer sur « Supprimer ».request.yaml",
+            "name": "11 Cliquer sur « Supprimer »",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "4ZGaF7vZ",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "qRucramB",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "lien_suppression"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "Sx8DAq1e": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 520
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/6 Supprimer sa propre absence validée/12 Liste des absences - le mardi validé de MARTIN est supprimé.request.yaml",
+            "name": "12 Liste des absences : le mardi validé de MARTIN est supprimé",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "oavwVbij",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      }
+    },
+    "connections": {
+      "9GZXGqMp": {
+        "source": "42Hxd3jW",
+        "sourcePort": "data",
+        "target": "Bm3aIF4j",
+        "targetPort": "AI"
+      },
+      "iMoK4bZq": {
+        "source": "Bm3aIF4j",
+        "sourcePort": "success",
+        "target": "ggfOxvbW",
+        "targetPort": "AI"
+      },
+      "wJK86jFW": {
+        "source": "ggfOxvbW",
+        "sourcePort": "success",
+        "target": "7BTm5ZFw",
+        "targetPort": "AI"
+      },
+      "zcf4N7rN": {
+        "source": "7BTm5ZFw",
+        "sourcePort": "success",
+        "target": "39w8Jpfh",
+        "targetPort": "AI"
+      },
+      "I0JRnM9d": {
+        "source": "39w8Jpfh",
+        "sourcePort": "success",
+        "target": "95ZFciFV",
+        "targetPort": "AI"
+      },
+      "6D3X2UEy": {
+        "source": "95ZFciFV",
+        "sourcePort": "success",
+        "target": "9CgedOyb",
+        "targetPort": "AI"
+      },
+      "2Lh2KbaG": {
+        "source": "9CgedOyb",
+        "sourcePort": "success",
+        "target": "laDqvQx9",
+        "targetPort": "AI"
+      },
+      "bR8mcWsR": {
+        "source": "laDqvQx9",
+        "sourcePort": "success",
+        "target": "MUAeKAyt",
+        "targetPort": "AI"
+      },
+      "wE3w71H9": {
+        "source": "MUAeKAyt",
+        "sourcePort": "success",
+        "target": "0D0rDI9E",
+        "targetPort": "AI"
+      },
+      "aTnUljZI": {
+        "source": "0D0rDI9E",
+        "sourcePort": "success",
+        "target": "fiQIAhT6",
+        "targetPort": "AI"
+      },
+      "Lh1qayUS": {
+        "source": "fiQIAhT6",
+        "sourcePort": "success",
+        "target": "Zchb96lM",
+        "targetPort": "AI"
+      },
+      "0s90LdHd": {
+        "source": "Zchb96lM",
+        "sourcePort": "success",
+        "target": "Sx8DAq1e",
+        "targetPort": "AI"
+      }
+    },
+    "annotations": {},
+    "groups": {},
+    "webhook": {
+      "payloadContent": "body-only",
+      "responseType": "default"
+    },
+    "forms": {},
+    "modules": {},
+    "io": {},
+    "ports": {},
+    "meta": {},
+    "scenes": {},
+    "scenarios": {},
+    "config": {
+      "definitions": {},
+      "constants": {}
+    }
+  },
+  "lockbox": {},
+  "info": {
+    "_postman_id": "ffcfafc5-25f9-4729-99bd-cbc57494657c"
+  },
+  "_postman_exported_at": "2026-12-21T16:08:01.117Z",
+  "_postman_exported_using": "Postman/Local Mode"
+}

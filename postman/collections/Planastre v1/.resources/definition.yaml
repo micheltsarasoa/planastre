@@ -1,0 +1,100 @@
+$kind: collection
+name: 'Planastre v1'
+description: |-
+  Parcours principaux de Planastre v1, rejoués par requêtes HTTP comme le ferait un navigateur sans JavaScript.
+
+  L'application renvoie des pages HTML, pas du JSON : les tests cherchent des textes dans la page.
+  Le cookie de session est gardé d'une requête à l'autre : lancer chaque dossier en entier, dans l'ordre.
+  Les Flows (postman/flows/) rejouent les mêmes scénarios avec l'environnement « Planastre - Flows ».
+
+  - 01 Connexion et 02 Consultation : lecture seule, utilisables sur le serveur local et sur le site de test.
+  - 03 Besoin 4 et 04 Planning et astreintes : modifient les données, serveur local uniquement (garde-fou).
+
+  Mode d'emploi : postman/README.md.
+scripts:
+  - type: http:beforeRequest
+    language: text/javascript
+    code: |-
+      // Jours de référence : du lundi au vendredi d'une semaine située environ trois semaines plus tard,
+      // même calcul que CasDeTest::jourDeReference (tests PHPUnit). Pour chaque jour, par exemple mardi :
+      // {{mardi}} (AAAA-MM-JJ), {{mardi_affiche}} (JJ-MM-AAAA), {{mardi_jour}}, {{mardi_mois}}, {{mardi_annee}}.
+      const aujourdhui = new Date();
+      aujourdhui.setHours(12, 0, 0, 0);
+      const numeroDuJour = aujourdhui.getDay() || 7; // 1 = lundi ... 7 = dimanche
+      ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi'].forEach((nom, decalage) => {
+          const jour = new Date(aujourdhui);
+          jour.setDate(jour.getDate() + 22 - numeroDuJour + decalage);
+          const jj = String(jour.getDate()).padStart(2, '0');
+          const mm = String(jour.getMonth() + 1).padStart(2, '0');
+          const aaaa = String(jour.getFullYear());
+          pm.variables.set(nom, `${aaaa}-${mm}-${jj}`);
+          pm.variables.set(nom + '_affiche', `${jj}-${mm}-${aaaa}`);
+          pm.variables.set(nom + '_jour', jj);
+          pm.variables.set(nom + '_mois', mm);
+          pm.variables.set(nom + '_annee', aaaa);
+      });
+
+      // Flows : chaque bloc d'un Flow est lancé à part, sans les cookies du bloc précédent.
+      // L'environnement « Planastre - Flows » fixe donc la session PHP avec {{session_flux}}.
+      // Les autres environnements n'ont pas cette variable : rien ne change pour eux.
+      const sessionFlux = pm.environment.get('session_flux');
+      if (sessionFlux) {
+          pm.request.headers.upsert({ key: 'Cookie', value: 'PHPSESSID=' + sessionFlux });
+      }
+  - type: http:afterResponse
+    language: text/javascript
+    code: |-
+      // 1. Texte de la page, lu par les tests des requêtes dans {{page}}.
+      //    L'application envoie de l'UTF-8 mais annonce iso-8859-1 dans l'en-tête : on relit le corps brut en UTF-8,
+      //    sinon « Congés » deviendrait « CongÃ©s ».
+      let page;
+      try {
+          page = Buffer.from(pm.response.stream).toString('utf8');
+      } catch (e) {
+          try {
+              page = decodeURIComponent(escape(pm.response.text()));
+          } catch (e2) {
+              page = pm.response.text();
+          }
+      }
+      page = page.replace(/^\uFEFF/, '');
+      pm.variables.set('page', page);
+
+      // 2. Contrôles communs à toutes les pages
+      pm.test('La page répond (code 200)', () => {
+          pm.expect(pm.response.code, 'ÉCHEC : la page ne répond pas normalement.').to.equal(200);
+      });
+      pm.test('Aucune erreur PHP affichée', () => {
+          pm.expect(page, 'ÉCHEC : la page affiche une erreur PHP.').to.not.match(/<b>(Fatal error|Parse error|Warning|Notice|Deprecated)<\/b>:|Fatal error: /);
+      });
+
+      // 3. Lignes des listes (Absences, Pbastreintes), lues dans {{lignes}} : chaque ligne sous la forme colonne => valeur.
+      //    Les valeurs viennent des liens de filtre rapide de chaque cellule (dates au format AAAA-MM-JJ).
+      //    La liste est affichée deux fois dans la page (entête fixe) : les doublons sont retirés.
+      //    Même lecture que CasDeTest::lignesDeListe (tests PHPUnit).
+      const sansEntites = (texte) => texte.replace(/&#0?39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+      const lignes = {};
+      page.split(/<tr\b/i).forEach((ligne) => {
+          const valeurs = {};
+          const lien = /filtrerapide&(?:amp;)?([A-Za-z_]+)=([^'"]*)/g;
+          let trouve;
+          while ((trouve = lien.exec(ligne)) !== null) {
+              valeurs[trouve[1]] = sansEntites(trouve[2]);
+          }
+          if (Object.keys(valeurs).length > 0) {
+              lignes[JSON.stringify(valeurs)] = valeurs;
+          }
+      });
+      pm.variables.set('lignes', JSON.stringify(Object.values(lignes)));
+
+      // 4. Lignes du récapitulatif affiché après une saisie d'absence, en texte, lues dans {{recapitulatif}}
+      const recapitulatif = page.match(/<ul class='recapitulatif-jours'>([\s\S]*?)<\/ul>/);
+      const lignesDuRecapitulatif = [];
+      if (recapitulatif) {
+          const element = /<li>([\s\S]*?)<\/li>/g;
+          let trouve;
+          while ((trouve = element.exec(recapitulatif[1])) !== null) {
+              lignesDuRecapitulatif.push(sansEntites(trouve[1].replace(/<[^>]*>/g, '').trim()));
+          }
+      }
+      pm.variables.set('recapitulatif', JSON.stringify(lignesDuRecapitulatif));

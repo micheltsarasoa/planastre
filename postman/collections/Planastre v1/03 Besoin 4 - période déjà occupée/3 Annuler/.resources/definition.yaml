@@ -1,0 +1,5 @@
+$kind: collection
+name: '3 Annuler'
+description: |-
+  MARTIN (utilisateur) choisit « Annuler » : rien n'est enregistré et le formulaire de création revient.
+order: 3000

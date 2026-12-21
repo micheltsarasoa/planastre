@@ -1,0 +1,5 @@
+$kind: collection
+name: '6 Supprimer sa propre absence validée'
+description: |-
+  MARTIN (utilisateur) supprime son absence validée à venir, avec le lien « Supprimer » de sa liste.
+order: 6000

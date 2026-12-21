@@ -1,0 +1,19 @@
+$kind: http-request
+name: '07 Liste des absences : seul le mardi en RTT de MARTIN est enregistré'
+method: GET
+url: '{{base_url}}/absence.php'
+order: 7000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Lignes de la liste des absences, préparées par le script de la collection
+      const lignes = JSON.parse(pm.variables.get('lignes'));
+      const absence = (nom, jour) => lignes.find((l) => l.NOM === nom && l.DATE_ABS === pm.variables.get(jour));
+      const etat = (nom, jour) => { const a = absence(nom, jour); return a ? a.TYPE_ABS + a.VALID_ABS : 'aucune absence'; };
+      pm.test('Seul le mardi en RTT de MARTIN est enregistré (type suivi de 1 si validée, 0 sinon)', () => {
+          const attendu = { lundi: 'aucune absence', mardi: 'RTT0', mercredi: 'aucune absence', jeudi: 'aucune absence', vendredi: 'aucune absence' };
+          const constate = {};
+          Object.keys(attendu).forEach((jour) => { constate[jour] = etat('MARTIN', jour); });
+          pm.expect(constate, 'ÉCHEC : après « Annuler », des absences ont été enregistrées pour MARTIN (utilisateur).').to.eql(attendu);
+      });

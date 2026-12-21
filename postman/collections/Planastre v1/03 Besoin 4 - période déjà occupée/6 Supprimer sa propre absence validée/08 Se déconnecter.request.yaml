@@ -1,0 +1,11 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/index.php?LOGOUT'
+order: 8000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Plus personne n\'est connecté', () => {
+          pm.expect(pm.variables.get('page'), "ÉCHEC : le menu affiche encore un lien « Déconnexion ».").to.not.include('Déconnexion (');
+      });

@@ -1,0 +1,13 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/version.php'
+order: 7000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('La page « A propos » affiche une version v1', () => {
+          const version = (pm.variables.get('page').match(/v1\.\d+/) || ['aucune version'])[0];
+          console.log(`Version installée : ${version}`);
+          pm.expect(version, 'ÉCHEC : la page « A propos » n\'affiche pas de version v1.x.').to.match(/^v1\.\d+$/);
+      });

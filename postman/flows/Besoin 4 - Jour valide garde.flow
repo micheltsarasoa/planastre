@@ -1,0 +1,431 @@
+{
+  "version": 1,
+  "name": "Besoin 4 - Jour valide garde",
+  "description": "MARTIN (utilisateur) a un mardi validé et un jeudi non validé, pose la semaine et choisit « Écraser » : le mardi validé est gardé tel quel, le jeudi est remplacé.\n\nRejoue le dossier « 03 Besoin 4 - période déjà occupée/4 Le jour validé est gardé » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+  "flow": {
+    "description": "MARTIN (utilisateur) a un mardi validé et un jeudi non validé, pose la semaine et choisit « Écraser » : le mardi validé est gardé tel quel, le jeudi est remplacé.\n\nRejoue le dossier « 03 Besoin 4 - période déjà occupée/4 Le jour validé est gardé » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+    "nodes": {
+      "-eqOUP7k": {
+        "type": "ev/endpoint@3",
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "config": {
+          "inputs": [],
+          "data": "",
+          "language": "json",
+          "allowAnyType": false
+        },
+        "ui": {
+          "data": {
+            "triggerType": "ev/endpoint@3"
+          },
+          "namedInputsExpanded": true
+        }
+      },
+      "D3lfeG8I": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/4 Le jour validé est gardé/01 Remettre les données de départ.request.yaml",
+            "name": "01 Remettre les données de départ",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "Q2Ts8tK9": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/4 Le jour validé est gardé/02 Se déconnecter.request.yaml",
+            "name": "02 Se déconnecter",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "lHJLFMdD": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1200,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/4 Le jour validé est gardé/03 Se connecter (MARTIN, utilisateur).request.yaml",
+            "name": "03 Se connecter (MARTIN, utilisateur)",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "OYYbI4D8": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1600,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/4 Le jour validé est gardé/04 Poser le mardi en Mission.request.yaml",
+            "name": "04 Poser le mardi en Mission",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "uckjKVaO": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 0,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/4 Le jour validé est gardé/05 Poser le jeudi en Mission.request.yaml",
+            "name": "05 Poser le jeudi en Mission",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "XmLPRhdh": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/4 Le jour validé est gardé/06 Se déconnecter.request.yaml",
+            "name": "06 Se déconnecter",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "kUSQ9bB4": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/4 Le jour validé est gardé/07 Se connecter (CHEF, administrateur).request.yaml",
+            "name": "07 Se connecter (CHEF, administrateur)",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "MZAJifrh": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1200,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/4 Le jour validé est gardé/08 Valider l'absence de MARTIN du mardi.request.yaml",
+            "name": "08 Valider l'absence de MARTIN du mardi",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "DvCbwLwH": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1600,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/4 Le jour validé est gardé/09 Se déconnecter.request.yaml",
+            "name": "09 Se déconnecter",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "Bv3Blwpz": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 0,
+          "y": 520
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/4 Le jour validé est gardé/10 Se connecter (MARTIN, utilisateur).request.yaml",
+            "name": "10 Se connecter (MARTIN, utilisateur)",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "5yDtOh30": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 520
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/4 Le jour validé est gardé/11 Poser la semaine en Congés - confirmation demandée.request.yaml",
+            "name": "11 Poser la semaine en Congés : confirmation demandée",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "T9HOCX5I": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 520
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/4 Le jour validé est gardé/12 Choisir « Écraser ».request.yaml",
+            "name": "12 Choisir « Écraser »",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "CaXnt5y3": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1200,
+          "y": 520
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/4 Le jour validé est gardé/13 Liste des absences - le mardi validé de MARTIN est gardé, le jeudi est remplacé.request.yaml",
+            "name": "13 Liste des absences : le mardi validé de MARTIN est gardé, le jeudi est remplacé",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      }
+    },
+    "connections": {
+      "xKqk0zgC": {
+        "source": "-eqOUP7k",
+        "sourcePort": "data",
+        "target": "D3lfeG8I",
+        "targetPort": "AI"
+      },
+      "xC6soN5f": {
+        "source": "D3lfeG8I",
+        "sourcePort": "success",
+        "target": "Q2Ts8tK9",
+        "targetPort": "AI"
+      },
+      "9kyUCt7k": {
+        "source": "Q2Ts8tK9",
+        "sourcePort": "success",
+        "target": "lHJLFMdD",
+        "targetPort": "AI"
+      },
+      "aB7KZ3gr": {
+        "source": "lHJLFMdD",
+        "sourcePort": "success",
+        "target": "OYYbI4D8",
+        "targetPort": "AI"
+      },
+      "5kvCvTo7": {
+        "source": "OYYbI4D8",
+        "sourcePort": "success",
+        "target": "uckjKVaO",
+        "targetPort": "AI"
+      },
+      "DHAjHLo1": {
+        "source": "uckjKVaO",
+        "sourcePort": "success",
+        "target": "XmLPRhdh",
+        "targetPort": "AI"
+      },
+      "OASc2YYN": {
+        "source": "XmLPRhdh",
+        "sourcePort": "success",
+        "target": "kUSQ9bB4",
+        "targetPort": "AI"
+      },
+      "7RYYeMFP": {
+        "source": "kUSQ9bB4",
+        "sourcePort": "success",
+        "target": "MZAJifrh",
+        "targetPort": "AI"
+      },
+      "EbqBNcv5": {
+        "source": "MZAJifrh",
+        "sourcePort": "success",
+        "target": "DvCbwLwH",
+        "targetPort": "AI"
+      },
+      "losBaIGj": {
+        "source": "DvCbwLwH",
+        "sourcePort": "success",
+        "target": "Bv3Blwpz",
+        "targetPort": "AI"
+      },
+      "ExscHvt7": {
+        "source": "Bv3Blwpz",
+        "sourcePort": "success",
+        "target": "5yDtOh30",
+        "targetPort": "AI"
+      },
+      "oqDffVsA": {
+        "source": "5yDtOh30",
+        "sourcePort": "success",
+        "target": "T9HOCX5I",
+        "targetPort": "AI"
+      },
+      "eg7QFYZE": {
+        "source": "T9HOCX5I",
+        "sourcePort": "success",
+        "target": "CaXnt5y3",
+        "targetPort": "AI"
+      }
+    },
+    "annotations": {},
+    "groups": {},
+    "webhook": {
+      "payloadContent": "body-only",
+      "responseType": "default"
+    },
+    "forms": {},
+    "modules": {},
+    "io": {},
+    "ports": {},
+    "meta": {},
+    "scenes": {},
+    "scenarios": {},
+    "config": {
+      "definitions": {},
+      "constants": {}
+    }
+  },
+  "lockbox": {},
+  "info": {
+    "_postman_id": "e90d5605-7ed2-4004-8734-86d814bcb121"
+  },
+  "_postman_exported_at": "2026-12-21T15:36:03.299Z",
+  "_postman_exported_using": "Postman/Local Mode"
+}

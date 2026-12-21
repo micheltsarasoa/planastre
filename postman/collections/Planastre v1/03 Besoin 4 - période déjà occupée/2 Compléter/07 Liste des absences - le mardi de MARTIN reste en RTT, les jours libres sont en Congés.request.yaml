@@ -1,0 +1,19 @@
+$kind: http-request
+name: '07 Liste des absences : le mardi de MARTIN reste en RTT, les jours libres sont en Congés'
+method: GET
+url: '{{base_url}}/absence.php'
+order: 7000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Lignes de la liste des absences, préparées par le script de la collection
+      const lignes = JSON.parse(pm.variables.get('lignes'));
+      const absence = (nom, jour) => lignes.find((l) => l.NOM === nom && l.DATE_ABS === pm.variables.get(jour));
+      const etat = (nom, jour) => { const a = absence(nom, jour); return a ? a.TYPE_ABS + a.VALID_ABS : 'aucune absence'; };
+      pm.test('Le mardi de MARTIN reste en RTT, les jours libres sont en Congés (type suivi de 1 si validée, 0 sinon)', () => {
+          const attendu = { lundi: 'Congés0', mardi: 'RTT0', mercredi: 'Congés0', jeudi: 'Congés0', vendredi: 'Congés0' };
+          const constate = {};
+          Object.keys(attendu).forEach((jour) => { constate[jour] = etat('MARTIN', jour); });
+          pm.expect(constate, 'ÉCHEC : après « Compléter », la semaine de MARTIN (utilisateur) n\'est pas celle attendue.').to.eql(attendu);
+      });

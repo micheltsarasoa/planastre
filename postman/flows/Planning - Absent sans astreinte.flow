@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "name": "Planning - Absent sans astreinte",
+  "description": "MARTIN (utilisateur) est absent le mardi : il disparaît des astreintes de la TMA ALPHA.\n\nRejoue le dossier « 04 Planning et astreintes/2 Une personne absente n'est pas d'astreinte » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+  "flow": {
+    "description": "MARTIN (utilisateur) est absent le mardi : il disparaît des astreintes de la TMA ALPHA.\n\nRejoue le dossier « 04 Planning et astreintes/2 Une personne absente n'est pas d'astreinte » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+    "nodes": {
+      "Ok74TvJN": {
+        "type": "ev/endpoint@3",
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "config": {
+          "inputs": [],
+          "data": "",
+          "language": "json",
+          "allowAnyType": false
+        },
+        "ui": {
+          "data": {
+            "triggerType": "ev/endpoint@3"
+          },
+          "namedInputsExpanded": true
+        }
+      },
+      "5TpZE18z": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/2 Une personne absente n'est pas d'astreinte/01 Remettre les données de départ.request.yaml",
+            "name": "01 Remettre les données de départ",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "C1kMLMFM": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/2 Une personne absente n'est pas d'astreinte/02 Se déconnecter.request.yaml",
+            "name": "02 Se déconnecter",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "Sic77lVB": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1200,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/2 Une personne absente n'est pas d'astreinte/03 Se connecter (MARTIN, utilisateur).request.yaml",
+            "name": "03 Se connecter (MARTIN, utilisateur)",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "slcpp2WP": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1600,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/2 Une personne absente n'est pas d'astreinte/04 Poser le mardi en Congés.request.yaml",
+            "name": "04 Poser le mardi en Congés",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "kC6H7MKy": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 0,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/2 Une personne absente n'est pas d'astreinte/05 Se déconnecter.request.yaml",
+            "name": "05 Se déconnecter",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "uxaR0c5h": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/2 Une personne absente n'est pas d'astreinte/06 Se connecter (CHEF, administrateur).request.yaml",
+            "name": "06 Se connecter (CHEF, administrateur)",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "1g8Qj9sk": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/2 Une personne absente n'est pas d'astreinte/07 Astreintes du mois.request.yaml",
+            "name": "07 Astreintes du mois",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      }
+    },
+    "connections": {
+      "1cmroop7": {
+        "source": "Ok74TvJN",
+        "sourcePort": "data",
+        "target": "5TpZE18z",
+        "targetPort": "AI"
+      },
+      "RND7tEa8": {
+        "source": "5TpZE18z",
+        "sourcePort": "success",
+        "target": "C1kMLMFM",
+        "targetPort": "AI"
+      },
+      "hPtD0Du1": {
+        "source": "C1kMLMFM",
+        "sourcePort": "success",
+        "target": "Sic77lVB",
+        "targetPort": "AI"
+      },
+      "E9p6uhNB": {
+        "source": "Sic77lVB",
+        "sourcePort": "success",
+        "target": "slcpp2WP",
+        "targetPort": "AI"
+      },
+      "ttyGs3J8": {
+        "source": "slcpp2WP",
+        "sourcePort": "success",
+        "target": "kC6H7MKy",
+        "targetPort": "AI"
+      },
+      "f0comhGu": {
+        "source": "kC6H7MKy",
+        "sourcePort": "success",
+        "target": "uxaR0c5h",
+        "targetPort": "AI"
+      },
+      "zvSGx5Cu": {
+        "source": "uxaR0c5h",
+        "sourcePort": "success",
+        "target": "1g8Qj9sk",
+        "targetPort": "AI"
+      }
+    },
+    "annotations": {},
+    "groups": {},
+    "webhook": {
+      "payloadContent": "body-only",
+      "responseType": "default"
+    },
+    "forms": {},
+    "modules": {},
+    "io": {},
+    "ports": {},
+    "meta": {},
+    "scenes": {},
+    "scenarios": {},
+    "config": {
+      "definitions": {},
+      "constants": {}
+    }
+  },
+  "lockbox": {},
+  "info": {
+    "_postman_id": "8ee9da8e-de8a-4e8d-955a-99be2ad049ae"
+  },
+  "_postman_exported_at": "2026-12-21T15:36:10.063Z",
+  "_postman_exported_using": "Postman/Local Mode"
+}

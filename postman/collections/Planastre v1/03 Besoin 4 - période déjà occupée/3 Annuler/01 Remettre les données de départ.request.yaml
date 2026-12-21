@@ -1,0 +1,18 @@
+$kind: http-request
+description: |-
+  Recharge tests/donnees/jeu-de-donnees.sql. Ne fonctionne que sur le serveur local lancé par tests/postman-serveur.php.
+method: GET
+url: '{{base_url}}/index.php'
+order: 1000
+headers:
+  - key: 'X-Reinitialiser'
+    value: '1'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Les données de départ sont remises', () => {
+          pm.expect(pm.variables.get('page'),
+              "ÉCHEC DE PRÉPARATION : le serveur n'a pas remis les données de départ. Le serveur local est-il lancé (php tests/postman-serveur.php) ?")
+              .to.include('Données de départ remises.');
+      });

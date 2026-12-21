@@ -1,0 +1,65 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/absence.php'
+order: 6000
+body:
+  type: urlencoded
+  content:
+    - key: 'type'
+      value: 'creation'
+    - key: 'NOM'
+      value: 'MARTIN'
+    - key: 'TYPE_ABS'
+      value: 'Congés'
+    - key: 'VALID_ABS'
+      value: '0'
+    - key: 'SAISI_PAR'
+      value: 'MARTIN'
+    - key: 'MATIN'
+      value: '1'
+    - key: 'APRES_MIDI'
+      value: '1'
+    - key: 'COMMENTAIRE'
+      value: ''
+    - key: 'lun'
+      value: 'on'
+    - key: 'mar'
+      value: 'on'
+    - key: 'mer'
+      value: 'on'
+    - key: 'jeu'
+      value: 'on'
+    - key: 'ven'
+      value: 'on'
+    - key: 'dateDebut'
+      value: ''
+    - key: 'dateDebut_jour'
+      value: '{{lundi_jour}}'
+    - key: 'dateDebut_mois'
+      value: '{{lundi_mois}}'
+    - key: 'dateDebut_annee'
+      value: '{{lundi_annee}}'
+    - key: 'dateFin'
+      value: ''
+    - key: 'dateFin_jour'
+      value: '{{vendredi_jour}}'
+    - key: 'dateFin_mois'
+      value: '{{vendredi_mois}}'
+    - key: 'dateFin_annee'
+      value: '{{vendredi_annee}}'
+    - key: 'choixChevauchement'
+      value: 'ecraser'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Le récapitulatif détaille chaque jour', () => {
+          const attendu = [
+              '{{lundi_affiche}} : ajouté, en validation',
+              '{{mardi_affiche}} : remplacé, en validation',
+              '{{mercredi_affiche}} : ajouté, en validation',
+              '{{jeudi_affiche}} : ajouté, en validation',
+              '{{vendredi_affiche}} : ajouté, en validation',
+          ].map((ligne) => pm.variables.replaceIn(ligne));
+          pm.expect(JSON.parse(pm.variables.get('recapitulatif')), 'ÉCHEC : le récapitulatif montré à MARTIN (utilisateur) ne correspond pas à « Écraser ».').to.eql(attendu);
+      });

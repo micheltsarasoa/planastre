@@ -1,0 +1,13 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/Pbastreintes.php'
+order: 6000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('La page affiche la liste des jours sans personne', () => {
+          const page = pm.variables.get('page');
+          pm.expect(page, 'ÉCHEC : la session est perdue, la page est affichée sans connexion.').to.include('Déconnexion (');
+          pm.expect(page, 'ÉCHEC : la page Pbastreintes.php n\'affiche pas la liste des jours sans personne.').to.include('Liste des jours où la tma n\'a aucune personne');
+      });

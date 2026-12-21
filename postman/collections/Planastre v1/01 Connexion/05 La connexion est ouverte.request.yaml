@@ -1,0 +1,12 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/index.php'
+order: 5000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const attendu = pm.variables.replaceIn('Déconnexion ({{login}})');
+      pm.test(`Le menu affiche « ${attendu} »`, () => {
+          pm.expect(pm.variables.get('page'), `ÉCHEC : la connexion n'est pas ouverte (lien « ${attendu} » absent). Vérifier login et mot_de_passe dans l'environnement.`).to.include(attendu);
+      });

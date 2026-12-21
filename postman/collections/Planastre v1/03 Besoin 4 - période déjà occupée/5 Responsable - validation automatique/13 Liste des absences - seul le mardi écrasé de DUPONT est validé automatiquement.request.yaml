@@ -1,0 +1,19 @@
+$kind: http-request
+name: '13 Liste des absences : seul le mardi écrasé de DUPONT est validé automatiquement'
+method: GET
+url: '{{base_url}}/absence.php'
+order: 13000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Lignes de la liste des absences, préparées par le script de la collection
+      const lignes = JSON.parse(pm.variables.get('lignes'));
+      const absence = (nom, jour) => lignes.find((l) => l.NOM === nom && l.DATE_ABS === pm.variables.get(jour));
+      const etat = (nom, jour) => { const a = absence(nom, jour); return a ? a.TYPE_ABS + a.VALID_ABS : 'aucune absence'; };
+      pm.test('Seul le mardi écrasé de DUPONT est validé automatiquement (type suivi de 1 si validée, 0 sinon)', () => {
+          const attendu = { lundi: 'Mission1', mardi: 'Congés1', mercredi: 'Congés0', jeudi: 'Congés0', vendredi: 'Congés0' };
+          const constate = {};
+          Object.keys(attendu).forEach((jour) => { constate[jour] = etat('DUPONT', jour); });
+          pm.expect(constate, 'ÉCHEC : la semaine de DUPONT (responsable de la TMA BETA) n\'a pas l\'état attendu. Seul le jour écrasé (mardi) doit être validé automatiquement.').to.eql(attendu);
+      });
