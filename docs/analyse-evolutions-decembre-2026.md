@@ -5,12 +5,12 @@
 > **Mise à jour du 21/12/2026.** Des choix ont été faits depuis cette note. Les passages dépassés sont corrigés plus bas et marqués « *Mis à jour le 21/12/2026* ». Les charges et la comparaison des deux voies restent celles du 8/12/2026.
 >
 > - **Serveur** : la nouvelle production est un serveur **Debian**, avec les mêmes logiciels que le site de test : Apache, PHP 8.4, MariaDB 11.8. Il n'y a ni Windows Server ni Docker.
-> - **v1.5** : elle a été adaptée à PHP 8.4 et à MariaDB. Les besoins 1, 2, 3, 5 et 6 sont livrés sur le site de test (v1.51 à v1.54), pas encore en production.
+> - **v1.5** : elle a été adaptée à PHP 8.4 et à MariaDB. Les besoins 1 à 6 sont livrés sur le site de test (v1.51 à v1.56), pas encore en production.
 > - **Tests automatiques** : 130 tests sur la connexion, les droits d'accès, la saisie d'absence, le planning et les astreintes. Ils ont révélé des failles : certaines actions réservées sont acceptées même sans connexion.
 > - **Failles** : elles ne seront pas corrigées dans la v1. La v1 peut aller en production avec ces failles connues.
 > - **v2** : elle reste prévue, sur une autre technologie (section 10). Les tests de la v1 et leur catalogue (`tests/CATALOGUE.md`) serviront à la vérifier.
 > - **Mise en production** : par un pipeline Azure DevOps, selon la [procédure de mise en production](procedure-mise-en-production.md).
-> - **Besoin 4** : la règle de validation est tranchée et le plan de développement est validé (section 8). Le développement n'est pas commencé.
+> - **Besoin 4** : livré en v1.56 sur le site de test (section 8). Détail dans [le suivi du besoin 4](besoin-4-suivi.md).
 
 ---
 
@@ -42,7 +42,7 @@ Cette note compare deux voies. *Mis à jour le 21/12/2026.* La v1.5 a été mode
 | Plateforme obsolète | 🟠 Moyenne | Plus aucun correctif n'est publié. Une panne ou un changement imposé pourrait empêcher l'application de démarrer, sans solution rapide. | Réglé à la bascule : le serveur Debian a des logiciels à jour. |
 | Échéance serrée | 🟠 Moyenne | Le serveur doit être remplacé avant le 12/01/2027, fêtes de fin d'année comprises (voir section 6.4). | Toujours d'actualité : la date de bascule reste à fixer. |
 | Modifications fragiles | 🟠 Moyenne | Toutes les pages reposent sur un seul gros fichier de code commun. Modifier une fonction pour un écran peut en casser un autre. | Toujours d'actualité : le gros fichier n'a pas été découpé. |
-| Erreurs silencieuses | 🟠 Moyenne | Quand une action échoue, l'application n'affiche rien (c'est le cas des besoins 1 et 4). L'utilisateur croit que c'est fait alors que non. | Réglé pour le besoin 1. Le besoin 4 reste à faire. |
+| Erreurs silencieuses | 🟠 Moyenne | Quand une action échoue, l'application n'affiche rien (c'est le cas des besoins 1 et 4). L'utilisateur croit que c'est fait alors que non. | Réglé pour les besoins 1 et 4 (v1.56 : chaque cas a son message). |
 | Pas d'environnement de test isolé | 🟠 Moyenne | L'instance de test semble être sur le même serveur que la production. Une erreur pendant un test pourrait toucher les données réelles. | Réglé : site de test séparé (`planastre-dev.groupe-spc.local`), et base temporaire pour les tests automatiques. |
 | Aucun test automatique | 🟠 Moyenne | Chaque livraison doit être revérifiée à la main, écran par écran. | En partie réglé : 130 tests (connexion, droits d'accès, saisie d'absence, planning, astreintes). Les autres écrans restent à couvrir. |
 | Sécurité | 🟠 Moyenne (était 🟢 Faible) | Il y a des faiblesses techniques (mots de passe peu protégés, informations du serveur visibles), mais l'application n'est pas exposée sur Internet. | Plus grave que prévu : sur le réseau de l'entreprise, n'importe qui peut créer un compte administrateur ou valider une absence, même sans connexion. Failles acceptées pour la v1, à éviter dans la v2. |
@@ -144,7 +144,7 @@ Recommandation : **garder latin1** pour la migration, vu l'échéance, et passer
 | | **Total développement** | | | | **5,25 à 10,25 j** | | |
 | | Analyse, fiches de test, recette, mise en production | | | | + 3 à 4 j | | |
 
-**Où en est-on (21/12/2026).** Les besoins 1, 2, 3, 5 et 6 sont déployés sur le **site de test** (`planastre-dev.groupe-spc.local`), dans la version en place, la v1.55. Ils **ne sont pas encore en production**. Le détail de chaque version est dans le [journal des versions](CHANGELOG.md). La règle de validation du besoin 4 a été tranchée et son plan validé le 21/12/2026 (section 8). Son développement n'est pas commencé.
+**Où en est-on (21/12/2026).** Les besoins 1 à 6 sont déployés sur le **site de test** (`planastre-dev.groupe-spc.local`), dans la version en place, la v1.56. Ils **ne sont pas encore en production**. Le détail de chaque version est dans le [journal des versions](CHANGELOG.md). Le besoin 4 a été livré en dernier, en v1.56 (section 8).
 
 Ces besoins sont développés **sur la version migrée**, pour ne pas les faire deux fois.
 
@@ -307,7 +307,7 @@ On est **responsable** quand on est inscrit dans la table `responsables` pour au
 
 **Hors périmètre** : le remplacement à la demi-journée. « Écraser » remplace la journée entière.
 
-**État** : plan validé le 21/12/2026, développement pas commencé.
+**État** : livré en v1.56 sur le site de test le 21/12/2026, en suivant ce plan. Le détail des étapes, des tests et des décisions prises en cours de route est dans [le suivi du besoin 4](besoin-4-suivi.md). Deux précisions ont été décidées : pas d'écran de confirmation quand aucun jour ne peut être écrasé, et les failles connues sur les absences des autres sont laissées en l'état, sans être élargies.
 
 ### Besoin 5 : date de fin proposée
 

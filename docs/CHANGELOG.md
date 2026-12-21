@@ -1,4 +1,4 @@
-# Journal des versions de Planastre (v1.5 à v1.55)
+# Journal des versions de Planastre (v1.5 à v1.56)
 
 Ce document retrace les changements de l'application `planastre_legacy/`, de la plus récente à la plus ancienne version. Le numéro de version est affiché sur la page « A propos ».
 
@@ -6,16 +6,41 @@ Les numéros de besoin renvoient à [l'analyse des évolutions de décembre 2026
 
 | Version | Date | Contenu | Besoins | Commits |
 |---|---|---|---|---|
-| [v1.55](#v155--21122026) | 21/12/2026 | Page d'accueil : connexion en haut à droite, jours à largeur fixe | – | le commit qui ajoute cette ligne |
+| [v1.56](#v156--21122026) | 21/12/2026 | Saisir une absence sur une période déjà occupée ; supprimer sa propre absence validée | 4 | le commit qui ajoute cette ligne |
+| [v1.55](#v155--21122026) | 21/12/2026 | Page d'accueil : connexion en haut à droite, jours à largeur fixe | – | `05ecf42` |
 | [v1.54](#v154--18122026) | 18/12/2026 | Correction de la page Pbastreintes | – | `405fbcf` |
 | [v1.53](#v153--18122026) | 18/12/2026 | Calendrier prolongé automatiquement | 6 | `947e667`, `3b0956b` |
 | [v1.52](#v152--18122026) | 18/12/2026 | Choix des dates dans un calendrier | 3 et 5 | `9a26986` |
 | [v1.51](#v151--18122026) | 18/12/2026 | Nouveaux plannings, suppression d'une TMA | 1 et 2 | `dbb9c8f`, `141c276` |
 | [v1.5](#v15--08012021) | 08/01/2021 | Demi-journées, attributions, responsables de TMA | – | `f8d5258` (import) |
 
-Les versions v1.51 à v1.55 sont installées sur le site de test `planastre-dev.groupe-spc.local`. Elles ne changent pas la structure de la base de données.
+Les versions v1.51 à v1.56 sont installées sur le site de test `planastre-dev.groupe-spc.local`. Elles ne changent pas la structure de la base de données.
 
-Le besoin 4 (saisir une absence sur une période déjà occupée) n'est pas encore traité. Son plan est dans l'analyse ; il est prévu en v1.56.
+## v1.56 – 21/12/2026
+
+Besoin 4. Le détail, étape par étape, avec les tests et les décisions prises en cours de route, est dans [le suivi du besoin 4](besoin-4-suivi.md).
+
+### Modifié
+
+- **Saisir une absence sur une période déjà occupée** (page Absences). Avant, la période entière était refusée dès qu'un seul jour était déjà pris. Désormais :
+  - si la période contient au moins un jour déjà pris **non validé**, un écran liste les jours déjà pris et propose trois choix : « Écraser les jours non validés », « Compléter les jours libres seulement » ou « Annuler » ;
+  - « Annuler » n'enregistre rien et rouvre le formulaire avec toute la saisie ;
+  - « Compléter » alors que tous les jours sont pris affiche « Aucun jour libre dans cette période, rien n'a été ajouté. » ;
+  - si la période ne contient que des jours validés et des jours libres, il n'y a pas de question : les jours libres sont ajoutés ;
+  - **une absence validée n'est jamais écrasée**, quels que soient le choix et la personne qui saisit.
+- **Validation** des jours enregistrés :
+  - les jours libres passent toujours en validation, même quand un responsable ou l'administrateur saisit ;
+  - les jours écrasés sont validés automatiquement quand c'est l'administrateur qui saisit, ou un responsable de TMA pour ses propres absences ; sinon, ils passent en validation.
+- **Récapitulatif** après l'enregistrement : une ligne par jour, « ajouté », « remplacé » ou « gardé tel quel », avec l'état de validation.
+- **Supprimer sa propre absence validée** : le lien « Supprimer » apparaît maintenant sur les absences validées, dans la liste. Comme avant, seules les absences à venir peuvent être supprimées.
+
+### À savoir
+
+- « Écraser » remplace la journée entière ; le remplacement à la demi-journée n'est pas prévu.
+- L'enregistrement d'une période se fait en une seule transaction, avec des requêtes préparées : si une étape échoue, rien n'est modifié et le message « L'enregistrement a échoué, rien n'a été modifié. » s'affiche.
+- Les failles connues sur les absences (saisir, modifier ou supprimer l'absence non validée d'un autre) sont laissées en l'état, ni corrigées ni élargies. Voir le [catalogue des tests](../tests/CATALOGUE.md).
+
+Fichiers : `objet.class.php`, `version.php`. Tests : `tests/pages/AbsenceTest.php`, `tests/donnees/jeu-de-donnees.sql`.
 
 ## v1.55 – 21/12/2026
 

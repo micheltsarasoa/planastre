@@ -43,6 +43,10 @@ INSERT INTO absences (NOM, DATE_ABS, TYPE_ABS, VALID_ABS, SAISI_PAR, MATIN, APRE
 ('MARTIN', DATE_ADD(CURDATE(), INTERVAL 40 DAY), 'Mission', 0, 'MARTIN', 1, 1, 'absence-martin'),
 ('DUPONT', DATE_ADD(CURDATE(), INTERVAL 41 DAY), 'Mission', 0, 'DUPONT', 1, 1, 'absence-dupont');
 
+-- Une absence passée, validée : le lundi de la semaine dernière (toujours un jour ouvré passé)
+INSERT INTO absences (NOM, DATE_ABS, TYPE_ABS, VALID_ABS, SAISI_PAR, MATIN, APRES_MIDI, COMMENTAIRE) VALUES
+('MARTIN', CURDATE() - INTERVAL (WEEKDAY(CURDATE()) + 7) DAY, 'Congés', 1, 'MARTIN', 1, 1, 'absence-passee-martin');
+
 -- Une attribution aujourd'hui sur chaque TMA
 INSERT INTO attributions (NOM, TMA, JOUR, DEMIJOUR, COMMENTAIRE) VALUES
 ('MARTIN', 'ALPHA', CURDATE(), 'AM', 'note-alpha'), ('DUPONT', 'BETA', CURDATE(), 'AM', 'note-beta');

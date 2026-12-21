@@ -2,7 +2,7 @@
 
 Ces tests ouvrent les pages de l'application comme le ferait un navigateur, et vérifient ce qui s'affiche et ce qui est enregistré.
 
-La liste des comportements vérifiés, et leur état sur la v1.54, est dans [CATALOGUE.md](CATALOGUE.md). Elle sert aussi de cahier de recette pour la v2.
+La liste des comportements vérifiés, et leur état sur la v1.56, est dans [CATALOGUE.md](CATALOGUE.md). Elle sert aussi de cahier de recette pour la v2.
 
 À ce jour, 36 tests échouent : ce sont des failles connues de la v1, volontairement non corrigées (décision du 21/12/2026, une v2 est prévue sur une autre technologie). Dans un pipeline, ne lancer ces tests que si l'on attend leur réussite.
 

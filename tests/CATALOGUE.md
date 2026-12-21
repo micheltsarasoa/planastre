@@ -2,7 +2,7 @@
 
 Cette liste décrit les comportements vérifiés par les tests de `pages/`, sans dépendre du langage ni de l'outil. Elle sert de cahier de recette pour la v2 : chaque ligne doit devenir un test de la v2, lancé par son pipeline.
 
-État au 21/12/2026 sur la v1.54 : 130 tests, 94 réussis, 36 en échec. Les échecs sont des failles connues de la v1, **volontairement non corrigées** : la v2 les remplacera. Dans la v2, tous ces tests doivent réussir.
+État au 21/12/2026 sur la v1.56 : 146 tests, 110 réussis, 36 en échec. Les échecs sont des failles connues de la v1, **volontairement non corrigées** : la v2 les remplacera. Dans la v2, tous ces tests doivent réussir.
 
 ## Données de départ
 
@@ -19,12 +19,13 @@ Remises à zéro avant chaque test (`donnees/jeu-de-donnees.sql`). Noms et mots 
 - Droits par page : ceux du site de test au 18/12/2026, détaillés dans le fichier de données.
 - Calendrier : de J−40 à J+24 mois, donc la connexion n'a rien à ajouter.
 - Absences : MARTIN à J+40 (`absence-martin`), DUPONT à J+41 (`absence-dupont`). Les deux sont non validées.
+- Absence passée : congé validé de MARTIN le lundi de la semaine dernière (`absence-passee-martin`).
 - Attributions du jour, demi-journée AM : MARTIN sur ALPHA, DUPONT sur BETA.
 - **Semaine de référence** : du lundi situé entre J+15 et J+21 au dimanche suivant. Le mercredi est un jour férié (fictif), et la TMA ALPHA est fermée le jeudi. Les sections 4 à 6 utilisent cette semaine.
 
 ## 1. Connexion (`ConnexionTest`)
 
-| # | Situation | Résultat attendu | v1.54 |
+| # | Situation | Résultat attendu | v1.56 |
 |---|---|---|---|
 | C1 | Visiteur non connecté ouvre l'accueil | Formulaire de connexion. Menu : Accueil, A propos | OK |
 | C2 | Bon nom et bon mot de passe | Connecté : le menu affiche « Déconnexion (NOM) » | OK |
@@ -38,7 +39,7 @@ Remises à zéro avant chaque test (`donnees/jeu-de-donnees.sql`). Noms et mots 
 
 ## 2. Ce que chacun voit (`DroitsTest`)
 
-| # | Situation | Résultat attendu | v1.54 |
+| # | Situation | Résultat attendu | v1.56 |
 |---|---|---|---|
 | V1 | Menu de l'administrateur | Les 16 pages, dans l'ordre de la table des droits | OK |
 | V2 | Menu d'un utilisateur ou d'un visiteur connecté | Les mêmes, sans Pages, Droits et Roles | OK |
@@ -52,7 +53,7 @@ Chaque action est envoyée directement au serveur, sans passer par les boutons. 
 
 Toute action **refusée** a son test **permis**. Sans lui, une demande mal formée passerait pour un refus.
 
-| # | Action | Refusée pour | Permise pour | v1.54 |
+| # | Action | Refusée pour | Permise pour | v1.56 |
 |---|---|---|---|---|
 | A1 | Créer un compte administrateur | non connecté, VISITE, MARTIN | CHEF | **Échec** : acceptée pour tous |
 | A2 | Donner le rôle ADMIN à MARTIN | non connecté, VISITE, MARTIN | CHEF | **Échec** : acceptée pour tous |
@@ -79,9 +80,9 @@ Règles déduites des boutons de la v1, que la v2 devra confirmer :
 
 ## 4. Saisie des absences (`AbsenceTest`)
 
-Les absences sont posées par DUPONT avec le formulaire de la page Absences, et vérifiées dans la liste vue par l'administrateur.
+Les absences sont posées avec le formulaire de la page Absences, et vérifiées dans la liste vue par l'administrateur. MARTIN est un simple utilisateur ; DUPONT est responsable de la TMA BETA, ce qui compte pour la validation automatique (besoin 4, à partir de S10).
 
-| # | Situation | Résultat attendu | v1.54 |
+| # | Situation | Résultat attendu | v1.56 |
 |---|---|---|---|
 | S1 | Absence d'une journée (type, commentaire) | Enregistrée telle que saisie, non validée, « saisie par » DUPONT. Message de confirmation | OK |
 | S2 | Période du lundi au lundi suivant | Un enregistrement par jour, sans samedi ni dimanche. Le jour férié est enregistré (règle de la v1) | OK |
@@ -92,15 +93,30 @@ Les absences sont posées par DUPONT avec le formulaire de la page Absences, et 
 | S7 | Période de plus d'un an | Refusée avec un message, rien d'enregistré | OK |
 | S8 | Date de fin à plus d'un an d'aujourd'hui | Refusée avec un message, rien d'enregistré | OK |
 | S9 | Ni matin ni après-midi | Refusée avec un message, rien d'enregistré | OK |
-| S10 | Période qui contient déjà une absence | Refusée en entier avec un message (règle de la v1 ; le besoin 4 la remplace par « remplacer » ou « compléter ») | OK |
-| S11 | DUPONT supprime son absence après validation par CHEF | Refusé : l'absence reste | OK |
+| S10 | MARTIN pose une période qui contient un de ses jours déjà pris, non validé | Écran « Des jours de cette période sont déjà pris » : le jour est listé, trois choix (Écraser les jours non validés, Compléter les jours libres seulement, Annuler). Rien n'est enregistré avant le choix | OK |
+| S11 | MARTIN supprime sa propre absence validée, par le lien « Supprimer » de sa liste | Le lien est affiché, l'absence est supprimée | OK |
 | S12 | Suppression par période (mardi au jeudi) | Seules les absences de la période sont retirées | OK |
+| S13 | MARTIN choisit « Écraser » | Son jour non validé est remplacé ; toute la période est en validation, « saisie par » MARTIN | OK |
+| S14 | MARTIN choisit « Compléter » | Le jour déjà pris reste tel quel ; seuls les jours libres sont ajoutés | OK |
+| S15 | « Compléter » alors que tous les jours sont pris | Rien n'est ajouté ; message « Aucun jour libre dans cette période, rien n'a été ajouté. » | OK |
+| S16 | MARTIN choisit « Annuler » | Rien n'est enregistré ; le formulaire se rouvre avec toute la saisie (dates, type, matin / après-midi, commentaire, jours cochés) | OK |
+| S17 | MARTIN choisit « Écraser » sur une période avec un jour validé et un jour non validé | L'écran annonce que le jour validé sera gardé ; il l'est (type, validation, commentaire) ; seul le jour non validé est remplacé | OK |
+| S18 | Période qui ne contient qu'un jour validé | Pas d'écran de confirmation ; jours libres ajoutés en validation, jour validé gardé | OK |
+| S19 | CHEF saisit pour MARTIN et choisit « Écraser » sur une période avec un jour validé | Le jour validé de MARTIN est gardé | OK |
+| S20 | DUPONT (responsable) écrase son propre jour non validé | Le jour écrasé est validé automatiquement ; les jours libres sont en validation | OK |
+| S21 | CHEF (administrateur) écrase le jour non validé de MARTIN | Le jour écrasé est validé automatiquement ; les jours libres sont en validation ; « saisie par » CHEF | OK |
+| S22 | Récapitulatif après l'enregistrement | Une ligne par jour : gardé tel quel (type, validée ou non), remplacé ou ajouté (validé automatiquement ou en validation) | OK |
+| S23 | MARTIN supprime par période une période qui contient son absence validée | L'absence est supprimée | OK |
+| S24 | MARTIN tape l'adresse du lien « Supprimer » de l'absence validée de DUPONT | Refusé : l'absence reste (la faille connue A10 ne s'étend pas aux absences validées) | OK |
+| S25 | MARTIN tape l'adresse du lien « Supprimer » de son absence passée | Refusé : l'absence reste (seules les absences à venir se suppriment) | OK |
+| S26 | DUPONT (responsable) écrase une absence de MARTIN (faille connue A8) | Pas de validation automatique : réservée à ses propres absences | OK |
+| S27 | L'enregistrement d'une période échoue en cours de route (valeur refusée par la base) | Rien n'est modifié, le jour à écraser n'est pas perdu ; message « L'enregistrement a échoué, rien n'a été modifié. » | OK |
 
 ## 5. Planning des absences (`PlanningTest`)
 
 Une case par demi-journée. Lecture sur la semaine de référence.
 
-| # | Situation | Résultat attendu | v1.54 |
+| # | Situation | Résultat attendu | v1.56 |
 |---|---|---|---|
 | P1 | Absence de chaque type, non validée puis validée | Congés : c / C. RTT : r / R. Maladie : M. Mission Interne : Mi. Mission Externe : Me. Temps Partiel : TP | OK |
 | P2 | Absence du matin | Lettre sur la case du matin, après-midi libre | OK |
@@ -116,7 +132,7 @@ Une case par demi-journée. Lecture sur la semaine de référence.
 
 Pour chaque TMA et chaque jour ouvré, les personnes disponibles sont celles affectées à la TMA et sans absence ce jour-là, par ordre de niveau (`NOM-NIVEAU`).
 
-| # | Situation | Résultat attendu | v1.54 |
+| # | Situation | Résultat attendu | v1.56 |
 |---|---|---|---|
 | T1 | Jour ordinaire | ALPHA : MARTIN-1/DUPONT-2. BETA : DUPONT-1/DURAND-2 | OK |
 | T2 | MARTIN absent | ALPHA : DUPONT-2 | OK |

@@ -834,7 +834,8 @@ class objet
 		{	
 			/*WSE 07/07/2020 : début modification pour ne pas ouvrir systématiquement le formulaire de création dans le calendrier et dans les absences
 			ajout de && $this->nom != "calendrier d'astreinte" */
-			if(isset($_POST["type"]) && $_POST["type"] == "creation" && $this->nom != "calendrier d'astreinte" && $this->nom != "absence")
+			//JMS 21/12/2026 : besoin 4, le formulaire des absences est rouvert, rempli, quand la personne a choisi « Annuler »
+			if((isset($_POST["type"]) && $_POST["type"] == "creation" && $this->nom != "calendrier d'astreinte" && $this->nom != "absence") || $this->saisieAnnulee())
 			//WSE fin modif
 			{
 				$form = "<div id='1' style='background-color:#FFFFFF;position:absolute;right:40%;top:20%;z-index:10;border-style:solid;border-color:black;visibility:visible;'>";
@@ -894,6 +895,14 @@ class objet
 							if ($this->nom=="absence")
 							{
 								$dateDef = date("d-m-Y");
+								$dateFinDef = $dateDef;
+								//JMS 21/12/2026 : besoin 4, après « Annuler », les dates saisies sont reprises
+								if ($this->saisieAnnulee())
+								{
+									$dateDef = $_POST["dateDebut_jour"]."-".$_POST["dateDebut_mois"]."-".$_POST["dateDebut_annee"];
+									$dateFinDef = $_POST["dateFin_jour"]."-".$_POST["dateFin_mois"]."-".$_POST["dateFin_annee"];
+								}
+								//JMS fin modif
 							}
 							else
 							{
@@ -904,6 +913,7 @@ class objet
 									$dateDef = date("d-m-Y", strtotime($row['MAX(jour)']));				
 								}
 								$dateDef = date('d-m-Y', strtotime('+1 day',strtotime($dateDef)));
+								$dateFinDef = $dateDef;
 							}
 								
 							// Ajout des champs dans le formulaire
@@ -911,7 +921,7 @@ class objet
 							$form .= $this->calendrier("dateDebut",$dateDef);
 							$form .= "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div></div>";
 							$form .= "<div class='control-group'><label class='control-label' for='input".$i."'>Date de fin :</label><div class='controls'>";
-							$form .= $this->calendrier("dateFin",$dateDef);
+							$form .= $this->calendrier("dateFin",$dateFinDef);
 							$form .= "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div></div></br><br><br>";
 							
 						}
@@ -948,7 +958,13 @@ class objet
 						{
 						//Fin modif
 							$form .= "<div class='control-group'><label class='control-label' for='input".$i."'>".$keys[$i]."</label><div class='controls'><select name='".$keys[$i]."' style='width:75px'><option value='0' ";
-							if(isset($_POST["type"]) && $_POST["type"] == "creation" && $_POST[$keys[$i]] == 1)
+							//JMS 21/12/2026 : besoin 4, après « Annuler », « Non » reste sélectionné s'il avait été choisi
+							if($this->saisieAnnulee() && isset($_POST[$keys[$i]]) && $_POST[$keys[$i]] == 0)
+							{
+								$form .= "selected>Non</option><option value='1'>Oui</option></select>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div></div>";
+							}
+							//JMS fin modif
+							elseif(isset($_POST["type"]) && $_POST["type"] == "creation" && $_POST[$keys[$i]] == 1)
 							{
 								$form .= ">Non</option><option value='1' selected>Oui</option></select>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div></div>";
 							}
@@ -986,12 +1002,19 @@ class objet
 		// WSE 08/07/2020 : champ de sélection des jours de la semaine.
 		if ($this->nom=="absence")
 		{
+			//JMS 21/12/2026 : besoin 4, après « Annuler », seuls les jours cochés dans la saisie le restent
+			$coche = array();
+			foreach (array("lun", "mar", "mer", "jeu", "ven") as $jour)
+			{
+				$coche[$jour] = (!$this->saisieAnnulee() || isset($_POST[$jour])) ? " checked" : "";
+			}
 			$form .= "<p> &nbsp&nbsp&nbsp&nbspVeuillez sélectionner vos jours d'absence :</p><div>
-			&nbsp;&nbsp&nbsp&nbspLun  <input id='lun' name='lun' type='checkbox' checked/> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-			Mar  <input id='mar' name='mar' type='checkbox' checked/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp 
-			Mer  <input id='mer' name='mer' type='checkbox' checked/> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
-			Jeu  <input id='jeu' name='jeu' type='checkbox' checked/> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
-			Ven  <input id='ven' name='ven' type='checkbox' checked/> </div>";
+			&nbsp;&nbsp&nbsp&nbspLun  <input id='lun' name='lun' type='checkbox'".$coche["lun"]."/> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+			Mar  <input id='mar' name='mar' type='checkbox'".$coche["mar"]."/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp 
+			Mer  <input id='mer' name='mer' type='checkbox'".$coche["mer"]."/> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
+			Jeu  <input id='jeu' name='jeu' type='checkbox'".$coche["jeu"]."/> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
+			Ven  <input id='ven' name='ven' type='checkbox'".$coche["ven"]."/> </div>";
+			//JMS fin modif
 		}
 		$form.="</br>";
 		//WSE fin modif
@@ -3589,7 +3612,8 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 					$form .= "&nbsp;<i class='icon-check'></i>&nbsp;<a href='".$this->url."?valider&".$selection."'>Valider</a>";
 					}
 					
-					if((!$valider || $this->autorisations["FILTRER"]) && $this->autorisations["SUPPRIMER"])
+					//JMS 21/12/2026 : besoin 4, une absence, même validée, peut être supprimée par son auteur
+					if((!$valider || $this->autorisations["FILTRER"] || $this->tablename == "absences") && $this->autorisations["SUPPRIMER"])
 					{
 					$form .= "&nbsp;<i class='icon-remove'></i>&nbsp;<a href='".$this->url."?suppression&".$selection."'>Supprimer</a>";
 					}
@@ -3710,7 +3734,8 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 					$form .= "&nbsp;<i class='icon-check'></i>&nbsp;<a href='".$this->url."?valider&".$selection."'>Valider</a>";
 					}
 					
-					if(($valider || $this->autorisations["FILTRER"]) && $this->autorisations["SUPPRIMER"])
+					//JMS 21/12/2026 : besoin 4, une absence, même validée, peut être supprimée par son auteur
+					if(($valider || $this->autorisations["FILTRER"] || $this->tablename == "absences") && $this->autorisations["SUPPRIMER"])
 					{
 					$form .= "&nbsp;<i class='icon-remove'></i>&nbsp;<a href='".$this->url."?suppression&".$selection."'>Supprimer</a>";
 					}
@@ -3934,7 +3959,11 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 			if(!$this->autorisations["FILTRER"] && $this->tablename == "absences")
 			{
 				//$this->log("TU_delete_03".chr(9)."NOK".chr(9)."Autorisation de supprimer une absence validée");
-				$sql .= " AND VALID_ABS = '0' ";
+				//JMS 21/12/2026 : besoin 4, l'auteur peut supprimer sa propre absence, même validée.
+				//Sans le droit FILTRER, l'absence non validée d'un autre reste supprimable comme avant (faille connue,
+				//laissée en l'état volontairement : voir tests/pages/DroitsTest.php) ; sa version validée, non.
+				$sql .= " AND (VALID_ABS = '0' OR NOM = ".$this->dbh->quote($_SESSION["LOGIN"]).") ";
+				//JMS fin modif
 			}
 			elseif($this->tablename == "absences")
 			{
@@ -4194,22 +4223,10 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 				}
 			}
 			
-			//Des absences sont déjà enregistrées pour cet utilisateur dans la période
-			if ($this->nom=="absence" && isset($_POST["type"]) && $_POST["type"] == "creation")
-			{
-				$deb = new DateTime($date1);
-				$deb = $deb->format('Y-m-d');
-				$fin = new DateTime($date2);
-				$fin = $fin->format('Y-m-d');
-				$sql = "select date_abs from absences where date_abs >= '".$deb."' and date_abs <= '".$fin."' and nom = '".$_POST['NOM']."';";
-								
-				foreach  ($this->dbh->query($sql) as $row)
-				{
-					echo "<script type='text/javascript' language='javascript'>alert('Une absence est déjà enregistrée pour cet utilisateur dans cette periode. ')</script>";
-					return(false);
-				}
-			}
-			
+			//JMS 21/12/2026 : besoin 4, une période qui contient des jours déjà pris n'est plus refusée ici.
+			//insertMultiAbs() liste ces jours et demande quoi faire (joursDejaPris(), form_confirmationChevauchement()).
+			//JMS fin modif
+
 			//les dates ne peuvent pas dépasser la date du jour + 1 an.
 			$unAnApres = date("d-m-Y",strtotime("+1 year"));
 			$jour = date('Y-m-d',strtotime("+1 year"));
@@ -4370,6 +4387,84 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 		}
 	}
 	
+	/*JMS 21/12/2026 : besoin 4, vrai si $nom est responsable d'au moins une TMA (table responsables)*/
+	function estResponsable($nom)
+	{
+		$requete = $this->dbh->prepare("SELECT 1 FROM responsables WHERE NOM = ? LIMIT 1");
+		$requete->execute(array($nom));
+		return $requete->fetchColumn() !== false;
+	}
+
+	/*JMS 21/12/2026 : besoin 4, vrai quand la personne a choisi « Annuler » dans l'écran des jours déjà pris*/
+	function saisieAnnulee()
+	{
+		return $this->nom == "absence" && isset($_POST["choixChevauchement"]) && $_POST["choixChevauchement"] === "annuler";
+	}
+
+	/*JMS 21/12/2026 : besoin 4, jours (AAAA-MM-JJ) qu'une saisie d'absence enregistrerait :
+	du $date1 au $date2 (JJ-MM-AAAA) inclus, sans le samedi ni le dimanche, et seulement les jours de la semaine cochés.*/
+	function joursASaisir($date1, $date2)
+	{
+		$jours = array();
+		for ($jour = strtotime($date1); $jour <= strtotime($date2); $jour = strtotime('+1 day', $jour))
+		{
+			$abrege = substr($this->convertDate(date('Y-m-d', $jour)), 0, 2);
+			if ($abrege !== "Sa" && $abrege !== "Di" && $this->jourAbs($abrege))
+			{
+				$jours[] = date('Y-m-d', $jour);
+			}
+		}
+		return $jours;
+	}
+
+	/*JMS 21/12/2026 : besoin 4, absences déjà enregistrées pour $nom parmi les $jours (AAAA-MM-JJ).
+	Renvoie une ligne par jour pris : DATE_ABS, TYPE_ABS, VALID_ABS ("0" ou "1"), triées par date.*/
+	function joursDejaPris($nom, $jours)
+	{
+		if (!$jours)
+		{
+			return array();
+		}
+		$marques = implode(",", array_fill(0, count($jours), "?"));
+		$requete = $this->dbh->prepare("SELECT DATE_ABS, TYPE_ABS, VALID_ABS FROM absences WHERE NOM = ? AND DATE_ABS IN (".$marques.") ORDER BY DATE_ABS");
+		$requete->execute(array_merge(array($nom), $jours));
+		$pris = array();
+		foreach ($requete->fetchAll(PDO::FETCH_ASSOC) as $ligne)
+		{
+			$ligne["VALID_ABS"] = (string)$ligne["VALID_ABS"];
+			$pris[] = $ligne;
+		}
+		return $pris;
+	}
+
+	/*JMS 21/12/2026 : besoin 4, écran qui demande quoi faire des jours déjà pris d'une saisie d'absence.
+	Fonctionne sans JavaScript : chaque bouton renvoie toute la saisie (champs cachés) avec le choix fait
+	dans choixChevauchement : "ecraser", "completer" ou "annuler". Les jours validés sont signalés comme gardés.*/
+	function form_confirmationChevauchement($dejaPris)
+	{
+		$form = "<div class='confirmation-chevauchement' style='background-color:#FFFFFF;position:absolute;right:35%;top:20%;z-index:10;border-style:solid;border-color:black;padding:0 15px 15px 15px;'>
+		<form class='form-horizontal' method='post' action='".$this->url."'>
+		<legend>Des jours de cette période sont déjà pris</legend><ul>";
+		foreach ($dejaPris as $jour)
+		{
+			$etat = $jour["VALID_ABS"] === "1" ? "validée, sera gardée telle quelle" : "non validée";
+			$form .= "<li>".date('d-m-Y', strtotime($jour["DATE_ABS"]))." : ".htmlspecialchars($jour["TYPE_ABS"])." (".$etat.")</li>";
+		}
+		$form .= "</ul>";
+		foreach ($_POST as $champ => $valeur)
+		{
+			if ($champ !== "choixChevauchement" && is_string($valeur))
+			{
+				$form .= "<input type='hidden' name='".htmlspecialchars($champ, ENT_QUOTES)."' value='".htmlspecialchars($valeur, ENT_QUOTES)."'>";
+			}
+		}
+		$form .= "<button class='btn btn-primary' type='submit' name='choixChevauchement' value='ecraser'>Écraser les jours non validés</button>
+		<button class='btn' type='submit' name='choixChevauchement' value='completer'>Compléter les jours libres seulement</button>
+		<button class='btn' type='submit' name='choixChevauchement' value='annuler'>Annuler</button>
+		</form></div>";
+		return $form;
+	}
+
 	/*WSE 08/07/2020 : cette fonction permet l'insertion multiple des absences, 
 	elle vérifie que les données en entrées sont correctes, génère la requête d'insertion et l'exécute
 	*/
@@ -4380,65 +4475,92 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 			$date1 = ($_POST["dateDebut_jour"]."-".$_POST["dateDebut_mois"]."-".$_POST["dateDebut_annee"]);
 			$date2 = ($_POST["dateFin_jour"]."-".$_POST["dateFin_mois"]."-".$_POST["dateFin_annee"]);
 
+			//JMS 21/12/2026 : besoin 4, « Annuler » : rien n'est enregistré (form_creation() rouvre le formulaire rempli)
+			if ($this->saisieAnnulee())
+			{
+				return 0;
+			}
+			//JMS fin modif
+
 			if($this->saisieCorrectePeriode($date1,$date2))
 			{
-				$nb = $this->dateDiffJours($date1,$date2);
-				$date= strtotime($date1);
-				
-				$sql="INSERT INTO absences(nom,date_abs,type_abs,matin,apres_midi,saisi_par,COMMENTAIRE) VALUES ";
-				
-				if ($nb > 0)
+				//JMS 21/12/2026 : besoin 4, si des jours de la période ont déjà une absence non validée,
+				//on demande d'abord à la personne si elle veut les écraser, compléter les jours libres ou annuler.
+				$dejaPris = $this->joursDejaPris($_POST["NOM"], $this->joursASaisir($date1, $date2));
+				if (!isset($_POST["choixChevauchement"]) && in_array("0", array_column($dejaPris, "VALID_ABS"), true))
 				{
-					$first = false;
-					//Création de la requête
-					for($i=0;$i<$nb;$i++)
+					echo $this->form_confirmationChevauchement($dejaPris);
+					return 0;
+				}
+				//JMS fin modif
+
+				//JMS 21/12/2026 : besoin 4, enregistrement en une seule transaction, avec des requêtes préparées.
+				//Les jours validés sont toujours gardés. Les jours non validés ne sont remplacés que si la personne a choisi « Écraser ».
+				$ecraser = isset($_POST["choixChevauchement"]) && $_POST["choixChevauchement"] === "ecraser";
+				$aGarder = array();
+				$aEcraser = array();
+				foreach ($dejaPris as $jour)
+				{
+					if ($ecraser && $jour["VALID_ABS"] === "0")
 					{
-						$dateCur = date('Y-m-d', strtotime('+'.$i.' day', $date));	
-						$formatdate = $this->convertDate($dateCur);
-						$j = substr ($formatdate, 0,2);
-						
-						//Non-enregistrement des absences le samedi, le dimanche et les jours non sélectionnés par l'utilisateur
-						if (strcmp($j,"Sa") !== 0 && strcmp($j,"Di")!== 0 && $this->jourAbs($j))
-						{
-							if ($first)
-							{
-								$sql.= ", ";
-							}
-							$sql.= "('".$_POST["NOM"]."','".$dateCur."','".$_POST["TYPE_ABS"]."','".$_POST["MATIN"]."','".$_POST["APRES_MIDI"]."','".$_SESSION["LOGIN"]."','".$_POST["COMMENTAIRE"]."') \n";
-							$first= true;
-						}
+						$aEcraser[] = $jour["DATE_ABS"];
 					}
-					
-					$dateCur = date('Y-m-d', strtotime('+'.$nb.' day', $date));	
-					$formatdate = $this->convertDate($dateCur);
-					$j = substr ($formatdate, 0,2);
-					
-					if (strcmp($j,"Sa") !== 0 && strcmp($j,"Di")!== 0 && $this->jourAbs($j))
+					else
 					{
-						if ($first)
-						{
-							$sql.= ", ";
-						}
-						$sql.= "('".$_POST["NOM"]."','".$dateCur."','".$_POST["TYPE_ABS"]."','".$_POST["MATIN"]."','".$_POST["APRES_MIDI"]."','".$_SESSION["LOGIN"]."','".$_POST["COMMENTAIRE"]."') \n";
-					}						
+						$aGarder[] = $jour["DATE_ABS"];
+					}
 				}
 
-				else
+				//Tout ou rien : si une requête échoue, la transaction est annulée et rien n'est modifié
+				$this->dbh->beginTransaction();
+				try
 				{
-					$formatdate = $this->convertDate($date1);
-					$j = substr ($formatdate, 0,2);
-					if (strcmp($j,"Sa") !== 0 && strcmp($j,"Di")!== 0 && $this->jourAbs($j))
+					$suppression = $this->dbh->prepare("DELETE FROM absences WHERE NOM = ? AND DATE_ABS = ? AND VALID_ABS = 0");
+					foreach ($aEcraser as $dateAbs)
 					{
-						$sql .= "('".$_POST["NOM"]."','".$_POST["dateDebut_annee"]."-".$_POST["dateDebut_mois"]."-".$_POST["dateDebut_jour"]."','".$_POST["TYPE_ABS"]."','".$_POST["MATIN"]."','".$_POST["APRES_MIDI"]."','".$_SESSION["LOGIN"]."','".$_POST["COMMENTAIRE"]."') ";
+						$suppression->execute(array($_POST["NOM"], $dateAbs));
+					}
+					//Validation automatique : seulement les jours écrasés, et seulement quand l'administrateur saisit
+					//(droit TOUS de la page : agir sur les absences de tout le monde) ou qu'un responsable saisit ses propres absences.
+					//Les jours libres passent toujours en validation.
+					$valideAuto = $this->isAutoriser("TOUS") || ($this->estResponsable($_SESSION["LOGIN"]) && $_POST["NOM"] === $_SESSION["LOGIN"]);
+					$insertion = $this->dbh->prepare("INSERT INTO absences(NOM, DATE_ABS, TYPE_ABS, VALID_ABS, MATIN, APRES_MIDI, SAISI_PAR, COMMENTAIRE) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+					$count = 0;
+					//Détail du récapitulatif, un texte par jour (clé AAAA-MM-JJ)
+					$detail = array();
+					foreach (array_diff($this->joursASaisir($date1, $date2), $aGarder) as $dateAbs)
+					{
+						$remplace = in_array($dateAbs, $aEcraser, true);
+						$valide = ($valideAuto && $remplace) ? 1 : 0;
+						$insertion->execute(array($_POST["NOM"], $dateAbs, $_POST["TYPE_ABS"], $valide, $_POST["MATIN"], $_POST["APRES_MIDI"], $_SESSION["LOGIN"], $_POST["COMMENTAIRE"]));
+						$count += $insertion->rowCount();
+						$detail[$dateAbs] = ($remplace ? "remplacé" : "ajouté").", ".($valide ? "validé automatiquement" : "en validation");
+					}
+					$this->dbh->commit();
+				}
+				catch (PDOException $erreur)
+				{
+					$this->dbh->rollBack();
+					echo "<div class='alert alert-error' style='position:absolute;right:40%;top:30%;z-index:10;'>L'enregistrement a échoué, rien n'a été modifié.</div>";
+					return 0;
+				}
+				foreach ($dejaPris as $jour)
+				{
+					if (in_array($jour["DATE_ABS"], $aGarder, true))
+					{
+						$detail[$jour["DATE_ABS"]] = "gardé tel quel (".$jour["TYPE_ABS"].", ".($jour["VALID_ABS"] === "1" ? "validée" : "non validée").")";
 					}
 				}
-				
-				$sql.= ";";
-				
-				$this->dbh->beginTransaction();
-				$count = $this->dbh->exec($sql);
-				$this->dbh->commit();
-				
+				ksort($detail);
+
+				//Choix « Compléter » alors que tous les jours de la période sont déjà pris : rien à ajouter
+				if ($count == 0)
+				{
+					echo "<div class='alert alert-info' style='position:absolute;right:40%;top:30%;z-index:10;'>Aucun jour libre dans cette période, rien n'a été ajouté.</div>";
+					return 0;
+				}
+				//JMS fin modif
+
 				//Formulaire récapitulatif
 				if ($count == true)
 				{
@@ -4479,7 +4601,14 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 						$form.= "l'après-midi";
 					}
 					
-					$form.=".&nbsp;&nbsp;<br/></div></div>";
+					//JMS 21/12/2026 : besoin 4, détail jour par jour : ajouté, remplacé ou gardé, avec l'état de validation
+					$form.=".&nbsp;&nbsp;</h4><ul class='recapitulatif-jours'>";
+					foreach ($detail as $dateAbs => $texte)
+					{
+						$form.= "<li>".date('d-m-Y', strtotime($dateAbs))." : ".htmlspecialchars($texte)."</li>";
+					}
+					$form.="</ul></div></div>";
+					//JMS fin modif
 					
 					
 					echo($form);
