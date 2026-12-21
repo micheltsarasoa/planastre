@@ -24,6 +24,8 @@ Chaque scénario des dossiers 03 et 04 commence par remettre les données de dé
 | `collections/Planastre v1/` | La collection, au format Postman v3 : un fichier YAML par requête, numéroté dans l'ordre d'exécution |
 | `environments/Planastre - Local.environment.yaml` | Adresse du serveur local et comptes de test inventés (MARTIN, DUPONT, CHEF) |
 | `environments/Planastre - Site de test.environment.yaml` | Adresse du site de test. L'identifiant et le mot de passe restent vides dans le dépôt |
+| `environments/Planastre - Flows.environment.yaml` | Comme « Planastre - Local », avec en plus la session fixe `session_flux`, nécessaire aux Flows |
+| `flows/` | Les 11 Flows : un par scénario de la collection (voir [Flows](#flows)) |
 
 ## Lancer les tests sur le serveur local
 
@@ -85,6 +87,28 @@ Les dossiers 03 et 04 créent, modifient et suppriment des absences. Ils remette
 
 La remise des données de départ passe par l'en-tête `X-Reinitialiser`. Seul le serveur de test le comprend, grâce à [tests/outils/avant-chaque-page.php](../tests/outils/avant-chaque-page.php), et seulement s'il utilise la base temporaire. Sur le vrai site, cet en-tête est ignoré.
 
+## Flows
+
+Chaque Flow rejoue un scénario de la collection, sous forme de graphe : un bloc *HTTP Request* par requête, reliés dans l'ordre. Un bloc ne passe au suivant que si sa requête et ses tests réussissent : le Flow s'arrête donc au premier échec. Les blocs utilisent les requêtes de la collection, avec leurs scripts et leurs tests : il n'y a rien à maintenir en double. Chaque bloc garde la page en texte brut (réglage *Parse body : Text*). En mode *Auto*, Postman de bureau passe la page HTML à son analyseur, qui refuse les `</br>` écrits par Planastre (« Unpaired tag can not be used as closing tag »).
+
+| Flow | Scénario de la collection | Blocs |
+|---|---|---|
+| Connexion | 01 Connexion | 6 |
+| Consultation | 02 Consultation | 8 |
+| Besoin 4 - Ecraser | 03 / 1 Confirmation puis Écraser | 7 |
+| Besoin 4 - Completer | 03 / 2 Compléter | 7 |
+| Besoin 4 - Annuler | 03 / 3 Annuler | 7 |
+| Besoin 4 - Jour valide garde | 03 / 4 Le jour validé est gardé | 13 |
+| Besoin 4 - Responsable validation auto | 03 / 5 Responsable - validation automatique | 13 |
+| Besoin 4 - Supprimer absence validee | 03 / 6 Supprimer sa propre absence validée | 12 |
+| Planning - Lettre au planning | 04 / 1 Lettre au planning | 9 |
+| Planning - Absent sans astreinte | 04 / 2 Une personne absente n'est pas d'astreinte | 7 |
+| Planning - TMA sans personne | 04 / 3 TMA sans personne (Pbastreintes) | 10 |
+
+Les Flows se lancent avec l'environnement « Planastre - Flows », sur le serveur local : voir l'étape 5 de « Ouvrir la collection dans Postman de bureau » dans [PREMIER-LANCEMENT.md](PREMIER-LANCEMENT.md).
+
+**Pourquoi un environnement à part :** dans un Flow, chaque bloc est lancé comme un passage séparé de la collection, limité à une requête, et part donc sans les cookies du bloc précédent. Le script commun envoie alors `Cookie: PHPSESSID={{session_flux}}` quand l'environnement contient `session_flux` : tous les blocs partagent la même session PHP. Les autres environnements n'ont pas cette variable, et les passages de la collection ne changent pas.
+
 ## Pour les programmeurs
 
 - **Format :** collection Postman v3, un fichier YAML par requête. Le numéro en tête du nom de fichier donne l'ordre d'exécution, comme le champ `order`. Les scripts communs sont dans `collections/Planastre v1/.resources/definition.yaml` :
@@ -94,7 +118,7 @@ La remise des données de départ passe par l'en-tête `X-Reinitialiser`. Seul l
     - `{{lignes}}` : les lignes de la liste affichée ;
     - `{{recapitulatif}}` : les lignes du récapitulatif après une saisie.
 - **Encodage :** les pages sont en UTF-8, mais l'en-tête HTTP annonce `iso-8859-1`. Le script commun relit donc le corps brut en UTF-8. Dans un test, il faut lire `pm.variables.get('page')`, et non `pm.response.text()` : sinon, « Congés » devient « CongÃ©s ».
-- **Session :** un seul cookie de session est gardé pendant tout le passage. Pour changer de compte, il faut d'abord se déconnecter (« Se déconnecter », puis « Se connecter (...) ») : se connecter par-dessus une session ouverte garde l'ancien compte.
+- **Session :** un seul cookie de session est gardé pendant tout le passage. Pour changer de compte, il faut d'abord se déconnecter (« Se déconnecter », puis « Se connecter (...) ») : se connecter par-dessus une session ouverte garde l'ancien compte. Dans les Flows, la session est fixée par `session_flux` (voir [Flows](#flows)). Une requête ne doit donc pas dépendre d'une variable posée par la requête précédente : si elle a besoin d'une valeur de la page précédente, elle la relit elle-même. C'est le cas de « Cliquer sur « Supprimer » », qui relit le lien dans la liste avant le clic.
 - **Ajouter un scénario :** créer un sous-dossier dans 03 ou 04, sous lequel le garde-fou s'applique automatiquement. Le faire commencer par « Remettre les données de départ », puis se déconnecter et se connecter avec le compte voulu. Les comptes de test sont décrits dans [tests/donnees/jeu-de-donnees.sql](../tests/donnees/jeu-de-donnees.sql).
 - **Vérifier les fichiers :** `postman collection lint "postman/collections/Planastre v1"` et `postman environment lint postman/environments`.
 
@@ -104,4 +128,9 @@ La remise des données de départ passe par l'en-tête `X-Reinitialiser`. Seul l
 - **Lancement sur le serveur local (v1.56) :** les 99 requêtes ont été lancées, avec 261 assertions et 0 échec. Ce total correspond à 2 contrôles communs par requête, plus 63 tests propres aux requêtes : aucun test n'a donc été sauté.
 - **Garde-fou :** les dossiers 03 et 04 ont été lancés avec `ecritures_autorisees` différent de `oui`. Les 85 requêtes ont été refusées, et le serveur n'en a reçu aucune.
 - **Site de test :** pas encore lancé avec Postman.
-- **Postman Flows :** pas encore créés. Ils peuvent s'exécuter sur la machine locale (`postman flows run`), mais leur fichier se crée dans l'application Postman de bureau, connectée au dépôt.
+- **Postman Flows :** les 11 Flows sont créés, avec 99 blocs, un par requête de la collection.
+  - Postman de bureau : trois Flows ont été lancés avec « Planastre - Flows » : « Connexion », « Besoin 4 - Supprimer absence validee » et « Planning - TMA sans personne ». Tous leurs blocs sont passés au vert. Les 8 autres Flows n'ont pas encore été lancés dans l'application.
+  - Simulation en ligne de commande : chaque bloc a été rejoué par un passage séparé de `postman collection run`, sans cookies partagés, comme le fait un Flow. Les 99 blocs des 11 Flows sont passés.
+  - Essai témoin : le même Flow « Connexion » avec « Planastre - Local », donc sans `session_flux`. Il échoue au bloc 5 (« La connexion est ouverte »), comme attendu.
+  - `postman flows run` n'a pas été lancé : la commande demande un compte Postman connecté.
+- **Après l'ajout des Flows :** la collection complète lancée avec « Planastre - Local » donne toujours 99 requêtes, 261 assertions et 0 échec. Le garde-fou refuse toujours les 85 requêtes des dossiers 03 et 04 hors serveur local, y compris la relecture du lien « Supprimer ».

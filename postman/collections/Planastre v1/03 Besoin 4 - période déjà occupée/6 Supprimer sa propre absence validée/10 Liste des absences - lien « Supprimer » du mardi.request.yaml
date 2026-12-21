@@ -14,4 +14,3 @@ scripts:
       pm.test('La ligne du mardi validé a un lien « Supprimer »', () => {
           pm.expect(lien, `ÉCHEC : la liste de MARTIN (utilisateur) n'a pas de lien « Supprimer » sur son absence validée du ${mardi}.`).to.not.equal(null);
       });
-      pm.collectionVariables.set('lien_suppression', lien ? lien[1].replace(/&amp;/g, '&') : 'absence.php');

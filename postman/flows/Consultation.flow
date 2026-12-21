@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "name": "Consultation",
+  "description": "Chaque page s'ouvre et affiche son contenu, avec le compte de l'environnement ({{login}}). Lecture seule.\n\nRejoue le dossier « 02 Consultation » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+  "flow": {
+    "description": "Chaque page s'ouvre et affiche son contenu, avec le compte de l'environnement ({{login}}). Lecture seule.\n\nRejoue le dossier « 02 Consultation » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+    "nodes": {
+      "QaFpCYri": {
+        "type": "ev/endpoint@3",
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "config": {
+          "inputs": [],
+          "data": "",
+          "language": "json",
+          "allowAnyType": false
+        },
+        "ui": {
+          "data": {
+            "triggerType": "ev/endpoint@3"
+          },
+          "namedInputsExpanded": true
+        }
+      },
+      "Qvh4G7Hq": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/02 Consultation/01 Se déconnecter.request.yaml",
+            "name": "01 Se déconnecter",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "LYNWbH0z",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "4EZ7AGa5": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/02 Consultation/02 Se connecter.request.yaml",
+            "name": "02 Se connecter",
+            "method": "POST"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "9g2X6eMv",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "WQZk2PQU",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "login"
+            },
+            {
+              "id": "Dxjv8yP9",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mot_de_passe"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "DX5aMbSz": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1200,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/02 Consultation/03 Accueil (planning).request.yaml",
+            "name": "03 Accueil (planning)",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "N1SootSs",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "5UUJeJO0": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1600,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/02 Consultation/04 Absences.request.yaml",
+            "name": "04 Absences",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "Opo2zPR_",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "hQbAypZb": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 0,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/02 Consultation/05 Astreintes.request.yaml",
+            "name": "05 Astreintes",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "_WeVjOS-",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "VD7UoXgl": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/02 Consultation/06 Jours sans personne (Pbastreintes).request.yaml",
+            "name": "06 Jours sans personne (Pbastreintes)",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "9j8FQxt2",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "VFidST1D": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/02 Consultation/07 A propos (version).request.yaml",
+            "name": "07 A propos (version)",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "uZSJoEOw",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "QvZvmxec": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1200,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/02 Consultation/08 Se déconnecter.request.yaml",
+            "name": "08 Se déconnecter",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "VAxs6WLn",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {}
+        }
+      }
+    },
+    "connections": {
+      "ZzFD0FuF": {
+        "source": "QaFpCYri",
+        "sourcePort": "data",
+        "target": "Qvh4G7Hq",
+        "targetPort": "AI"
+      },
+      "86gtljz8": {
+        "source": "Qvh4G7Hq",
+        "sourcePort": "success",
+        "target": "4EZ7AGa5",
+        "targetPort": "AI"
+      },
+      "u8316Snj": {
+        "source": "4EZ7AGa5",
+        "sourcePort": "success",
+        "target": "DX5aMbSz",
+        "targetPort": "AI"
+      },
+      "1G3JWvbj": {
+        "source": "DX5aMbSz",
+        "sourcePort": "success",
+        "target": "5UUJeJO0",
+        "targetPort": "AI"
+      },
+      "9rggW8C8": {
+        "source": "5UUJeJO0",
+        "sourcePort": "success",
+        "target": "hQbAypZb",
+        "targetPort": "AI"
+      },
+      "tIg7Kfr0": {
+        "source": "hQbAypZb",
+        "sourcePort": "success",
+        "target": "VD7UoXgl",
+        "targetPort": "AI"
+      },
+      "F76Ydvjl": {
+        "source": "VD7UoXgl",
+        "sourcePort": "success",
+        "target": "VFidST1D",
+        "targetPort": "AI"
+      },
+      "AgewBIzt": {
+        "source": "VFidST1D",
+        "sourcePort": "success",
+        "target": "QvZvmxec",
+        "targetPort": "AI"
+      }
+    },
+    "annotations": {},
+    "groups": {},
+    "webhook": {
+      "payloadContent": "body-only",
+      "responseType": "default"
+    },
+    "forms": {},
+    "modules": {},
+    "io": {},
+    "ports": {},
+    "meta": {},
+    "scenes": {},
+    "scenarios": {},
+    "config": {
+      "definitions": {},
+      "constants": {}
+    }
+  },
+  "lockbox": {},
+  "info": {
+    "_postman_id": "782662aa-49be-433d-8b42-12450979c081"
+  },
+  "_postman_exported_at": "2026-12-21T16:03:05.197Z",
+  "_postman_exported_using": "Postman/Local Mode"
+}

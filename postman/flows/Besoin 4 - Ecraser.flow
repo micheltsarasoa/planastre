@@ -1,0 +1,446 @@
+{
+  "version": 1,
+  "name": "Besoin 4 - Ecraser",
+  "description": "MARTIN (utilisateur) a un mardi en RTT, pose la semaine en Congés et choisit « Écraser » : toute la semaine est en Congés, en validation.\n\nRejoue le dossier « 03 Besoin 4 - période déjà occupée/1 Confirmation puis Écraser » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+  "flow": {
+    "description": "MARTIN (utilisateur) a un mardi en RTT, pose la semaine en Congés et choisit « Écraser » : toute la semaine est en Congés, en validation.\n\nRejoue le dossier « 03 Besoin 4 - période déjà occupée/1 Confirmation puis Écraser » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+    "nodes": {
+      "bgswIZzO": {
+        "type": "ev/endpoint@3",
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "config": {
+          "inputs": [],
+          "data": "",
+          "language": "json",
+          "allowAnyType": false
+        },
+        "ui": {
+          "data": {
+            "triggerType": "ev/endpoint@3"
+          },
+          "namedInputsExpanded": true
+        }
+      },
+      "IrPoxeWK": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/1 Confirmation puis Écraser/01 Remettre les données de départ.request.yaml",
+            "name": "01 Remettre les données de départ",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "q7d1QTOo",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      },
+      "57N27M5u": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/1 Confirmation puis Écraser/02 Se déconnecter.request.yaml",
+            "name": "02 Se déconnecter",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "74qURNRs",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      },
+      "VtVojYOm": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1200,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/1 Confirmation puis Écraser/03 Se connecter (MARTIN, utilisateur).request.yaml",
+            "name": "03 Se connecter (MARTIN, utilisateur)",
+            "method": "POST"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "4u1efr5S",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "LaylUfvV",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mdp_martin"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      },
+      "SCd7zgg9": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1600,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/1 Confirmation puis Écraser/04 Poser le mardi en RTT.request.yaml",
+            "name": "04 Poser le mardi en RTT",
+            "method": "POST"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "6mfnJMCL",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "ZNy6HlKo",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mardi_jour"
+            },
+            {
+              "id": "7AuFPUoc",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mardi_mois"
+            },
+            {
+              "id": "8na4v0IR",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mardi_annee"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      },
+      "6A8Y0m4L": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 0,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/1 Confirmation puis Écraser/05 Poser la semaine en Congés - confirmation demandée.request.yaml",
+            "name": "05 Poser la semaine en Congés : confirmation demandée",
+            "method": "POST"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "Yf7lvRrC",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "l3lSqOok",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "lundi_jour"
+            },
+            {
+              "id": "huiLIKZq",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "lundi_mois"
+            },
+            {
+              "id": "jiqKyXTg",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "lundi_annee"
+            },
+            {
+              "id": "Li4ZJoC7",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "vendredi_jour"
+            },
+            {
+              "id": "jv7HhbyG",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "vendredi_mois"
+            },
+            {
+              "id": "5BAUGXbx",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "vendredi_annee"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      },
+      "TVQ7CoAa": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/1 Confirmation puis Écraser/06 Choisir « Écraser ».request.yaml",
+            "name": "06 Choisir « Écraser »",
+            "method": "POST"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "b89gjoyD",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "Qfdd-qTY",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "lundi_jour"
+            },
+            {
+              "id": "b818Bdmj",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "lundi_mois"
+            },
+            {
+              "id": "JQ9an-Xl",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "lundi_annee"
+            },
+            {
+              "id": "H4wAbRcW",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "vendredi_jour"
+            },
+            {
+              "id": "bwxHtex-",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "vendredi_mois"
+            },
+            {
+              "id": "nmpc-o8u",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "vendredi_annee"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      },
+      "a1vqfVwL": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/1 Confirmation puis Écraser/07 Liste des absences - toute la semaine de MARTIN est en Congés, en validation.request.yaml",
+            "name": "07 Liste des absences : toute la semaine de MARTIN est en Congés, en validation",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "Rz2UMZfG",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      }
+    },
+    "connections": {
+      "6RKrqNsV": {
+        "source": "bgswIZzO",
+        "sourcePort": "data",
+        "target": "IrPoxeWK",
+        "targetPort": "AI"
+      },
+      "o6muJSUo": {
+        "source": "IrPoxeWK",
+        "sourcePort": "success",
+        "target": "57N27M5u",
+        "targetPort": "AI"
+      },
+      "Tbs4mwP4": {
+        "source": "57N27M5u",
+        "sourcePort": "success",
+        "target": "VtVojYOm",
+        "targetPort": "AI"
+      },
+      "YgFkDsCe": {
+        "source": "VtVojYOm",
+        "sourcePort": "success",
+        "target": "SCd7zgg9",
+        "targetPort": "AI"
+      },
+      "PJ1iZupC": {
+        "source": "SCd7zgg9",
+        "sourcePort": "success",
+        "target": "6A8Y0m4L",
+        "targetPort": "AI"
+      },
+      "9ZHPaQ3S": {
+        "source": "6A8Y0m4L",
+        "sourcePort": "success",
+        "target": "TVQ7CoAa",
+        "targetPort": "AI"
+      },
+      "XJmtOiti": {
+        "source": "TVQ7CoAa",
+        "sourcePort": "success",
+        "target": "a1vqfVwL",
+        "targetPort": "AI"
+      }
+    },
+    "annotations": {},
+    "groups": {},
+    "webhook": {
+      "payloadContent": "body-only",
+      "responseType": "default"
+    },
+    "forms": {},
+    "modules": {},
+    "io": {},
+    "ports": {},
+    "meta": {},
+    "scenes": {},
+    "scenarios": {},
+    "config": {
+      "definitions": {},
+      "constants": {}
+    }
+  },
+  "lockbox": {},
+  "info": {
+    "_postman_id": "ebc9f7d5-44ea-4679-a03a-9d9ab331d584"
+  },
+  "_postman_exported_at": "2026-12-21T16:12:43.718Z",
+  "_postman_exported_using": "Postman/Local Mode"
+}

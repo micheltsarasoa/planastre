@@ -1,0 +1,470 @@
+{
+  "version": 1,
+  "name": "Planning - Lettre au planning",
+  "description": "DUPONT (utilisateur) pose son mardi en Congés : le planning affiche « c » tant que l'absence n'est pas validée, puis « C ».\n\nRejoue le dossier « 04 Planning et astreintes/1 Lettre au planning » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+  "flow": {
+    "description": "DUPONT (utilisateur) pose son mardi en Congés : le planning affiche « c » tant que l'absence n'est pas validée, puis « C ».\n\nRejoue le dossier « 04 Planning et astreintes/1 Lettre au planning » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+    "nodes": {
+      "h3mFXsdM": {
+        "type": "ev/endpoint@3",
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "config": {
+          "inputs": [],
+          "data": "",
+          "language": "json",
+          "allowAnyType": false
+        },
+        "ui": {
+          "data": {
+            "triggerType": "ev/endpoint@3"
+          },
+          "namedInputsExpanded": true
+        }
+      },
+      "VedAfOEn": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/1 Lettre au planning/01 Remettre les données de départ.request.yaml",
+            "name": "01 Remettre les données de départ",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "HaEi__kd",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      },
+      "uVZ7GREy": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/1 Lettre au planning/02 Se déconnecter.request.yaml",
+            "name": "02 Se déconnecter",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "8au7UfS4",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      },
+      "kRow4vpi": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1200,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/1 Lettre au planning/03 Se connecter (DUPONT, responsable de BETA).request.yaml",
+            "name": "03 Se connecter (DUPONT, responsable de BETA)",
+            "method": "POST"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "Bmd47QHT",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "wzhMKcaB",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mdp_dupont"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      },
+      "9ytWvq6w": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1600,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/1 Lettre au planning/04 Poser le mardi en Congés.request.yaml",
+            "name": "04 Poser le mardi en Congés",
+            "method": "POST"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "lI3Tx87N",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "yx9hOX1n",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mardi_jour"
+            },
+            {
+              "id": "9GchpM6D",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mardi_mois"
+            },
+            {
+              "id": "HlJS8Fhq",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mardi_annee"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      },
+      "BwXLvANp": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 0,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/1 Lettre au planning/05 Se déconnecter.request.yaml",
+            "name": "05 Se déconnecter",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "7cJbX_wV",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      },
+      "LW3REvq2": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/1 Lettre au planning/06 Se connecter (CHEF, administrateur).request.yaml",
+            "name": "06 Se connecter (CHEF, administrateur)",
+            "method": "POST"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "SGiBbSyz",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "0zIajm7J",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mdp_chef"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      },
+      "wWIKh3Mg": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/1 Lettre au planning/07 Planning de la semaine - absence non validée.request.yaml",
+            "name": "07 Planning de la semaine : absence non validée",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "dsUBM_7E",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "Wp05k-io",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "lundi"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      },
+      "pHQ3nA07": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1200,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/1 Lettre au planning/08 Valider l'absence de DUPONT du mardi.request.yaml",
+            "name": "08 Valider l'absence de DUPONT du mardi",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "QcoNMwOM",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "psfnmwxd",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "mardi"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      },
+      "xSSmwsV5": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1600,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/04 Planning et astreintes/1 Lettre au planning/09 Planning de la semaine - absence validée.request.yaml",
+            "name": "09 Planning de la semaine : absence validée",
+            "method": "GET"
+          },
+          "environment": "postman/environments/Planastre - Flows.environment.yaml",
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [
+            {
+              "id": "9Ou_4Wdt",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "base_url"
+            },
+            {
+              "id": "kI1xAA1l",
+              "type": null,
+              "kind": null,
+              "value": null,
+              "key": "lundi"
+            }
+          ],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false,
+          "requestVariables__expanded": true
+        },
+        "ui": {
+          "data": {},
+          "namedInputsExpanded": true,
+          "requestVariablesExpanded": false
+        }
+      }
+    },
+    "connections": {
+      "hLTiJA2h": {
+        "source": "h3mFXsdM",
+        "sourcePort": "data",
+        "target": "VedAfOEn",
+        "targetPort": "AI"
+      },
+      "FLlvx5EY": {
+        "source": "VedAfOEn",
+        "sourcePort": "success",
+        "target": "uVZ7GREy",
+        "targetPort": "AI"
+      },
+      "h7HV1qJL": {
+        "source": "uVZ7GREy",
+        "sourcePort": "success",
+        "target": "kRow4vpi",
+        "targetPort": "AI"
+      },
+      "RgFohVHI": {
+        "source": "kRow4vpi",
+        "sourcePort": "success",
+        "target": "9ytWvq6w",
+        "targetPort": "AI"
+      },
+      "262fTLvU": {
+        "source": "9ytWvq6w",
+        "sourcePort": "success",
+        "target": "BwXLvANp",
+        "targetPort": "AI"
+      },
+      "qQov4AHQ": {
+        "source": "BwXLvANp",
+        "sourcePort": "success",
+        "target": "LW3REvq2",
+        "targetPort": "AI"
+      },
+      "Pz7vVzMs": {
+        "source": "LW3REvq2",
+        "sourcePort": "success",
+        "target": "wWIKh3Mg",
+        "targetPort": "AI"
+      },
+      "SV5jt4xT": {
+        "source": "wWIKh3Mg",
+        "sourcePort": "success",
+        "target": "pHQ3nA07",
+        "targetPort": "AI"
+      },
+      "ty6E7Ucp": {
+        "source": "pHQ3nA07",
+        "sourcePort": "success",
+        "target": "xSSmwsV5",
+        "targetPort": "AI"
+      }
+    },
+    "annotations": {},
+    "groups": {},
+    "webhook": {
+      "payloadContent": "body-only",
+      "responseType": "default"
+    },
+    "forms": {},
+    "modules": {},
+    "io": {},
+    "ports": {},
+    "meta": {},
+    "scenes": {},
+    "scenarios": {},
+    "config": {
+      "definitions": {},
+      "constants": {}
+    }
+  },
+  "lockbox": {},
+  "info": {
+    "_postman_id": "7b87bae4-ce4b-411d-87a2-11fb2048f7f0"
+  },
+  "_postman_exported_at": "2026-12-21T16:16:25.342Z",
+  "_postman_exported_using": "Postman/Local Mode"
+}

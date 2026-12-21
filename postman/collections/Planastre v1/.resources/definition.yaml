@@ -5,6 +5,7 @@ description: |-
 
   L'application renvoie des pages HTML, pas du JSON : les tests cherchent des textes dans la page.
   Le cookie de session est gardé d'une requête à l'autre : lancer chaque dossier en entier, dans l'ordre.
+  Les Flows (postman/flows/) rejouent les mêmes scénarios avec l'environnement « Planastre - Flows ».
 
   - 01 Connexion et 02 Consultation : lecture seule, utilisables sur le serveur local et sur le site de test.
   - 03 Besoin 4 et 04 Planning et astreintes : modifient les données, serveur local uniquement (garde-fou).
@@ -32,6 +33,14 @@ scripts:
           pm.variables.set(nom + '_mois', mm);
           pm.variables.set(nom + '_annee', aaaa);
       });
+
+      // Flows : chaque bloc d'un Flow est lancé à part, sans les cookies du bloc précédent.
+      // L'environnement « Planastre - Flows » fixe donc la session PHP avec {{session_flux}}.
+      // Les autres environnements n'ont pas cette variable : rien ne change pour eux.
+      const sessionFlux = pm.environment.get('session_flux');
+      if (sessionFlux) {
+          pm.request.headers.upsert({ key: 'Cookie', value: 'PHPSESSID=' + sessionFlux });
+      }
   - type: http:afterResponse
     language: text/javascript
     code: |-

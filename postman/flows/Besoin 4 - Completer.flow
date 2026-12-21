@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "name": "Besoin 4 - Completer",
+  "description": "MARTIN (utilisateur) choisit « Compléter » : son mardi en RTT reste tel quel, seuls les jours libres sont ajoutés.\n\nRejoue le dossier « 03 Besoin 4 - période déjà occupée/2 Compléter » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+  "flow": {
+    "description": "MARTIN (utilisateur) choisit « Compléter » : son mardi en RTT reste tel quel, seuls les jours libres sont ajoutés.\n\nRejoue le dossier « 03 Besoin 4 - période déjà occupée/2 Compléter » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+    "nodes": {
+      "UBxjkPHw": {
+        "type": "ev/endpoint@3",
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "config": {
+          "inputs": [],
+          "data": "",
+          "language": "json",
+          "allowAnyType": false
+        },
+        "ui": {
+          "data": {
+            "triggerType": "ev/endpoint@3"
+          },
+          "namedInputsExpanded": true
+        }
+      },
+      "6bwSnSM0": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/2 Compléter/01 Remettre les données de départ.request.yaml",
+            "name": "01 Remettre les données de départ",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "BENb8Vch": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/2 Compléter/02 Se déconnecter.request.yaml",
+            "name": "02 Se déconnecter",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "ogRyP0P1": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1200,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/2 Compléter/03 Se connecter (MARTIN, utilisateur).request.yaml",
+            "name": "03 Se connecter (MARTIN, utilisateur)",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "Zn0UkrPs": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1600,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/2 Compléter/04 Poser le mardi en RTT.request.yaml",
+            "name": "04 Poser le mardi en RTT",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "eocx5Xih": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 0,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/2 Compléter/05 Poser la semaine en Congés - confirmation demandée.request.yaml",
+            "name": "05 Poser la semaine en Congés : confirmation demandée",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "HPPrglYv": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/2 Compléter/06 Choisir « Compléter ».request.yaml",
+            "name": "06 Choisir « Compléter »",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "1vtNoi7f": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/2 Compléter/07 Liste des absences - le mardi de MARTIN reste en RTT, les jours libres sont en Congés.request.yaml",
+            "name": "07 Liste des absences : le mardi de MARTIN reste en RTT, les jours libres sont en Congés",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      }
+    },
+    "connections": {
+      "6SH2f3ca": {
+        "source": "UBxjkPHw",
+        "sourcePort": "data",
+        "target": "6bwSnSM0",
+        "targetPort": "AI"
+      },
+      "Ane7dcrt": {
+        "source": "6bwSnSM0",
+        "sourcePort": "success",
+        "target": "BENb8Vch",
+        "targetPort": "AI"
+      },
+      "GocUSBEi": {
+        "source": "BENb8Vch",
+        "sourcePort": "success",
+        "target": "ogRyP0P1",
+        "targetPort": "AI"
+      },
+      "rXTKHjFA": {
+        "source": "ogRyP0P1",
+        "sourcePort": "success",
+        "target": "Zn0UkrPs",
+        "targetPort": "AI"
+      },
+      "JLm1OnwD": {
+        "source": "Zn0UkrPs",
+        "sourcePort": "success",
+        "target": "eocx5Xih",
+        "targetPort": "AI"
+      },
+      "qs6I1x0d": {
+        "source": "eocx5Xih",
+        "sourcePort": "success",
+        "target": "HPPrglYv",
+        "targetPort": "AI"
+      },
+      "jyyrpbOv": {
+        "source": "HPPrglYv",
+        "sourcePort": "success",
+        "target": "1vtNoi7f",
+        "targetPort": "AI"
+      }
+    },
+    "annotations": {},
+    "groups": {},
+    "webhook": {
+      "payloadContent": "body-only",
+      "responseType": "default"
+    },
+    "forms": {},
+    "modules": {},
+    "io": {},
+    "ports": {},
+    "meta": {},
+    "scenes": {},
+    "scenarios": {},
+    "config": {
+      "definitions": {},
+      "constants": {}
+    }
+  },
+  "lockbox": {},
+  "info": {
+    "_postman_id": "98e5b6f6-b216-458c-ae46-058a780b8f62"
+  },
+  "_postman_exported_at": "2026-12-21T15:35:59.014Z",
+  "_postman_exported_using": "Postman/Local Mode"
+}

@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "name": "Besoin 4 - Annuler",
+  "description": "MARTIN (utilisateur) choisit « Annuler » : rien n'est enregistré et le formulaire de création revient.\n\nRejoue le dossier « 03 Besoin 4 - période déjà occupée/3 Annuler » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+  "flow": {
+    "description": "MARTIN (utilisateur) choisit « Annuler » : rien n'est enregistré et le formulaire de création revient.\n\nRejoue le dossier « 03 Besoin 4 - période déjà occupée/3 Annuler » de la collection, une requête par bloc.\nEnvironnement : « Planastre - Flows » (serveur local, session fixe). Le Flow s'arrête au premier bloc en échec.",
+    "nodes": {
+      "YjBVazDv": {
+        "type": "ev/endpoint@3",
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "config": {
+          "inputs": [],
+          "data": "",
+          "language": "json",
+          "allowAnyType": false
+        },
+        "ui": {
+          "data": {
+            "triggerType": "ev/endpoint@3"
+          },
+          "namedInputsExpanded": true
+        }
+      },
+      "wqoWCgg7": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/3 Annuler/01 Remettre les données de départ.request.yaml",
+            "name": "01 Remettre les données de départ",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "PCpEswdO": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/3 Annuler/02 Se déconnecter.request.yaml",
+            "name": "02 Se déconnecter",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "xoXeHfLr": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1200,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/3 Annuler/03 Se connecter (MARTIN, utilisateur).request.yaml",
+            "name": "03 Se connecter (MARTIN, utilisateur)",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "ISxaVLyh": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 1600,
+          "y": 0
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/3 Annuler/04 Poser le mardi en RTT.request.yaml",
+            "name": "04 Poser le mardi en RTT",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "BJK6HdzE": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 0,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/3 Annuler/05 Poser la semaine en Congés - confirmation demandée.request.yaml",
+            "name": "05 Poser la semaine en Congés : confirmation demandée",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "D7BY8msj": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 400,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/3 Annuler/06 Choisir « Annuler ».request.yaml",
+            "name": "06 Choisir « Annuler »",
+            "method": "POST"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      },
+      "fjXQGPPj": {
+        "type": "task/http-request@2",
+        "pos": {
+          "x": 800,
+          "y": 260
+        },
+        "config": {
+          "element": {
+            "path": "postman/collections/Planastre v1/03 Besoin 4 - période déjà occupée/3 Annuler/07 Liste des absences - seul le mardi en RTT de MARTIN est enregistré.request.yaml",
+            "name": "07 Liste des absences : seul le mardi en RTT de MARTIN est enregistré",
+            "method": "GET"
+          },
+          "environment": null,
+          "trackGlobalEnvironment": true,
+          "parseBody": "text",
+          "requestVariables": [],
+          "scriptsModifyEnvVars": false,
+          "ignoreTestResults": false
+        },
+        "ui": {
+          "data": {}
+        }
+      }
+    },
+    "connections": {
+      "u6fivpvI": {
+        "source": "YjBVazDv",
+        "sourcePort": "data",
+        "target": "wqoWCgg7",
+        "targetPort": "AI"
+      },
+      "4bWPDPum": {
+        "source": "wqoWCgg7",
+        "sourcePort": "success",
+        "target": "PCpEswdO",
+        "targetPort": "AI"
+      },
+      "y6gQqgkS": {
+        "source": "PCpEswdO",
+        "sourcePort": "success",
+        "target": "xoXeHfLr",
+        "targetPort": "AI"
+      },
+      "28dz7GaW": {
+        "source": "xoXeHfLr",
+        "sourcePort": "success",
+        "target": "ISxaVLyh",
+        "targetPort": "AI"
+      },
+      "ClxEWWtJ": {
+        "source": "ISxaVLyh",
+        "sourcePort": "success",
+        "target": "BJK6HdzE",
+        "targetPort": "AI"
+      },
+      "l7YprdH4": {
+        "source": "BJK6HdzE",
+        "sourcePort": "success",
+        "target": "D7BY8msj",
+        "targetPort": "AI"
+      },
+      "WLOUAT6V": {
+        "source": "D7BY8msj",
+        "sourcePort": "success",
+        "target": "fjXQGPPj",
+        "targetPort": "AI"
+      }
+    },
+    "annotations": {},
+    "groups": {},
+    "webhook": {
+      "payloadContent": "body-only",
+      "responseType": "default"
+    },
+    "forms": {},
+    "modules": {},
+    "io": {},
+    "ports": {},
+    "meta": {},
+    "scenes": {},
+    "scenarios": {},
+    "config": {
+      "definitions": {},
+      "constants": {}
+    }
+  },
+  "lockbox": {},
+  "info": {
+    "_postman_id": "ecb7a586-3241-4d0f-aa56-bb092ec4a74c"
+  },
+  "_postman_exported_at": "2026-12-21T15:36:01.668Z",
+  "_postman_exported_using": "Postman/Local Mode"
+}
