@@ -810,15 +810,18 @@ class objet
 	*/
 	function form_identification()
 	{
-	$form = "<form class='form-horizontal' method='post' action='".$this->url."'>";
+	//JMS 21/12/2026 : titre à gauche et champs en haut à droite (styles .form-identification de css/bootstrap.css) ;
+	//les étiquettes sont reliées à leur champ, et la balise div est désormais fermée
+	$form = "<form class='form-identification' method='post' action='".$this->url."'>";
 	$form .= "<legend>Formulaire d'identification</legend><input type='hidden' name='type' value='identification'>";
-	$form .= "<div class='control-group'>";
-	$form .= "Login&nbsp;&nbsp;&nbsp;&nbsp;";
-	$form .= "<input id='inputLogin' type='text' class='input-large' style='height:30px;' name='LOGIN'>";
-	$form .= "&nbsp;&nbsp;&nbsp;Mot de passe&nbsp;&nbsp;&nbsp;&nbsp;";
-	$form .= "<input id='inputMdp' type='password' class='input-large' style='height:30px;' name='MDP'>";
-	$form .= "&nbsp;&nbsp;&nbsp;&nbsp;<button class='btn btn-large' type='submit'>Se connecter</button>";
-	$form .= "</form><br>";
+	$form .= "<div class='identification-champs'>";
+	$form .= "<label for='inputLogin'>Login</label>";
+	$form .= "<input id='inputLogin' type='text' class='input-large' name='LOGIN'>";
+	$form .= "<label for='inputMdp'>Mot de passe</label>";
+	$form .= "<input id='inputMdp' type='password' class='input-large' name='MDP'>";
+	$form .= "<button class='btn' type='submit'>Se connecter</button>";
+	$form .= "</div></form>";
+	//JMS fin modif
 	return $form;
 	}
 	
@@ -2052,8 +2055,9 @@ ORDER BY CalendTMA.nom, CalendTMA.jour, CalendTMA.DemiJour;";
 		}	
 //JMS 18/12/2026 : sélecteur de plage, entêtes et colonne des noms fixes (styles .planning-scroll de css/bootstrap.css)
 $p=$this->plage_planning();
+//JMS 21/12/2026 : classe planning-accueil, pour la largeur minimale des jours propre à l'accueil
 $cal='
-<form method="POST" action="'.$this->lien_planning($p['plage'],$p['date']).'" class="planning-form planning-'.$p['plage'].'">
+<form method="POST" action="'.$this->lien_planning($p['plage'],$p['date']).'" class="planning-form planning-accueil planning-'.$p['plage'].'">
 <div class="planning-barre">'.$this->selecteur_plage($p).'
 </div>';
 

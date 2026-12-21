@@ -4497,3 +4497,54 @@ a.thumbnail:hover {
   height: 28px;
   padding: 0 12px;
 }
+/*JMS 21/12/2026 : accueil
+  Formulaire de connexion : titre a gauche, champs en haut a droite.*/
+.form-identification {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin: 0 15px 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e5e5;
+}
+.form-identification legend {
+  width: auto;
+  margin: 0;
+  border: 0;
+  line-height: 30px;
+}
+.identification-champs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.identification-champs label,
+.identification-champs input,
+.identification-champs button {
+  margin: 0;
+}
+.identification-champs input {
+  height: 30px;
+  box-sizing: border-box;
+}
+/* Planning de l'accueil : un jour ouvre fait au moins 68 px (34 px par demi-journee),
+   un jour de week-end ou ferie 30 px. Le tableau defile a l'horizontale ;
+   si l'ecran est plus large, les jours ouvres s'elargissent pour le remplir. */
+.planning-accueil thead tr + tr th:not([colspan]) {
+  box-sizing: border-box;
+  min-width: 34px;
+}
+.planning-accueil.planning-semaine thead tr + tr th:not([colspan]) {
+  min-width: max(34px, calc((100vw - 230px) / 10));
+}
+.planning-accueil.planning-mois thead tr + tr th:not([colspan]) {
+  min-width: max(34px, calc((100vw - 410px) / 46));
+}
+.planning-accueil .planning-table .planning-we-td {
+  box-sizing: border-box;
+  width: 15px;
+  min-width: 15px;
+}

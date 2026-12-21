@@ -10,7 +10,7 @@
 > - **Failles** : elles ne seront pas corrigées dans la v1. La v1 peut aller en production avec ces failles connues.
 > - **v2** : elle reste prévue, sur une autre technologie (section 10). Les tests de la v1 et leur catalogue (`tests/CATALOGUE.md`) serviront à la vérifier.
 > - **Mise en production** : par un pipeline Azure DevOps, selon la [procédure de mise en production](procedure-mise-en-production.md).
-> - **Besoin 4** : la règle de validation est tranchée (section 8). Le développement n'est pas commencé.
+> - **Besoin 4** : la règle de validation est tranchée et le plan de développement est validé (section 8). Le développement n'est pas commencé.
 
 ---
 
@@ -144,7 +144,7 @@ Recommandation : **garder latin1** pour la migration, vu l'échéance, et passer
 | | **Total développement** | | | | **5,25 à 10,25 j** | | |
 | | Analyse, fiches de test, recette, mise en production | | | | + 3 à 4 j | | |
 
-**Où en est-on (21/12/2026).** Les besoins 1, 2, 3, 5 et 6 sont déployés sur le **site de test** (`planastre-dev.groupe-spc.local`), dans la version en place, la v1.54. Ils **ne sont pas encore en production**. Le détail de chaque version est dans le [journal des versions](CHANGELOG.md). La règle de validation du besoin 4 a été tranchée le 21/12/2026 (section 8). Son développement n'est pas commencé.
+**Où en est-on (21/12/2026).** Les besoins 1, 2, 3, 5 et 6 sont déployés sur le **site de test** (`planastre-dev.groupe-spc.local`), dans la version en place, la v1.55. Ils **ne sont pas encore en production**. Le détail de chaque version est dans le [journal des versions](CHANGELOG.md). La règle de validation du besoin 4 a été tranchée et son plan validé le 21/12/2026 (section 8). Son développement n'est pas commencé.
 
 Ces besoins sont développés **sur la version migrée**, pour ne pas les faire deux fois.
 
@@ -260,7 +260,54 @@ Ces explications valent pour les deux voies. Les différences sont signalées.
 - toute absence qui en remplace une autre repasse en validation ;
 - la validation automatique est réservée aux remplacements faits par un responsable ou un administrateur.
 
-**État** : développement pas commencé.
+**Précisions du 21/12/2026** (elles complètent la décision ci-dessus) :
+
+- **Une absence validée n'est jamais écrasée.** Si la nouvelle période chevauche des jours déjà validés, ces jours sont gardés tels quels, quel que soit l'auteur de la saisie.
+- **Seuls les jours non validés peuvent être écrasés**, après confirmation.
+- **La validation automatique ne porte que sur ces jours non validés écrasés.** Elle s'applique quand c'est un responsable ou l'administrateur qui saisit.
+- **Les jours libres d'une saisie passent toujours en validation**, même quand c'est un responsable ou l'administrateur qui saisit.
+- **Un responsable n'agit que sur ses propres absences.** Le droit de saisir pour les autres reste réservé à l'administrateur.
+- **Un utilisateur peut supprimer ses propres demandes d'absence, même validées.** C'est plus cohérent : pour changer une absence validée, on la supprime, puis on en pose une nouvelle, qui passe en validation. Comme aujourd'hui, seules les absences à venir peuvent être supprimées.
+
+**Règle complète.**
+
+| Qui saisit | Jours libres | Jours avec une absence non validée | Jours avec une absence validée |
+|---|---|---|---|
+| Utilisateur, pour lui-même | En validation | Écrasés après confirmation, puis en validation | Gardés tels quels |
+| Responsable, pour lui-même seulement | En validation | Écrasés après confirmation, puis validés automatiquement | Gardés tels quels |
+| Administrateur, pour tout le monde | En validation | Écrasés après confirmation, puis validés automatiquement | Gardés tels quels |
+
+On est **responsable** quand on est inscrit dans la table `responsables` pour au moins une TMA.
+
+**Le contournement signalé plus haut est fermé** : une absence validée ne peut plus être écrasée. Pour la changer, il faut la supprimer, et la nouvelle passe en validation.
+
+**Ce que fait le code aujourd'hui** (v1.54) :
+
+- une seule ligne par personne et par jour (table `absences`) : un seul type d'absence par jour, le matin et l'après-midi étant deux cases de cette ligne ;
+- la période entière est refusée dès qu'un seul jour est déjà pris (`saisieCorrectePeriode()` dans `objet.class.php`) ;
+- seul l'administrateur peut valider ;
+- un utilisateur ne peut pas supprimer une absence validée (`delete()` et `deleteMultiAbs()` dans `objet.class.php`), ni une absence passée.
+
+**Plan de développement** (v1.56) :
+
+1. **Écrire les tests d'abord**, à travers la page `absence.php`, comme les autres tests. Ils couvrent :
+   - les trois choix : écraser, compléter les jours libres seulement, annuler ;
+   - chaque case du tableau ci-dessus ;
+   - les jours validés jamais écrasés, même par l'administrateur ;
+   - la validation automatique : elle s'applique au responsable et à l'administrateur, pas à l'utilisateur, et seulement sur les jours non validés écrasés ;
+   - un utilisateur qui supprime sa propre absence validée, par la liste et par période. Le test actuel « une absence validée ne peut pas être supprimée par son auteur » est inversé ;
+   - un utilisateur qui ne peut toujours pas supprimer l'absence d'un autre.
+2. **Détecter les jours déjà pris.** Au lieu de tout refuser, lister ces jours avec leur type et leur état (validée ou non).
+3. **Demander une confirmation** avec trois choix : « Écraser les jours non validés », « Compléter les jours libres seulement » et « Annuler ». L'écran indique les jours validés qui seront gardés. Il fonctionne sans JavaScript, et les champs déjà saisis sont conservés.
+4. **Enregistrer en une seule fois.** La suppression des jours écrasés et l'insertion de la nouvelle absence se font dans la même transaction, avec des requêtes préparées. L'état de validation suit la règle ci-dessus, et l'auteur de la saisie est enregistré.
+5. **Autoriser la suppression des absences validées** par leur auteur, dans la liste et dans la suppression par période.
+6. **Afficher un récapitulatif** : jours ajoutés, jours remplacés, jours validés gardés, avec l'état de validation de chacun.
+7. **Ne rien changer pour les astreintes.** Elles sont recalculées à chaque affichage, donc elles suivent automatiquement.
+8. **Livrer.** Version v1.56, journal des versions, catalogue des tests. La version est montrée avant d'être déployée sur le site de test, puis avant d'être commitée.
+
+**Hors périmètre** : le remplacement à la demi-journée. « Écraser » remplace la journée entière.
+
+**État** : plan validé le 21/12/2026, développement pas commencé.
 
 ### Besoin 5 : date de fin proposée
 

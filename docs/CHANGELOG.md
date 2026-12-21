@@ -1,4 +1,4 @@
-# Journal des versions de Planastre (v1.5 à v1.54)
+# Journal des versions de Planastre (v1.5 à v1.55)
 
 Ce document retrace les changements de l'application `planastre_legacy/`, de la plus récente à la plus ancienne version. Le numéro de version est affiché sur la page « A propos ».
 
@@ -6,15 +6,25 @@ Les numéros de besoin renvoient à [l'analyse des évolutions de décembre 2026
 
 | Version | Date | Contenu | Besoins | Commits |
 |---|---|---|---|---|
-| [v1.54](#v154--18122026) | 18/12/2026 | Correction de la page Pbastreintes | – | le commit qui ajoute cette ligne |
+| [v1.55](#v155--21122026) | 21/12/2026 | Page d'accueil : connexion en haut à droite, jours à largeur fixe | – | le commit qui ajoute cette ligne |
+| [v1.54](#v154--18122026) | 18/12/2026 | Correction de la page Pbastreintes | – | `405fbcf` |
 | [v1.53](#v153--18122026) | 18/12/2026 | Calendrier prolongé automatiquement | 6 | `947e667`, `3b0956b` |
 | [v1.52](#v152--18122026) | 18/12/2026 | Choix des dates dans un calendrier | 3 et 5 | `9a26986` |
 | [v1.51](#v151--18122026) | 18/12/2026 | Nouveaux plannings, suppression d'une TMA | 1 et 2 | `dbb9c8f`, `141c276` |
 | [v1.5](#v15--08012021) | 08/01/2021 | Demi-journées, attributions, responsables de TMA | – | `f8d5258` (import) |
 
-Les versions v1.51 à v1.54 sont installées sur le site de test `planastre-dev.groupe-spc.local`. Elles ne changent pas la structure de la base de données.
+Les versions v1.51 à v1.55 sont installées sur le site de test `planastre-dev.groupe-spc.local`. Elles ne changent pas la structure de la base de données.
 
-Le besoin 4 (saisir une absence sur une période déjà occupée) n'est pas encore traité.
+Le besoin 4 (saisir une absence sur une période déjà occupée) n'est pas encore traité. Son plan est dans l'analyse ; il est prévu en v1.56.
+
+## v1.55 – 21/12/2026
+
+### Modifié
+
+- **Formulaire de connexion** (page d'accueil, sans être connecté) : le titre « Formulaire d'identification » est à gauche, les champs Login et Mot de passe et le bouton « Se connecter » en haut à droite. Cliquer sur « Login » ou « Mot de passe » place le curseur dans le champ.
+- **Planning de l'accueil** (connecté ou non) : un jour ouvré fait au moins 68 px de large (34 px par demi-journée), un jour de week-end ou férié 30 px. En vues « Mois » et « 2 mois », le tableau défile à l'horizontale. En vue « Semaine », les jours s'élargissent pour remplir l'écran. Les plannings des attributions et des astreintes ne changent pas.
+
+Fichiers : `objet.class.php`, `css/bootstrap.css`, `version.php`.
 
 ## v1.54 – 18/12/2026
 

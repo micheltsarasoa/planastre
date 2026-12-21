@@ -22,6 +22,18 @@ final class ConnexionTest extends CasDeTest
             "FAILLE DE DROITS : le menu d'un visiteur non connecté n'est pas celui attendu.");
     }
 
+    #[TestDox('Le formulaire de connexion étiquette ses champs : cliquer sur « Login » ou « Mot de passe » place le curseur dans le bon champ')]
+    public function testLesChampsDuFormulaireDeConnexionSontEtiquetes(): void
+    {
+        $accueil = (new Navigateur())->ouvrir('index.php');
+
+        foreach (['Login' => 'inputLogin', 'Mot de passe' => 'inputMdp'] as $etiquette => $champ) {
+            $this->verifier(preg_match("#<label for=['\"]{$champ}['\"][^>]*>{$etiquette}</label>#", $accueil) === 1,
+                "ÉCHEC : le texte « $etiquette » du formulaire de connexion n'est pas relié à son champ.",
+                "une étiquette « $etiquette » reliée au champ $champ", "pas d'étiquette reliée");
+        }
+    }
+
     #[TestDox('MARTIN (utilisateur) se connecte avec son mot de passe')]
     public function testLeBonMotDePasseConnecte(): void
     {
