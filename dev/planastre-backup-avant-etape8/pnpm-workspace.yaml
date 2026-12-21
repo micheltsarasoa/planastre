@@ -1,8 +1,0 @@
-# Délai d'attente avant d'adopter une nouvelle version (14 jours, en minutes) : METHODOLOGIE §9.
-minimumReleaseAge: 20160
-# better-sqlite3 est un module natif : seul scripts de build autorisé.
-onlyBuiltDependencies:
-  - better-sqlite3
-ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver

@@ -4,7 +4,7 @@ Ce document recense ce que chaque utilisateur peut faire dans Planastre v2, et c
 
 ## Sources et conventions
 
-- **Maquette** : le canvas [Planastre — Refonte UI](https://claude.ai/artifact/6ca93k6maigUh7bZBC8zos), copié dans `design/refonte-ui/`. Les numéros d'écran (1 à 13) sont ceux du canvas.
+- **Maquette** : le canvas [Planastre — Refonte UI](https://claude.ai/artifact/6ca93k6maigUh7bZBC8zos), référencé dans `design/README.md`. Les numéros d'écran (1 à 13) sont ceux du canvas.
 - **Spécification** : [docs/specs/specification-fonctionnelle.md](specification-fonctionnelle.md). Les renvois « §4.5 » pointent vers ses sections.
 - **Flux principal** : il suit ce que l'utilisateur clique dans le canvas. Quand la spécification décide autre chose, un encadré **Écart spec** décrit le comportement retenu par la spec.
 - **Statut maquette**, en tête de chaque fiche :

@@ -1,8 +1,0 @@
-Suppression du message isLogged
-Suppression du décalage à l'affichage
-Paramètres TYPE_ABS affichée dans la liste déroulante
-Ajout d'une fonction addDayInCalendar pour ajouter des jours automatiquement dans le calendrier
-Suppression du tableau des astreintes avec 1 seule personne dans Pbastreintes
-Ajout d'une page Pbastreintes2 pour y afficher les astreintes avec 1 seule personne
-Suppresion des actions lorsque l'utilisateur n'y a pas le droit.
-Suppression des attributs masqués dans les formulaires.

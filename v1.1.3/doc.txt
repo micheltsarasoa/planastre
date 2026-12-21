@@ -1,8 +1,0 @@
-Liste des modifications:
-1-Ajout d'une colonne saisi_par dans Absences
-2-Lorsque l'on crée une absence, les données de création sont conservé dans le formulaire et propose la date suivante.
-3-Ajout du bouton valider pour valider les absences.
-
-Fichier SQL:
-
-4-Rajouter la colonne SAISI_PAR (varchar 50 NULL).
