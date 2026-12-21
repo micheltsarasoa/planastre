@@ -1,0 +1,4 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/{{lien_suppression}}'
+order: 11000

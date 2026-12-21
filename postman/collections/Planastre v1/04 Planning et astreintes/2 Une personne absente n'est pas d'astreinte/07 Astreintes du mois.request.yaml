@@ -1,0 +1,34 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/astreintes.php?plage=mois&date={{mardi}}'
+order: 7000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Contenu de la case d'une TMA pour le mardi, sur la page Astreintes affichée au mois (comme AstreintesTest::caseDAstreinte) :
+      // la liste NOM-NIVEAU, « fermé », « TMA fermée » ou « personne de disponible ».
+      const page = pm.variables.get('page');
+      const mardi = pm.variables.get('mardi');
+      const caseDAstreinte = (tma) => {
+          const ligne = page.split(/<tr\b/i).find((l) => l.includes(`planning-nom">${tma}</th>`));
+          if (!ligne) {
+              return '(TMA absente de la page)';
+          }
+          const cellules = [];
+          const cellule = /<td([^>]*)>/g;
+          let trouve;
+          while ((trouve = cellule.exec(ligne)) !== null) {
+              cellules.push(trouve[1]);
+          }
+          const attributs = cellules[Number(mardi.slice(8, 10)) - 1] || ''; // une case par jour, depuis le 1er du mois
+          if (attributs.includes('planning-we-td')) return 'fermé';
+          if (attributs.includes(': fermé"')) return 'TMA fermée';
+          if (attributs.includes('#FC4120')) return 'personne de disponible';
+          const liste = attributs.match(/ : ([^"]*)"/);
+          return liste ? liste[1] : '(case introuvable)';
+      };
+      pm.test('Le mardi, ALPHA propose DUPONT-2 et BETA propose DUPONT-1/DURAND-2', () => {
+          pm.expect({ ALPHA: caseDAstreinte('ALPHA'), BETA: caseDAstreinte('BETA') }, 'ÉCHEC : les astreintes du mardi ne sont pas celles attendues.')
+              .to.eql({ ALPHA: 'DUPONT-2', BETA: 'DUPONT-1/DURAND-2' });
+      });

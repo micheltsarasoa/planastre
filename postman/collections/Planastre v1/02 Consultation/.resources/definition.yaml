@@ -1,0 +1,5 @@
+$kind: collection
+name: '02 Consultation'
+description: |-
+  Chaque page s'ouvre et affiche son contenu, avec le compte de l'environnement ({{login}}). Lecture seule.
+order: 2000

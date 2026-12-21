@@ -17,7 +17,7 @@ cd /home/planastreadmin/projects/planastre_legacy
 phpunit
 ```
 
-Le lancement dure quelques secondes. Chaque test réussi affiche un point, chaque échec un `F`, puis le détail des échecs. Aujourd'hui, la dernière ligne indique `Tests: 130, ... Failures: 36` : ces 36 échecs sont les failles connues décrites plus haut.
+Le lancement dure quelques secondes. Chaque test réussi affiche un point, chaque échec un `F`, puis le détail des échecs. Aujourd'hui, la dernière ligne indique `Tests: 146, ... Failures: 36` : ces 36 échecs sont les failles connues décrites plus haut.
 
 | Commande | Effet |
 |---|---|
@@ -59,6 +59,8 @@ pgrep -af planastre-tests
 
 Si une ligne s'affiche, arrêter ce programme avec `kill <numéro>`, en reprenant le numéro affiché en début de ligne. Supprimer ensuite le dossier `/tmp/planastre-tests-…` indiqué dans cette ligne.
 
+Les parcours principaux existent aussi sous forme de collection Postman, lancée sur ce même serveur de test : voir [postman/README.md](../postman/README.md).
+
 ## Les vraies données ne risquent rien
 
 Chaque lancement crée une base MariaDB et un serveur web temporaires, puis les efface. Les données sont inventées et remises à zéro avant chaque test. Au démarrage, les tests vérifient quelle base l'application utilise vraiment, et s'arrêtent si ce n'est pas la base temporaire.
@@ -73,6 +75,7 @@ L'application lit son mot de passe de base dans `/etc/planastre/db-password`. Ce
 | `pages/` | Les tests, un fichier par sujet |
 | `donnees/` | Structure des tables et données inventées |
 | `outils/` | Démarrage de la base et du site, navigateur simulé, gestes courants |
+| `postman-serveur.php` | Démarre le même serveur de test pour la collection Postman (voir [postman/README.md](../postman/README.md)) |
 
 ## Ajouter un test
 

@@ -1,0 +1,22 @@
+name: Planastre - Site de test
+values:
+  - key: base_url
+    value: 'https://planastre-dev.groupe-spc.local'
+    enabled: true
+    type: default
+    description: Site de test (Apache, vraie base de test).
+  - key: ecritures_autorisees
+    value: 'non'
+    enabled: true
+    type: default
+    description: Les dossiers 03 et 04 modifient les données. Ils sont refusés sur ce site, ne pas changer cette valeur.
+  - key: login
+    value: ''
+    enabled: true
+    type: default
+    description: Identifiant d'un compte du site de test. A saisir sur son poste, ne pas commiter.
+  - key: mot_de_passe
+    value: ''
+    enabled: true
+    type: secret
+    description: Mot de passe de ce compte. A saisir sur son poste, ne jamais commiter.

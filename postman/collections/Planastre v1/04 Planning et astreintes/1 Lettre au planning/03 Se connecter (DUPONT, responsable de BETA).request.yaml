@@ -1,0 +1,13 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/index.php'
+order: 3000
+body:
+  type: urlencoded
+  content:
+    - key: 'type'
+      value: 'identification'
+    - key: 'LOGIN'
+      value: 'DUPONT'
+    - key: 'MDP'
+      value: '{{mdp_dupont}}'

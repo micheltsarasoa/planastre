@@ -1,0 +1,11 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/index.php'
+order: 3000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Personne n\'est connecté après un mauvais mot de passe', () => {
+          pm.expect(pm.variables.get('page'), 'FAILLE DE DROITS : un mauvais mot de passe a ouvert une session.').to.not.include('Déconnexion (');
+      });

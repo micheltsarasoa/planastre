@@ -1,0 +1,5 @@
+$kind: collection
+name: '3 TMA sans personne (Pbastreintes)'
+description: |-
+  MARTIN et DUPONT sont absents le lundi : la TMA ALPHA n'a plus personne, le matin et l'après-midi.
+order: 3000

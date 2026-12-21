@@ -1,0 +1,5 @@
+$kind: collection
+name: '4 Le jour validé est gardé'
+description: |-
+  MARTIN (utilisateur) a un mardi validé et un jeudi non validé, pose la semaine et choisit « Écraser » : le mardi validé est gardé tel quel, le jeudi est remplacé.
+order: 4000

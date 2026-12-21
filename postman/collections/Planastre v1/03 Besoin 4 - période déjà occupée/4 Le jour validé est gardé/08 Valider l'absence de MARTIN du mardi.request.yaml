@@ -1,0 +1,4 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/absence.php?valider&NOM=MARTIN&DATE_ABS={{mardi}}'
+order: 8000

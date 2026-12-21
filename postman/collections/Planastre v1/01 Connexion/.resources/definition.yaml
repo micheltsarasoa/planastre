@@ -1,0 +1,5 @@
+$kind: collection
+name: '01 Connexion'
+description: |-
+  Connexion et déconnexion avec le compte de l'environnement ({{login}}). Lecture seule.
+order: 1000

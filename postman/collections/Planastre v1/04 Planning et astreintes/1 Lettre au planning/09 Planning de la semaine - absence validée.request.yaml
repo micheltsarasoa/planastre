@@ -1,0 +1,27 @@
+$kind: http-request
+name: '09 Planning de la semaine : absence validée'
+method: GET
+url: '{{base_url}}/index.php?plage=semaine&date={{lundi}}'
+order: 9000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Cases de DUPONT sur le planning de la semaine : 0 = lundi matin, 1 = lundi après-midi, 2 = mardi matin...
+      // Contenu : la lettre de l'absence, « fermé » pour une case grise, '' pour une case libre (comme PlanningTest::casesDe).
+      const ligne = pm.variables.get('page').split(/<tr\b/i).find((l) => /planning-nom"[^>]*>DUPONT<\/th>/.test(l)) || '';
+      const cases = [];
+      const cellule = /<td([^>]*)>([\s\S]*?)<\/td>/g;
+      let trouve;
+      while ((trouve = cellule.exec(ligne)) !== null) {
+          const bouton = trouve[2].match(/<input[^>]*value="([^"]*)"/);
+          const texte = trouve[1].includes('planning-we-td') ? 'fermé' : (bouton ? bouton[1] : trouve[2].replace(/<[^>]*>/g, '')).trim();
+          const largeur = Number((trouve[1].match(/colspan=(\d+)/) || [null, 1])[1]);
+          for (let i = 0; i < largeur; i++) {
+              cases.push(texte);
+          }
+      }
+      const mardi = `« ${cases[2]} » le matin, « ${cases[3]} » l'après-midi`;
+      pm.test('Le mardi de DUPONT affiche « C » le matin et l\'après-midi', () => {
+          pm.expect(mardi, 'ÉCHEC : le planning n\'affiche pas la bonne lettre pour une absence « Congés » validée.').to.equal('« C » le matin, « C » l\'après-midi');
+      });

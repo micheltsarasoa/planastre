@@ -15,7 +15,8 @@ final class ServeurDeTest
     private static PDO $base;
     private static array $processus = [];
 
-    public static function demarrer(): void
+    /** $port : 0 pour un port libre au hasard (PHPUnit), ou un port fixe (serveur lancé pour Postman). */
+    public static function demarrer(int $port = 0): void
     {
         self::verifierConnexionDeLApplication();
 
@@ -25,7 +26,7 @@ final class ServeurDeTest
         register_shutdown_function([self::class, 'arreter']);
 
         self::demarrerBase();
-        self::demarrerSite();
+        self::demarrerSite($port);
         self::verifierBaseUtilisee();
     }
 
@@ -101,9 +102,12 @@ final class ServeurDeTest
         while ($requete->nextRowset());
     }
 
-    private static function demarrerSite(): void
+    private static function demarrerSite(int $port): void
     {
-        $libre = stream_socket_server('tcp://127.0.0.1:0');
+        $libre = @stream_socket_server("tcp://127.0.0.1:$port");
+        if ($libre === false) {
+            throw new RuntimeException("Le port $port est déjà utilisé : arrêter l'autre serveur ou choisir un autre port.");
+        }
         self::$adresse = stream_socket_get_name($libre, false);
         fclose($libre);
 

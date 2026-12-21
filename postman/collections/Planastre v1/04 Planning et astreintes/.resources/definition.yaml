@@ -1,0 +1,19 @@
+$kind: collection
+name: '04 Planning et astreintes'
+description: |-
+  Une absence saisie se voit au planning, retire la personne des astreintes et peut laisser une TMA sans personne.
+  Chaque scénario repart des données de départ. Serveur local uniquement : ce dossier modifie les données.
+  Données de départ : TMA ALPHA = MARTIN (niveau 1), DUPONT (niveau 2) ; TMA BETA = DUPONT (niveau 1), DURAND (niveau 2).
+order: 4000
+scripts:
+  - type: http:beforeRequest
+    language: text/javascript
+    code: |-
+      // Garde-fou : ce dossier crée, modifie et supprime des absences, et remet les données de départ.
+      // Il ne tourne que sur le serveur de test local (environnement « Planastre - Local »).
+      if (pm.environment.get('ecritures_autorisees') !== 'oui') {
+          pm.test('Dossier réservé au serveur de test local', () => {
+              throw new Error("REFUSÉ : ce dossier modifie les données. Il ne se lance qu'avec l'environnement « Planastre - Local ».");
+          });
+          pm.execution.skipRequest();
+      }

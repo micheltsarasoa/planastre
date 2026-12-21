@@ -1,0 +1,13 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/index.php'
+order: 9000
+body:
+  type: urlencoded
+  content:
+    - key: 'type'
+      value: 'identification'
+    - key: 'LOGIN'
+      value: 'CHEF'
+    - key: 'MDP'
+      value: '{{mdp_chef}}'

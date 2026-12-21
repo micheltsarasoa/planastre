@@ -1,0 +1,19 @@
+$kind: collection
+name: '03 Besoin 4 - période déjà occupée'
+description: |-
+  Saisir une absence sur une période qui contient des jours déjà pris (v1.56).
+  Chaque scénario repart des données de départ. Serveur local uniquement : ce dossier modifie les données.
+  Comptes : MARTIN (utilisateur), DUPONT (utilisateur, responsable de la TMA BETA), CHEF (administrateur).
+order: 3000
+scripts:
+  - type: http:beforeRequest
+    language: text/javascript
+    code: |-
+      // Garde-fou : ce dossier crée, modifie et supprime des absences, et remet les données de départ.
+      // Il ne tourne que sur le serveur de test local (environnement « Planastre - Local »).
+      if (pm.environment.get('ecritures_autorisees') !== 'oui') {
+          pm.test('Dossier réservé au serveur de test local', () => {
+              throw new Error("REFUSÉ : ce dossier modifie les données. Il ne se lance qu'avec l'environnement « Planastre - Local ».");
+          });
+          pm.execution.skipRequest();
+      }

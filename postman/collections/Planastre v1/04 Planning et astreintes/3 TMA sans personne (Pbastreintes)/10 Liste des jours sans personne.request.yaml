@@ -1,0 +1,14 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/Pbastreintes.php'
+order: 10000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('ALPHA est signalée le lundi matin et le lundi après-midi, et rien d\'autre', () => {
+          const lundi = pm.variables.get('lundi');
+          const constate = JSON.parse(pm.variables.get('lignes')).map((l) => `${l.JOUR} ${l.DemiJour} ${l.TMA}`);
+          pm.expect(constate, "ÉCHEC : la liste des demi-journées sans personne disponible n'est pas celle attendue.")
+              .to.eql([`${lundi} AM ALPHA`, `${lundi} PM ALPHA`]);
+      });
