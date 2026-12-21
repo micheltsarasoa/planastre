@@ -35,7 +35,7 @@ Chaque point que personne n'a encore confirmé est marqué **À confirmer** dans
 **Ce que vous aurez à décider.**
 
 - Le **go / no-go** avant la répétition générale, puis avant la bascule ([voir la liste](#conditions-pour-décider--go--ou--no-go-)).
-- La **date** de la bascule. Suggestion : la semaine du 4 janvier 2027. **À confirmer**. Cette date est serrée, car il reste du travail (tests automatiques commencés mais incomplets, droits d'accès à corriger) et la période est celle des congés.
+- La **date** de la bascule. Suggestion : la semaine du 4 janvier 2027. **À confirmer**. Cette date est serrée, car il reste du travail (tests automatiques commencés mais incomplets, nettoyage du code et documentation) et la période est celle des congés.
 - Le **retour arrière** si un critère de la [section 5](#5-revenir-en-arrière) est atteint.
 
 **Ce qui est normal et ne doit pas être signalé comme une panne.**
@@ -46,6 +46,7 @@ Chaque point que personne n'a encore confirmé est marqué **À confirmer** dans
 | Le formulaire manuel de la page « Calendrier » refuse toutes les dates. | Connu depuis la v1.53 : le calendrier couvre déjà 24 mois, et ce formulaire n'accepte que des dates au-delà. Le calendrier se prolonge tout seul. |
 | La table `calendrier` gagne des lignes après la première connexion réussie. | La v1.53 ajoute les jours manquants jusqu'à aujourd'hui + 24 mois. **Compter les lignes avant toute connexion** ([étape 3.1](#31-comparer-le-nombre-de-lignes-de-chaque-table)). |
 | La liste de la page « Pbastreintes » est plus courte sur le nouveau site. | Depuis la v1.54, les week-ends, jours fériés et jours de fermeture de la TMA n'y figurent plus. |
+| `phpunit` termine avec 36 échecs (`Failures: 36`). | Failles de droits connues de la v1, acceptées le 21/12/2026 (condition 7). |
 | Une TMA à laquelle personne n'est affecté apparaît chaque jour ouvré dans « Pbastreintes ». | Comportement voulu et décrit dans le [journal des versions](CHANGELOG.md) (v1.54). |
 
 ## Mots utilisés dans ce document
@@ -75,15 +76,15 @@ Ces conditions ont été posées par le commanditaire : **aucun déploiement en 
 
 | # | Condition | État au 18/12/2026 | Qui valide |
 |---|---|---|---|
-| 1 | Tout le code est couvert par des tests écrits en TDD (test d'abord, code ensuite). | **Non remplie** : tests commencés le 18/12/2026 (connexion et droits d'accès), le reste est à faire. | Développeur, puis chef de projet |
+| 1 | Tout le code est couvert par des tests écrits en TDD (test d'abord, code ensuite). | **Non remplie** : 130 tests au 21/12/2026 (connexion, droits d'accès, saisie d'absence, planning, astreintes), couverture de 61 % des fichiers ouverts. Restent les écrans d'administration, le calcul des jours fériés et le JavaScript. | Développeur, puis chef de projet |
 | 2 | Le code est propre et commenté (code inutilisé retiré, commentaires complétés). | **Non remplie** : travaux à faire. | Développeur, puis chef de projet |
 | 3 | La documentation est faite et claire pour un programmeur et pour un non-programmeur (guide du programmeur, guide utilisateur à jour, ce document). | **Non remplie** : ce document est une première version, avec des points à confirmer. | Chef de projet |
 | 4 | La répétition générale ([section 6](#6-répétition-générale)) a été faite avec un export récent, et ses écarts sont résolus. | **Non remplie** | Administrateur, chef de projet |
 | 5 | Les points « **À confirmer** » de la [section 7](#7-points-à-confirmer) sont tranchés. | **Non remplie** | Chef de projet |
 | 6 | La date de bascule est fixée, avant le 12/01/2027, et les utilisateurs sont prévenus. | **Non remplie** | Chef de projet |
-| 7 | Le serveur refuse les actions interdites : les tests de `tests/pages/DroitsTest.php` réussissent tous. | **Non remplie** : le 18/12/2026, ces tests ont montré que des actions réservées (créer un compte, changer un mot de passe, valider une absence) sont acceptées même sans connexion. Décision du 21/12/2026 : ces failles ne seront pas corrigées dans cette version, une v2 est prévue. **À confirmer** : la mise en production de la v1 reste-t-elle possible avec ces failles ? | Chef de projet |
+| 7 | Le serveur refuse les actions interdites : les tests de `tests/pages/DroitsTest.php` réussissent tous. | **Levée le 21/12/2026** : le 18/12/2026, ces tests ont montré que des actions réservées (créer un compte, changer un mot de passe, valider une absence) sont acceptées même sans connexion. Décision du 21/12/2026 : ces failles ne seront pas corrigées dans cette version, une v2 est prévue, et **la v1 peut aller en production avec ces failles connues**. Les 36 échecs de `phpunit` sont donc attendus ; un autre échec, ou un nombre différent, bloque la mise en production. | Chef de projet |
 
-Le commit à livrer doit aussi être **figé** : on note son numéro et on ne déploie que lui. À ce jour, le commit de référence est `405fbcf` (v1.54). Il changera si des tests ou du nettoyage de code sont ajoutés.
+Le commit à livrer doit aussi être **figé** : on note son numéro et on ne déploie que lui. À ce jour, le commit de référence est `405fbcf` (v1.54). Le commit suivant, `0d8b8b0`, n'ajoute que les tests et la documentation : le code de l'application est le même. La référence changera si du nettoyage de code est ajouté.
 
 ## Qui fait quoi
 

@@ -17,13 +17,13 @@ cd /home/planastreadmin/projects/planastre_legacy
 phpunit
 ```
 
-Le lancement dure quelques secondes. Chaque test réussi affiche un point, chaque échec un `F`, puis le détail des échecs. Aujourd'hui, la dernière ligne indique `Tests: 83, ... Failures: 36` : ces 36 échecs sont les failles connues décrites plus haut.
+Le lancement dure quelques secondes. Chaque test réussi affiche un point, chaque échec un `F`, puis le détail des échecs. Aujourd'hui, la dernière ligne indique `Tests: 130, ... Failures: 36` : ces 36 échecs sont les failles connues décrites plus haut.
 
 | Commande | Effet |
 |---|---|
 | `phpunit` | Lance tous les tests |
 | `phpunit --testdox` | Affiche chaque test sous forme de phrase, avec ✔ ou ✘ |
-| `phpunit --filter Connexion` | Lance seulement les tests de connexion (`--filter Droits` pour les droits d'accès) |
+| `phpunit --filter Connexion` | Lance seulement les tests de connexion. Autres sujets : `Droits`, `Absence`, `Planning`, `Astreintes` |
 | `phpunit --filter "Une action permise"` | Lance seulement les actions qui doivent être permises |
 | `php tests/couverture.php` | Lance tous les tests et affiche, fichier par fichier, les lignes du code qu'ils ont exécutées |
 
@@ -47,7 +47,7 @@ Le lancement dure quelques secondes. Chaque test réussi affiche un point, chaqu
 - **Attendu** et **Constaté** : ce qui aurait dû se passer, et ce qui s'est passé.
 - **Vérifié dans** : le fichier et la ligne du test. La ligne suivante, `CasDeTest.php:44`, est l'outil commun qui affiche le message ; elle peut être ignorée.
 
-Les comptes de test : CHEF (administrateur), MARTIN (utilisateur), DUPONT (utilisateur, responsable de la TMA BETA), VISITE (visiteur avec compte).
+Les comptes de test : CHEF (administrateur), MARTIN (utilisateur), DUPONT (utilisateur, responsable de la TMA BETA), DURAND (utilisateur), VISITE (visiteur avec compte). Le détail des données de départ est dans [CATALOGUE.md](CATALOGUE.md).
 
 ### Après une interruption
 

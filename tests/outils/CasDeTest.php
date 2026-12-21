@@ -10,6 +10,7 @@ abstract class CasDeTest extends TestCase
         'MARTIN' => 'mdp-martin',   // rôle UTILISATEUR
         'DUPONT' => 'mdp-dupont',   // rôle UTILISATEUR
         'VISITE' => 'mdp-visite',   // rôle VISITEUR
+        'DURAND' => 'mdp-durand',   // rôle UTILISATEUR
     ];
 
     /** Comment chaque compte est nommé dans les titres et les messages des tests, avec son rôle. */
@@ -19,12 +20,23 @@ abstract class CasDeTest extends TestCase
         'MARTIN' => 'MARTIN (utilisateur)',
         'DUPONT' => 'DUPONT (utilisateur, responsable de la TMA BETA)',
         'VISITE' => 'VISITE (visiteur avec compte)',
+        'DURAND' => 'DURAND (utilisateur)',
     ];
 
     /** Nom du compte suivi de son rôle, par exemple "MARTIN (utilisateur)" ; chaîne vide : "un visiteur non connecté". */
     protected static function qui(string $nom): string
     {
         return self::PRESENTATIONS[$nom];
+    }
+
+    /**
+     * Date (AAAA-MM-JJ) d'un jour de la semaine de référence du jeu de données :
+     * 'lundi' à 'dimanche'. Le lundi est entre J+15 et J+21. Mercredi : jour férié. Jeudi : ALPHA fermée.
+     */
+    protected static function jourDeReference(string $jour): string
+    {
+        $decalage = array_search($jour, ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'], true);
+        return date('Y-m-d', strtotime('today +' . (22 - (int) date('N') + $decalage) . ' days'));
     }
 
     protected function setUp(): void
@@ -112,5 +124,58 @@ abstract class CasDeTest extends TestCase
             }
         }
         return null;
+    }
+
+    /**
+     * Pose une absence avec le formulaire de la page Absences, comme le ferait la personne connectée.
+     * $jours : jours de la semaine cochés (lun, mar, mer, jeu, ven). Renvoie la page affichée après l'envoi.
+     */
+    protected function poserAbsence(Navigateur $navigateur, string $nom, string $debut, string $fin, string $type = 'Congés',
+        bool $matin = true, bool $apresMidi = true, array $jours = ['lun', 'mar', 'mer', 'jeu', 'ven'], string $commentaire = ''): string
+    {
+        return $navigateur->envoyer('absence.php', [
+            'type' => 'creation', 'NOM' => $nom, 'TYPE_ABS' => $type, 'VALID_ABS' => '0', 'SAISI_PAR' => $nom,
+            'MATIN' => $matin ? '1' : '0', 'APRES_MIDI' => $apresMidi ? '1' : '0', 'COMMENTAIRE' => $commentaire,
+        ] + array_fill_keys($jours, 'on') + $this->champDate('dateDebut', strtotime($debut)) + $this->champDate('dateFin', strtotime($fin)));
+    }
+
+    /** Les trois listes jour, mois, année d'un champ date, et son champ caché vide. */
+    protected function champDate(string $champ, int $date): array
+    {
+        return [$champ => '', "{$champ}_jour" => date('d', $date), "{$champ}_mois" => date('m', $date), "{$champ}_annee" => date('Y', $date)];
+    }
+
+    /**
+     * Lignes d'une liste (pages Absences, Pbastreintes...), chacune sous la forme colonne => valeur brute.
+     * Les valeurs sont lues dans les liens de filtre rapide de chaque cellule : les dates y sont au format AAAA-MM-JJ.
+     * La liste est affichée deux fois dans la page (entête fixe) : les doublons sont retirés.
+     */
+    protected function lignesDeListe(string $html): array
+    {
+        $lignes = [];
+        foreach (preg_split('/<tr\b/i', $html) as $ligne) {
+            preg_match_all('/filtrerapide&(?:amp;)?([A-Za-z_]+)=([^\'"]*)/', $ligne, $trouve, PREG_SET_ORDER);
+            $valeurs = [];
+            foreach ($trouve as [, $colonne, $valeur]) {
+                $valeurs[$colonne] = html_entity_decode($valeur);
+            }
+            if ($valeurs) {
+                $lignes[serialize($valeurs)] = $valeurs;
+            }
+        }
+        return array_values($lignes);
+    }
+
+    /** Dates (AAAA-MM-JJ) des absences de cette personne, vues par l'administrateur, triées. */
+    protected function datesDAbsence(string $nom): array
+    {
+        $dates = [];
+        foreach ($this->lignesDeListe($this->navigateurDe('CHEF')->ouvrir('absence.php')) as $ligne) {
+            if ($ligne['NOM'] === $nom) {
+                $dates[] = $ligne['DATE_ABS'];
+            }
+        }
+        sort($dates);
+        return $dates;
     }
 }

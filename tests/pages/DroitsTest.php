@@ -248,10 +248,4 @@ final class DroitsTest extends CasDeTest
         $valeur = "'$nom','$tma','" . date('Y-m-d') . "','$demiJour'";
         return (bool) preg_match('/name="desattrib\[\]" value="' . preg_quote($valeur, '/') . '"/', $chef->ouvrir('attributions.php?plage=semaine'));
     }
-
-    /** Les trois listes jour, mois, année d'un champ date, et son champ caché vide. */
-    private function champDate(string $champ, int $date): array
-    {
-        return [$champ => '', "{$champ}_jour" => date('d', $date), "{$champ}_mois" => date('m', $date), "{$champ}_annee" => date('Y', $date)];
-    }
 }

@@ -26,10 +26,12 @@ INSERT INTO pages (PAGE, URL, IMAGE, ORDRE, SUPPRIMER, AJOUTER, MODIFIER, FILTRE
 
 INSERT INTO users (NOM, ROLE, MDP) VALUES
 ('CHEF', 'ADMIN', MD5('mdp-chef')), ('MARTIN', 'UTILISATEUR', MD5('mdp-martin')),
-('DUPONT', 'UTILISATEUR', MD5('mdp-dupont')), ('VISITE', 'VISITEUR', MD5('mdp-visite'));
+('DUPONT', 'UTILISATEUR', MD5('mdp-dupont')), ('VISITE', 'VISITEUR', MD5('mdp-visite')),
+('DURAND', 'UTILISATEUR', MD5('mdp-durand'));
 
 INSERT INTO tma (TMA, LOGICIEL, VERSION) VALUES ('ALPHA', 'Logiciel A', '1'), ('BETA', 'Logiciel B', '2');
-INSERT INTO affectations (NOM, TMA, NIVEAU) VALUES ('MARTIN', 'ALPHA', 1), ('DUPONT', 'ALPHA', 2), ('DUPONT', 'BETA', 1);
+INSERT INTO affectations (NOM, TMA, NIVEAU) VALUES ('MARTIN', 'ALPHA', 1), ('DUPONT', 'ALPHA', 2), ('DUPONT', 'BETA', 1),
+('DURAND', 'BETA', 2); -- DURAND n'est pas dans l'équipe de MARTIN (ALPHA)
 INSERT INTO responsables (NOM, TMA) VALUES ('CHEF', 'ALPHA'), ('DUPONT', 'BETA');
 
 -- Calendrier complet sur 24 mois : la connexion n'a rien à prolonger
@@ -44,3 +46,10 @@ INSERT INTO absences (NOM, DATE_ABS, TYPE_ABS, VALID_ABS, SAISI_PAR, MATIN, APRE
 -- Une attribution aujourd'hui sur chaque TMA
 INSERT INTO attributions (NOM, TMA, JOUR, DEMIJOUR, COMMENTAIRE) VALUES
 ('MARTIN', 'ALPHA', CURDATE(), 'AM', 'note-alpha'), ('DUPONT', 'BETA', CURDATE(), 'AM', 'note-beta');
+
+-- Semaine de référence des tests d'absences, de planning et d'astreintes : du lundi situé entre J+15 et J+21
+-- au dimanche suivant. CasDeTest::jourDeReference() calcule les mêmes dates : garder les deux identiques.
+SET @lundi = CURDATE() + INTERVAL (21 - WEEKDAY(CURDATE())) DAY;
+-- Mercredi : jour férié (fictif). Jeudi : la TMA ALPHA est fermée.
+UPDATE calendrier SET FERIE = 1 WHERE JOUR = @lundi + INTERVAL 2 DAY;
+INSERT INTO fermetures (TMA, DATE_FERM) VALUES ('ALPHA', @lundi + INTERVAL 3 DAY);
