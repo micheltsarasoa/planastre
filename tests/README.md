@@ -2,7 +2,7 @@
 
 Ces tests ouvrent les pages de l'application comme le ferait un navigateur, et vérifient ce qui s'affiche et ce qui est enregistré.
 
-La liste des comportements vérifiés, et leur état sur la v1.56, est dans [CATALOGUE.md](CATALOGUE.md). Elle sert aussi de cahier de recette pour la v2.
+La liste des comportements vérifiés, et leur état sur la v1.57, est dans [CATALOGUE.md](CATALOGUE.md). Elle sert aussi de cahier de recette pour la v2.
 
 À ce jour, 36 tests échouent : ce sont des failles connues de la v1, volontairement non corrigées (décision du 21/12/2026, une v2 est prévue sur une autre technologie). Dans un pipeline, ne lancer ces tests que si l'on attend leur réussite.
 
@@ -17,13 +17,13 @@ cd /home/planastreadmin/projects/planastre_legacy
 phpunit
 ```
 
-Le lancement dure quelques secondes. Chaque test réussi affiche un point, chaque échec un `F`, puis le détail des échecs. Aujourd'hui, la dernière ligne indique `Tests: 146, ... Failures: 36` : ces 36 échecs sont les failles connues décrites plus haut.
+Le lancement dure quelques secondes. Chaque test réussi affiche un point, chaque échec un `F`, puis le détail des échecs. Aujourd'hui, la dernière ligne indique `Tests: 156, ... Failures: 36` : ces 36 échecs sont les failles connues décrites plus haut.
 
 | Commande | Effet |
 |---|---|
 | `phpunit` | Lance tous les tests |
 | `phpunit --testdox` | Affiche chaque test sous forme de phrase, avec ✔ ou ✘ |
-| `phpunit --filter Connexion` | Lance seulement les tests de connexion. Autres sujets : `Droits`, `Absence`, `Planning`, `Astreintes` |
+| `phpunit --filter Connexion` | Lance seulement les tests de connexion. Autres sujets : `Droits`, `Absence`, `Planning`, `Astreintes`, `Interface` |
 | `phpunit --filter "Une action permise"` | Lance seulement les actions qui doivent être permises |
 | `php tests/couverture.php` | Lance tous les tests et affiche, fichier par fichier, les lignes du code qu'ils ont exécutées |
 

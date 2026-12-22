@@ -1,13 +1,13 @@
 $kind: http-request
 name: '09 Planning de la semaine : absence validée'
 method: GET
-url: '{{base_url}}/index.php?plage=semaine&date={{lundi}}'
+url: '{{base_url}}/index.php?plage=3mois&date={{lundi}}'
 order: 9000
 scripts:
   - type: afterResponse
     language: text/javascript
     code: |-
-      // Cases de DUPONT sur le planning de la semaine : 0 = lundi matin, 1 = lundi après-midi, 2 = mardi matin...
+      // Cases de DUPONT sur le planning de la semaine : 0 = le 1er du mois le matin, 1 = le 1er l'après-midi...
       // Contenu : la lettre de l'absence, « fermé » pour une case grise, '' pour une case libre (comme PlanningTest::casesDe).
       const ligne = pm.variables.get('page').split(/<tr\b/i).find((l) => /planning-nom"[^>]*>DUPONT<\/th>/.test(l)) || '';
       const cases = [];
@@ -21,7 +21,9 @@ scripts:
               cases.push(texte);
           }
       }
-      const mardi = `« ${cases[2]} » le matin, « ${cases[3]} » l'après-midi`;
+      // Le planning commence au 1er du mois : case du mardi = après les jours précédents, 2 cases par jour
+      const debut = 2 * Number(pm.variables.get('lundi').slice(8)); // mardi matin
+      const mardi = `« ${cases[debut]} » le matin, « ${cases[debut + 1]} » l'après-midi`;
       pm.test('Le mardi de DUPONT affiche « C » le matin et l\'après-midi', () => {
           pm.expect(mardi, 'ÉCHEC : le planning n\'affiche pas la bonne lettre pour une absence « Congés » validée.').to.equal('« C » le matin, « C » l\'après-midi');
       });

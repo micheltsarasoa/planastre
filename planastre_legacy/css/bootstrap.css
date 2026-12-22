@@ -1528,10 +1528,7 @@ table {
   max-width: 45px;
   overflow-wrap: anywhere;
 }
-/* Semaine et mois : la largeur disponible va aux jours ouvres, pas aux week-ends */
-.planning-semaine thead th:not([colspan]) {
-  min-width: calc((100vw - 230px) / 10);
-}
+/* Mois : la largeur disponible va aux jours ouvres, pas aux week-ends */
 .planning-mois thead th:not([colspan]) {
   min-width: calc((100vw - 410px) / 46);
 }
@@ -1545,7 +1542,7 @@ table {
   padding-top: 3px;
 }
 /* Attributions : demi-journees de meme largeur, sauf jours fermes */
-.planning-attributions.planning-2mois thead th:not([colspan]) {
+.planning-attributions.planning-3mois thead th:not([colspan]) {
   box-sizing: border-box;
   min-width: 32px;
 }
@@ -4537,9 +4534,6 @@ a.thumbnail:hover {
   box-sizing: border-box;
   min-width: 34px;
 }
-.planning-accueil.planning-semaine thead tr + tr th:not([colspan]) {
-  min-width: max(34px, calc((100vw - 230px) / 10));
-}
 .planning-accueil.planning-mois thead tr + tr th:not([colspan]) {
   min-width: max(34px, calc((100vw - 410px) / 46));
 }
@@ -4547,4 +4541,27 @@ a.thumbnail:hover {
   box-sizing: border-box;
   width: 15px;
   min-width: 15px;
+}
+
+/* JMS 22/12/2026 : listes, barre de defilement et bordure visibles */
+.liste-scroll {
+  box-sizing: border-box;
+  max-height: calc(100vh - 110px);
+  border: 1px solid #333333;
+}
+.liste-scroll th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  box-shadow: 0 1px 0 #dddddd;
+}
+.liste-scroll, .planning-scroll {
+  scrollbar-color: #888888 #eeeeee;
+}
+/* liens cliquables sans href (Creer, Supprimer) */
+a[onclick] {
+  cursor: pointer;
+}
+.form-horizontal .controls .input-xlarge {
+  margin-right: 20px;
 }

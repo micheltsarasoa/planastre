@@ -126,7 +126,7 @@ Une case par demi-journée. Lecture sur la semaine de référence.
 | P6 | Utilisateur, « Planning Domaine » | Toutes les personnes affectées | OK |
 | P7 | Administrateur, par défaut | Toutes les personnes affectées | OK |
 | P8 | Administrateur affecté à aucune TMA, « Planning Equipe » | Lui seul | OK |
-| P9 | Choix de la période : semaine, mois, 2 mois (par défaut) | Titre (« 21 – 27 déc. 2026 », « 28 déc. 2026 – 3 janv. 2027 », « Févr. 2027 », « Déc. 2026 – janv. 2027 ») et flèches vers la période précédente et suivante | OK |
+| P9 | Choix de la période : mois, 3 mois (par défaut), 6 mois | Titre (« Févr. 2027 », « Déc. 2026 – févr. 2027 », « Févr. – juil. 2027 ») et flèches vers la période précédente et suivante | OK |
 
 ## 6. Astreintes (`AstreintesTest`)
 
@@ -150,6 +150,20 @@ Règles de la v1 à confirmer pour la v2 :
 - **Jours fériés dans une période d'absence** : ils sont enregistrés comme des jours d'absence (S2).
 - **Demi-journée et astreintes** : la page Astreintes retire la personne pour toute la journée (T3), alors que Pbastreintes compte par demi-journée (T9).
 - **Fermeture d'une TMA sur le planning des absences** : le code tente de griser ces jours, mais compare le nom de la TMA au nom de la personne, donc rien n'est grisé. Non testé.
+
+## Écrans, depuis la v1.57 (`InterfaceTest`)
+
+| N° | Cas | Attendu | v1.57 |
+|---|---|---|---|
+| E1 | Choix de la période sur l'accueil, les Attributions et les Astreintes | Mois, 3 mois (par défaut), 6 mois ; une ancienne adresse (semaine, 2 mois) affiche 3 mois | OK |
+| E2 | Valider ou supprimer une absence, y compris par période | Une confirmation est demandée | OK |
+| E3 | Formulaire de saisie d'une absence | « Créer » en bleu, bouton « Annuler » | OK |
+| E4 | Période sans aucun des jours cochés | Message qui le dit, avec un bouton de fermeture ; rien d'enregistré | OK |
+| E5 | Listes (Absences, Utilisateurs, TMA) | Un seul tableau, une seule ligne d'entêtes, zone de défilement | OK |
+| E6 | Suppression d'une TMA avec export | Le message et le lien « Télécharger l'historique » sont sur deux lignes | OK |
+| E7 | Page Pbastreintes | Pas de boutons Créer, Modifier ni Supprimer | OK |
+
+À vérifier à l'œil, les tests ne voient pas la mise en forme : alignement des colonnes, barre de défilement, curseur en forme de main sur « Créer » et « Supprimer », marge à droite des champs de texte, fenêtres de confirmation.
 
 ## Pas encore testé
 

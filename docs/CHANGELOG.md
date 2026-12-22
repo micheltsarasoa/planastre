@@ -1,4 +1,4 @@
-# Journal des versions de Planastre (v1.5 à v1.56)
+# Journal des versions de Planastre (v1.5 à v1.57)
 
 Ce document retrace les changements de l'application `planastre_legacy/`, de la plus récente à la plus ancienne version. Le numéro de version est affiché sur la page « A propos ».
 
@@ -6,7 +6,8 @@ Les numéros de besoin renvoient à [l'analyse des évolutions de décembre 2026
 
 | Version | Date | Contenu | Besoins | Commits |
 |---|---|---|---|---|
-| [v1.56](#v156--21122026) | 21/12/2026 | Saisir une absence sur une période déjà occupée ; supprimer sa propre absence validée | 4 | le commit qui ajoute cette ligne |
+| [v1.57](#v157--22122026) | 22/12/2026 | Périodes Mois / 3 mois / 6 mois ; page Absences, listes, TMA et Pbastreintes : corrections d'écran | – | le commit qui ajoute cette ligne |
+| [v1.56](#v156--21122026) | 21/12/2026 | Saisir une absence sur une période déjà occupée ; supprimer sa propre absence validée | 4 | `ce14837` |
 | [v1.55](#v155--21122026) | 21/12/2026 | Page d'accueil : connexion en haut à droite, jours à largeur fixe | – | `05ecf42` |
 | [v1.54](#v154--18122026) | 18/12/2026 | Correction de la page Pbastreintes | – | `405fbcf` |
 | [v1.53](#v153--18122026) | 18/12/2026 | Calendrier prolongé automatiquement | 6 | `947e667`, `3b0956b` |
@@ -14,9 +15,36 @@ Les numéros de besoin renvoient à [l'analyse des évolutions de décembre 2026
 | [v1.51](#v151--18122026) | 18/12/2026 | Nouveaux plannings, suppression d'une TMA | 1 et 2 | `dbb9c8f`, `141c276` |
 | [v1.5](#v15--08012021) | 08/01/2021 | Demi-journées, attributions, responsables de TMA | – | `f8d5258` (import) |
 
-Les versions v1.51 à v1.56 sont installées sur le site de test `planastre-dev.groupe-spc.local`. Elles ne changent pas la structure de la base de données.
+Les versions v1.51 à v1.57 sont installées sur le site de test `planastre-dev.groupe-spc.local`. Elles ne changent pas la structure de la base de données.
 
 Outils de test, sans changement de l'application : les parcours principaux sont aussi rejouables avec Postman, sur le serveur de test local ou, en lecture seule, sur le site de test. Voir [postman/README.md](../postman/README.md).
+
+## v1.57 – 22/12/2026
+
+Ces changements ne changent pas la structure de la base de données.
+
+### Modifié
+
+- **Choix de la période** (accueil, Attributions, Astreintes) : « Mois », « 3 mois » (par défaut) et « 6 mois » sur les trois pages. Les vues « Semaine » et « 2 mois » sont retirées ; une ancienne adresse qui les demande affiche 3 mois.
+- **Page Absences** :
+  - une confirmation est demandée avant « Valider », « Supprimer » et la suppression par période ;
+  - le formulaire de création a un bouton « Annuler », et « Créer » est en bleu.
+- **Listes** : la ligne d'entêtes reste fixe pendant le défilement et le tableau est entouré d'une bordure.
+- **Présentation** : curseur en forme de main sur « Créer » et « Supprimer » ; marge à droite des champs de texte des formulaires.
+
+### Corrigé
+
+- Listes : les données sont alignées sous leurs entêtes, et les entêtes ne recouvrent plus la barre de défilement.
+- Page Absences : le message « Aucun jour libre dans cette période » peut être fermé. Quand la période ne contient aucun des jours cochés, le message le dit.
+- Suppression d'une TMA : le lien « Télécharger l'historique » ne chevauche plus le message.
+- Page Pbastreintes : la colonne ACTIONS est retirée. La liste est calculée, ses boutons ne faisaient rien.
+
+### À savoir
+
+- La vue 6 mois de l'accueil et des Attributions est nouvelle ; son temps d'affichage avec tous les utilisateurs n'a pas été mesuré.
+- Le cas signalé où « Aucun jour libre » s'affiche alors que des jours ont été saisis n'a pas été reproduit.
+
+Fichiers : `objet.class.php`, `css/bootstrap.css`, `version.php`. Tests : `tests/pages/InterfaceTest.php` (nouveau), `tests/pages/AbsenceTest.php`, `tests/pages/DroitsTest.php`, `tests/pages/PlanningTest.php`, `tests/CATALOGUE.md`, deux requêtes Postman.
 
 ## v1.56 – 21/12/2026
 

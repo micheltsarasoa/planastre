@@ -483,10 +483,12 @@ final class AbsenceTest extends CasDeTest
     /** Vrai si le planning de la semaine de ce jour, vu par l'administrateur, montre une absence validée « C » pour cette personne. */
     private function absenceAuPlanning(string $nom, string $jour): bool
     {
-        foreach (preg_split('/<tr\b/i', $this->navigateurDe('CHEF')->ouvrir("index.php?plage=semaine&date=$jour")) as $ligne) {
+        foreach (preg_split('/<tr\b/i', $this->navigateurDe('CHEF')->ouvrir("index.php?plage=3mois&date=$jour")) as $ligne) {
             if (preg_match('#planning-nom"[^>]*>' . preg_quote($nom, '#') . '</th>#', $ligne)) {
                 preg_match_all('#<td[^>]*>(.*?)</td>#s', $ligne, $cellules);
-                return in_array('C', array_map(fn ($c) => trim(preg_match('#value="([^"]*)"#', $c, $b) ? $b[1] : strip_tags($c)), $cellules[1]), true);
+                // Le planning commence au 1er du mois, deux cases par jour : on ne lit que celles de ce jour
+                $duJour = array_slice($cellules[1], 2 * ((int) substr($jour, 8) - 1), 2);
+                return in_array('C', array_map(fn ($c) => trim(preg_match('#value="([^"]*)"#', $c, $b) ? $b[1] : strip_tags($c)), $duJour), true);
             }
         }
         return false;

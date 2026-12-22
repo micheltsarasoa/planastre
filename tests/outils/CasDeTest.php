@@ -148,7 +148,6 @@ abstract class CasDeTest extends TestCase
     /**
      * Lignes d'une liste (pages Absences, Pbastreintes...), chacune sous la forme colonne => valeur brute.
      * Les valeurs sont lues dans les liens de filtre rapide de chaque cellule : les dates y sont au format AAAA-MM-JJ.
-     * La liste est affichée deux fois dans la page (entête fixe) : les doublons sont retirés.
      */
     protected function lignesDeListe(string $html): array
     {
@@ -160,10 +159,10 @@ abstract class CasDeTest extends TestCase
                 $valeurs[$colonne] = html_entity_decode($valeur);
             }
             if ($valeurs) {
-                $lignes[serialize($valeurs)] = $valeurs;
+                $lignes[] = $valeurs;
             }
         }
-        return array_values($lignes);
+        return $lignes;
     }
 
     /** Dates (AAAA-MM-JJ) des absences de cette personne, vues par l'administrateur, triées. */

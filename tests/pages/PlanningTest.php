@@ -99,16 +99,15 @@ final class PlanningTest extends CasDeTest
 
     public static function periodes(): iterable
     {
-        yield 'une semaine, du lundi au dimanche' => ['plage=semaine&date=2026-12-23', '21 – 27 déc. 2026', '2026-12-14', '2026-12-28'];
-        yield 'une semaine à cheval sur deux années' => ['plage=semaine&date=2026-12-30', '28 déc. 2026 – 3 janv. 2027', '2026-12-21', '2027-01-04'];
         yield 'un mois' => ['plage=mois&date=2027-02-10', 'Févr. 2027', '2027-01-01', '2027-03-01'];
-        yield 'deux mois, par défaut' => ['date=2026-12-05', 'Déc. 2026 – janv. 2027', '2026-11-01', '2027-01-01'];
+        yield 'trois mois, par défaut' => ['date=2026-12-05', 'Déc. 2026 – févr. 2027', '2026-11-01', '2027-01-01'];
+        yield 'six mois' => ['plage=6mois&date=2027-02-10', 'Févr. – juil. 2027', '2027-01-01', '2027-03-01'];
     }
 
     /** Planning de la semaine de référence, vu par ce compte ('' : non connecté). $choix : SWITCHER ('1' équipe, '0' domaine). */
     private function planningDeLaSemaine(string $nom, string $choix = ''): string
     {
-        $parametres = 'plage=semaine&date=' . self::jourDeReference('lundi') . ($choix === '' ? '' : "&SWITCHER=$choix");
+        $parametres = 'plage=3mois&date=' . self::jourDeReference('lundi') . ($choix === '' ? '' : "&SWITCHER=$choix");
         return $this->navigateurDe($nom)->ouvrir("index.php?$parametres");
     }
 
@@ -137,12 +136,15 @@ final class PlanningTest extends CasDeTest
                 $largeur = preg_match('/colspan=(\d+)/', $attributs, $c) ? (int) $c[1] : 1;
                 for ($i = 0; $i < $largeur; $i++) {
                     $numero = count($cases);
-                    $jour = date('Y-m-d', strtotime(self::jourDeReference('lundi') . ' +' . intdiv($numero, 2) . ' days'));
+                    $jour = date('Y-m-d', strtotime(date('Y-m-01', strtotime(self::jourDeReference('lundi'))) . ' +' . intdiv($numero, 2) . ' days'));
                     $cases[$jour . ($numero % 2 ? ' PM' : ' AM')] = $texte;
                 }
             }
         }
-        return $cases;
+        // Le planning commence au 1er du mois : on ne garde que la semaine de référence
+        $debut = self::jourDeReference('lundi') . ' AM';
+        $fin = self::jourDeReference('dimanche') . ' PM';
+        return array_filter($cases, fn ($cle) => $cle >= $debut && $cle <= $fin, ARRAY_FILTER_USE_KEY);
     }
 
     private static function enTexte(array $cases): string

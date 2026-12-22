@@ -239,13 +239,13 @@ final class DroitsTest extends CasDeTest
             // Une case attribuée est proposée au retrait (desattrib), une case libre ne l'est pas
             'attribuer MARTIN à la TMA ALPHA' => $this->attribue($chef, 'MARTIN', 'ALPHA', 'PM'),
             'retirer DUPONT de la TMA BETA' => !$this->attribue($chef, 'DUPONT', 'BETA', 'AM'),
-            'commenter l\'attribution de DUPONT sur la TMA BETA' => str_contains($chef->ouvrir('attributions.php?plage=semaine'), 'commentaire-change'),
+            'commenter l\'attribution de DUPONT sur la TMA BETA' => str_contains($chef->ouvrir('attributions.php?plage=3mois'), 'commentaire-change'),
         };
     }
 
     private function attribue(Navigateur $chef, string $nom, string $tma, string $demiJour): bool
     {
         $valeur = "'$nom','$tma','" . date('Y-m-d') . "','$demiJour'";
-        return (bool) preg_match('/name="desattrib\[\]" value="' . preg_quote($valeur, '/') . '"/', $chef->ouvrir('attributions.php?plage=semaine'));
+        return (bool) preg_match('/name="desattrib\[\]" value="' . preg_quote($valeur, '/') . '"/', $chef->ouvrir('attributions.php?plage=3mois'));
     }
 }

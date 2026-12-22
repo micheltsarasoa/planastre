@@ -1019,7 +1019,15 @@ class objet
 		$form.="</br>";
 		//WSE fin modif
 		
-		$form .= "<div class='controls'><button class='btn btn-large' style='margin-top:10px' type='submit'>Créer</button></div>";
+		//JMS 22/12/2026 : sur les absences, « Créer » en bleu et bouton « Annuler »
+		$classe = "btn btn-large";
+		$annuler = "";
+		if ($this->nom=="absence")
+		{
+			$classe .= " btn-primary";
+			$annuler = " <button class='btn btn-large' style='margin-top:10px' type='button' onclick=\"this.form.reset(); window.document.getElementById('1').style.visibility='hidden';\">Annuler</button>";
+		}
+		$form .= "<div class='controls'><button class='".$classe."' style='margin-top:10px' type='submit'>Créer</button>".$annuler."</div>";
 		
 		$form .= "</form></div>";
 		return $form;
@@ -1775,15 +1783,17 @@ class objet
 	}
 
 	/*JMS 18/12/2026 : plage de dates des plannings (accueil et attributions).
-	Lit "plage" (une des clés de $plages) et "date" (AAAA-MM-JJ) dans l'URL. Toute valeur invalide est remplacée : les dates retournées
+	JMS 22/12/2026 : mêmes choix sur l'accueil, les attributions et les astreintes.
+	Lit "plage" (mois, 3mois ou 6mois) et "date" (AAAA-MM-JJ) dans l'URL. Toute valeur invalide est remplacée : les dates retournées
 	peuvent donc être placées dans les requêtes.
 	*/
-	function plage_planning($plages = array('semaine' => 'Semaine','mois' => 'Mois','2mois' => '2 mois'))
+	function plage_planning()
 	{
+		$plages = array('mois' => 'Mois','3mois' => '3 mois','6mois' => '6 mois');
 		$plage = isset($_GET['plage']) ? $_GET['plage'] : '';
 		if(!is_string($plage) || !isset($plages[$plage]))
 		{
-		$plage = '2mois';
+		$plage = '3mois';
 		}
 		$ajd = date('Y-m-d');
 		$date = $ajd;
@@ -1792,39 +1802,22 @@ class objet
 		$date = $_GET['date'];
 		}
 		$mois = array(1 => 'janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.');
-		if($plage == 'semaine')
-		{
-		$debut = new DateTime($date);
-		$debut->modify('-'.($debut->format('N') - 1).' days');
-		$fin = clone $debut;
-		$fin->modify('+6 days');
-		$pas = '7 days';
-		}
-		else
-		{
 		$debut = new DateTime(substr($date,0,8).'01');
 		$fin = clone $debut;
-		$nbMois = array('mois' => 1,'2mois' => 2,'6mois' => 6);
+		$nbMois = array('mois' => 1,'3mois' => 3,'6mois' => 6);
 		$fin->modify('+'.$nbMois[$plage].' months');
 		$fin->modify('-1 day');
-		$pas = '1 month';
-		}
 		$precedent = clone $debut;
-		$precedent->modify('-'.$pas);
+		$precedent->modify('-1 month');
 		$suivant = clone $debut;
-		$suivant->modify('+'.$pas);
+		$suivant->modify('+1 month');
 
-		//Titre : "14 – 20 déc. 2026", "Déc. 2026" ou "Oct. – nov. 2026"
+		//Titre : "Déc. 2026" ou "Oct. – déc. 2026"
 		$titreDebut = $mois[(int)$debut->format('n')];
 		$titreFin = $mois[(int)$fin->format('n')].' '.$fin->format('Y');
 		if($debut->format('Y') != $fin->format('Y'))
 		{
 		$titreDebut .= ' '.$debut->format('Y');
-		}
-		if($plage == 'semaine')
-		{
-		$titreDebut = $debut->format('j').($debut->format('n') != $fin->format('n') ? ' '.$titreDebut : '');
-		$titreFin = $fin->format('j').' '.$titreFin;
 		}
 		$titre = ($plage == 'mois') ? ucfirst($titreFin) : ucfirst($titreDebut).' – '.$titreFin;
 
@@ -1876,7 +1869,7 @@ class objet
 		return htmlspecialchars($this->url.'?'.http_build_query($param,'','&'));
 	}
 
-	/*JMS 18/12/2026 : flèches mois (ou semaine) précédent / suivant, dans le coin du tableau*/
+	/*JMS 18/12/2026 : flèches mois précédent / suivant, dans le coin du tableau*/
 	function fleches_planning($p)
 	{
 		return '<a href="'.$this->lien_planning($p['plage'],$p['precedent']).'" class="icon-backward" style="margin-right:10px" title="Précédent"></a>
@@ -1915,7 +1908,7 @@ class objet
 	*/
 	function planning_astreintes()
 	{
-		$p = $this->plage_planning(array('mois' => 'Mois','2mois' => '2 mois','6mois' => '6 mois'));
+		$p = $this->plage_planning();
 		$bornes = array($p['debut'],$p['fin']);
 
 		$fermetures = array();
@@ -3403,6 +3396,11 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 			}
 			$form .= "<p align='right'><input type='button' onclick=\"window.document.getElementById('6').style.visibility='hidden';\" value='X'>&nbsp;&nbsp;</p>";
 			$form .= "<form class='form-horizontal' method='post' action='".$this->url."'>";
+			//JMS 22/12/2026 : confirmation avant la suppression par période
+			if($this->nom == "absence")
+			{
+			$form = str_replace("<form ", "<form onsubmit=\"return confirm('Supprimer les absences de cette période ?');\" ", $form);
+			}
 			$form .= "<legend>&nbsp;&nbspFormulaire de suppression</legend><input type='hidden' name='typeSupMulti' value='suppressionMulti'>";
 			
 			$form .= "<div class='control-group'><label class='control-label' for='input1'>Date de début :</label><div class='controls'>";
@@ -3480,6 +3478,8 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 				}
 			}
 			$sql = $this->generateSql($sqlName);
+			//JMS 22/12/2026 : confirmation avant de supprimer une absence
+			$confirmer = ($this->tablename == "absences") ? " onclick=\"return confirm('Supprimer cette absence ?');\"" : "";
 			$form = "<form method='post' action='".$this->url."'>";
 			if($titre != "")
 			{
@@ -3492,9 +3492,8 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 			{
 			$nb_lignes = $row["nb"];
 			}
-			//JMS 18/12/2026 : l'en-tête ne défile plus avec la molette
-			$form .= "<div style='position:absolute;width:100%;max-height:40px;overflow-y:hidden;scrollbar-gutter:stable;z-index:6'>";
-			//JMS fin modif
+			//JMS 22/12/2026 : un seul tableau, entête fixe : colonnes alignées, barre de défilement non recouverte
+			$form .= "<div class='liste-scroll' style='position:absolute;width:100%;overflow-y:scroll;z-index:5'>";
 			$form .= "<table class='table'><input type='hidden' name='type' value='selection'>";
 			$form .= "<tr><th bgcolor='white'><i class='icon-refresh'></i></a>&nbsp;".$nb_lignes."</th>";
 			
@@ -3514,6 +3513,10 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 				//}
 			
 			}
+			//JMS 22/12/2026 : liste calculée (Pbastreintes) : rien à modifier ni supprimer, pas de colonne ACTIONS
+			$actions = ($this->typeForm != "LISTING");
+			if($actions)
+			{
 			if($this->autorisations["AJOUTER"])
 			{
 				// WSE 10/07 : Ajout du bouton pour la suppression multiple d'absences
@@ -3532,123 +3535,8 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 			{
 			$form .= "<th bgcolor='white'>ACTIONS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>";
 			}
-			$form .="</tr>";	
-			
-			foreach  ($this->dbh->query($sql) as $row)
-			{
-				$selection = "";
-				$nb2 = count($this->keys);
-				for($i=0;$i<$nb2;$i++)
-				{
-					if($i > 0)
-					{
-					$selection .= "&";
-					}
-					$selection .= $this->keys[$i]."=".str_replace(array('&'),':et',$row[$this->keys[$i]]);
-				}
-			$form .= "<tr";
-
-			$colorKeys = array_keys($color);
-				$nbColor = count($colorKeys);
-				for($ic=0;$ic<$nbColor;$ic++)
-				{
-					if(isset($color[$colorKeys[$ic]][$row[$colorKeys[$ic]]]))
-					{
-					$form .= " bgcolor='".$color[$colorKeys[$ic]][$row[$colorKeys[$ic]]]."'";
-					break;
-					}
-				}
-			$form .= "><td></td>";
-			$valider = true;
-				for($j=0;$j<$nb;$j++)
-				{
-				//MGRR 2/7/2012: masque les attributs masqués
-					//if(!isset($this->attributMasques[$keys[$j]]))
-					//{
-						if(isset($this->attributs[$keys[$j]]) && $this->attributs[$keys[$j]] != "")
-						{							
-							if($keys[$j] == "VALID_ABS" && $row[$keys[$j]] == 1)
-							{
-							$valider = false;
-							}
-							if($this->attributs[$keys[$j]] == "DATE")
-							{
-							$formatdate = $this->convertDate($row[$keys[$j]]);
-							$form .= "<td><a href='".$this->url."?filtrerapide&".$keys[$j]."=".str_replace(array('&'),':et',$row[$keys[$j]])."'><i class='icon-search'></i></a>&nbsp;".$formatdate."</td>";
-							}
-							elseif(!isset($variableadefinir))
-							{
-							$form .= "<td><a href='".$this->url."?filtrerapide&".$keys[$j]."=".str_replace(array('&'),':et',$row[$keys[$j]])."'><i class='icon-search'></i></a>&nbsp;".$row[$keys[$j]]."</td>";
-							}
-							else
-							{
-							$form .= "<td>".$row[$keys[$j]]."</td>";
-							}
-						}
-						elseif(!isset($variableadefinir))
-						{
-						$form .= "<td><a href='".$this->url."?filtrerapide&".$keys[$j]."=".str_replace(array('&'),':et',$row[$keys[$j]])."'><i class='icon-search'></i></a>&nbsp;".$row[$keys[$j]]."</td>";
-						}
-						else
-						{
-						$form .= "<td>".$row[$keys[$j]]."</td>";
-						}
-					//}
-					
-				}
-
-				$form .= "<td>";
-				
-					if(($valider) && $this->autorisations["MODIFIER"])
-					{
-					$form .= "<i class='icon-pencil'></i>&nbsp;<a href='".$this->url."?selection&".$selection."'>Modifier</a>";
-					}
-					else
-					{
-					$form .= "<i></i>&nbsp;<a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>";
-					}
-					if($this->tablename == "absences" && $valider && $this->autorisations["FILTRER"])
-					{
-					$form .= "&nbsp;<i class='icon-check'></i>&nbsp;<a href='".$this->url."?valider&".$selection."'>Valider</a>";
-					}
-					
-					//JMS 21/12/2026 : besoin 4, une absence, même validée, peut être supprimée par son auteur
-					if((!$valider || $this->autorisations["FILTRER"] || $this->tablename == "absences") && $this->autorisations["SUPPRIMER"])
-					{
-					$form .= "&nbsp;<i class='icon-remove'></i>&nbsp;<a href='".$this->url."?suppression&".$selection."'>Supprimer</a>";
-					}
-					else
-					{
-					$form .= "&nbsp;<i></i>&nbsp;<a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>";
-					}
-				$form .= "</td>";
-				
-				$form .= "</tr>";
 			}
-			$form .= "</table></div>";
-			$form .= "<div style='position:absolute;width:100%;max-height:80%;overflow-y:scroll;z-index:5'>";
-			$form .= "<table class='table'><input type='hidden' name='type' value='selection'>";
-			$form .= "<tr ><th bgcolor='white' ><i class='icon-refresh'></i></a>&nbsp;".$nb_lignes."</th>";
-			
-			$keys = array_keys($this->attributs);
-			$nb = count($keys);
-			
-			$valid_abs = false;
-			for($i=0;$i<$nb;$i++)
-			{
-			//MGRR 2/7/2012: masque les attributs masqués
-				//if(!isset($this->attributMasques[$keys[$i]]))
-				//{
-				$form .= "<th bgcolor='white' >".$keys[$i]."</th>";
-				if($keys[$i] == "VALID_ABS")
-				{
-					$valid_abs = $i;
-				}
-				//}
-			
-			}
-			$form .= "<th bgcolor='white' >ACTIONS</th>";
-			$form .="</tr>";	
+			$form .="</tr>";
 			
 			foreach  ($this->dbh->query($sql) as $row)
 			{
@@ -3713,6 +3601,8 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 					
 				}
 
+				if($actions)
+				{
 				$form .= "<td>";
 				
 					if(($valider) && $this->autorisations["MODIFIER"])
@@ -3731,13 +3621,13 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 					}
 					if($this->tablename == "absences" && $valider && $this->autorisations["FILTRER"])
 					{
-					$form .= "&nbsp;<i class='icon-check'></i>&nbsp;<a href='".$this->url."?valider&".$selection."'>Valider</a>";
+					$form .= "&nbsp;<i class='icon-check'></i>&nbsp;<a onclick=\"return confirm('Valider cette absence ?');\" href='".$this->url."?valider&".$selection."'>Valider</a>";
 					}
 					
 					//JMS 21/12/2026 : besoin 4, une absence, même validée, peut être supprimée par son auteur
 					if(($valider || $this->autorisations["FILTRER"] || $this->tablename == "absences") && $this->autorisations["SUPPRIMER"])
 					{
-					$form .= "&nbsp;<i class='icon-remove'></i>&nbsp;<a href='".$this->url."?suppression&".$selection."'>Supprimer</a>";
+					$form .= "&nbsp;<i class='icon-remove'></i>&nbsp;<a".$confirmer." href='".$this->url."?suppression&".$selection."'>Supprimer</a>";
 					}
 					
 					/*WSE 01/07/2020
@@ -3762,11 +3652,11 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 					$form .= "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
 					}
 				$form .= "</td>";
+				}
 				
 				$form .= "</tr>";
 			}
 			$form .= "</table></div>";
-			$form .= "<div style='position:absolute;width:50px;height:50px;z-index:100;right:0px;'></div>";
 			$form .= "</form>";
 			return $form;
 		}
@@ -4160,7 +4050,7 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 
 	function panneauTma($contenu, $ok = true)
 	{
-		$form = "<div style='background-color:#FFFFFF;position:absolute;left:30%;top:20%;width:13cm;padding:10px;z-index:1000;border:solid black;'>" . $contenu;
+		$form = "<div style='background-color:#FFFFFF;position:absolute;left:30%;top:20%;width:13cm;padding:10px;line-height:20px;z-index:1000;border:solid black;'>" . $contenu;
 		if ($ok) {
 			$form .= "<p align='center'><a class='btn' href='" . $this->url . "'>OK</a></p>";
 		}
@@ -4556,7 +4446,12 @@ where jour BETWEEN '".$date."' and '".$fin."' ORDER BY calendrier.JOUR;";
 				//Choix « Compléter » alors que tous les jours de la période sont déjà pris : rien à ajouter
 				if ($count == 0)
 				{
-					echo "<div class='alert alert-info' style='position:absolute;right:40%;top:30%;z-index:10;'>Aucun jour libre dans cette période, rien n'a été ajouté.</div>";
+					//JMS 22/12/2026 : le message peut être fermé, et distingue « jours déjà pris » de « aucun jour coché »
+					$texte = $this->joursASaisir($date1, $date2)
+						? "Aucun jour libre dans cette période, rien n'a été ajouté."
+						: "La période ne contient aucun des jours cochés, rien n'a été ajouté.";
+					echo "<div class='alert alert-info' style='position:absolute;right:40%;top:30%;z-index:10;'>
+						<button type='button' class='close' onclick=\"this.parentNode.style.display='none'\">&times;</button>".$texte."</div>";
 					return 0;
 				}
 				//JMS fin modif

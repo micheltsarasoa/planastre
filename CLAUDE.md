@@ -6,7 +6,7 @@ Planastre: French PHP/MySQL app (SPC Consultants) planning staff absences ("indi
 
 ## Layout
 
-- `planastre_legacy/` — current app (v1.56, `version.php`), full code. Older versions (v1.1–v1.5, `planastre1.0`) were removed from the tree; recover them from git history (commit `e2d4448`). Prod SQL dumps live outside the repo (`~/planastre-prive/`).
+- `planastre_legacy/` — current app (v1.57, `version.php`), full code. Older versions (v1.1–v1.5, `planastre1.0`) were removed from the tree; recover them from git history (commit `e2d4448`). Prod SQL dumps live outside the repo (`~/planastre-prive/`).
 - `dev/planastre/` — v2 (Next.js). `docs/`, `design/` (links to online mockups + `oneuptime-design-system/`), `tools/` — v2 specs and tooling.
 - `tests/` + `phpunit.xml` — v1 PHP tests, `tests/fiches-recette/` manual test sheets. `docs/doc-interne/` — v1 docs. `postman/` — API collections.
 
